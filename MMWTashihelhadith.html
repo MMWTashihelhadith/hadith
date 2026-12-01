@@ -256,7 +256,7 @@ const normAr=s=>s.replace(/https?:\/\/\S+|(www\.)?\S+\.(com|be|watch)\/\S*/g,' '
 const normLat=s=>s.replace(/https?:\/\/\S+/g,' ').replace(/ﷺ|\((saw|pbuh|sws)\)|peace be upon him|paix et salut sur lui|que la paix soit sur lui/gi,' ')
  .replace(/(the )?(prophet|messenger of allah)( said)?|le (prophète|messager d.allah)( a dit)?/gi,' ').replace(/[^\p{L}\s']/gu,' ').replace(/\s+/g,' ').trim();
 const hasText=s=>AR.test(s)?!!normAr(s):!!normLat(s);
-const coreQuery=s=>{
+const coreQuery=s=>{s=s.replace(/\S*(https?:|www\.|\.com|\.be\/|\.watch|\/)\S*/gi,' ');
  let cut=s.split(/انشر|شارك|أرسل|ارسل|ومن\s+لم|لا\s+تجعل|partage|share this|forward/i)[0];
  const ci=cut.search(/[:：]/);if(ci>0&&cut.slice(0,ci).trim().split(/\s+/).length<=3)cut=cut.slice(ci+1);
  const w=(AR.test(cut)?normAr(cut):normLat(cut)).split(' ').filter(x=>x.length>1);

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحقق من الحديث</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3a3b'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e0b84a' stroke-width='3'/%3E%3Cpath d='M20 22h11c1 0 1 1 1 1v20c-2-2-5-2-12-2z M44 22H33c-1 0-1 1-1 1v20c2-2 5-2 12-2z' fill='%23e0b84a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f3a3b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +25,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans
 .wrap{max-width:760px;margin:0 auto}
 header{color:var(--onbg)}
 h1{font:700 clamp(32px,6vw,48px)/1.15 "Amiri",serif;margin:0 0 8px;text-wrap:balance}
+.seal{margin:0 auto 26px;max-width:620px;text-align:center;border:2px solid var(--gold);border-radius:22px;padding:18px 22px;position:relative;box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px #e0b84a66}
+.seal .orn{display:block;color:var(--gold);font-size:22px;line-height:1;margin-bottom:6px}
+.seal .nm{display:block;font:700 clamp(26px,6vw,36px)/1.4 "Amiri",serif;color:var(--gold)}
+.seal .tx{display:block;font:400 clamp(18px,4.4vw,22px)/1.9 "Amiri",serif;color:var(--onbg);text-wrap:balance}
 header p{margin:0;opacity:.85;max-width:60ch}
 .card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px #0004;margin-top:22px}
 label{font-weight:600;display:block;margin-bottom:6px}
@@ -58,6 +64,11 @@ footer{color:var(--onbg);opacity:.8;font-size:14px;text-align:center}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
+<div class="seal" role="img" aria-label="محمد رسول الله صلى الله عليه وسلم بلّغ الرسالة وأدّى الأمانة وجاهد في الله حق جهاده حتى أتاه اليقين">
+<span class="orn">۞</span>
+<span class="nm">مُحمَّدٌ رسولُ اللهِ ﷺ</span>
+<span class="tx">بلَّغ الرسالة، وأدَّى الأمانة، وجاهد في الله حقَّ جهاده حتى أتاه اليقين</span>
+</div>
 <h1>تحقّق من الحديث قبل أن تنشره</h1>
 <p>الصق نص الحديث الذي رأيته على فيسبوك أو واتساب، وستظهر لك علامات التحذير وروابط مباشرة لحكم العلماء عليه.</p>
 </div></header>

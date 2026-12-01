@@ -274,7 +274,7 @@ const renderSrc=()=>{
  $('src').innerHTML=q?SRCU.map((f,i)=>`<a data-i="${i}" class="btn${i===0?' main':''}" href="${esc(f(q))}" target="_blank" rel="noopener">${esc(S[i][0])}<small>${esc(S[i][1])}</small></a>`).join(''):'';
 };
 const renderMeter=()=>{
- const s=$('txt').value, m=$('meter');
+ const s=$('txt').value, m=$('meter');m.style.display='';
  if(!s.trim()){m.className='meter';m.innerHTML=`<h2>${esc(t('wait'))}</h2><div class="note">${esc(t('waitD'))}</div>`;return}
  if(!hasText(s)){m.className='meter';m.innerHTML=`<h2>${esc(t('waitV'))}</h2><div class="note">${esc(t('waitVD'))}</div>`;return}
  const n=AR.test(s)?normAr(s):s, F=t('flags'), hits=FLAGRE.map((r,i)=>(r.test(n)||r.test(s))?i:-1).filter(i=>i>=0);
@@ -341,6 +341,7 @@ const showRes=(state,data)=>{const r=$('res');
   if(inf){const d=document.createElement('div');d.className='inf';[...inf.childNodes].forEach(n=>d.appendChild(n.cloneNode(true)));d.querySelectorAll('.info-subtitle').forEach(x=>{const b=document.createElement('b');b.textContent=x.textContent;x.replaceWith(b)});it.appendChild(d)}
   wrap.appendChild(it)});
  render(top,$('items'));if(rest.length)render(rest,$('items2'));
+ if($('meter').classList.contains('good'))$('meter').style.display='none';
 };
 const doSearch=async force=>{const q=$('q').value.trim();
  if(!q||q.split(' ').length<2||!AR.test(q)){showRes('idle');$('ext').innerHTML='';return}

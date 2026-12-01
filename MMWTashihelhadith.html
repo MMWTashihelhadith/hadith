@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحقق من الحديث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy, scholarly — a tool for ordinary people, no drama
+   IDEA: a scholar's verification slip — text on the right, the ruling sought from the sources
+   PICTURE: the working tool itself: paste box, live warning meter, source buttons
+   COLOUR and TYPE: deep ink-teal ground, white paper panel, gold accent; Amiri for hadith text, Plex Sans Arabic for UI
+   LAYOUT: one calm column, tool first, then how to read the ruling, then the reply template */
+:root{color-scheme:light dark;
+--bg:light-dark(#0f3a3b,#081f20);--paper:light-dark(#ffffff,#12292a);--ink:light-dark(#1b2526,#e9efee);
+--soft:light-dark(#5b6a6b,#a7b6b5);--line:light-dark(#dfe5e4,#29403f);--gold:light-dark(#b8891a,#e0b84a);
+--warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1f7a4d,#6fd49c);--field:light-dark(#f6f8f7,#0d2223);--onbg:#f3f6f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header{color:var(--onbg)}
+h1{font:700 clamp(32px,6vw,48px)/1.15 "Amiri",serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;opacity:.85;max-width:60ch}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px #0004;margin-top:22px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input,select{width:100%;font:16px/1.8 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical;font-family:"Amiri",serif;font-size:19px}
+textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button,.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#1a1405;flex:1 1 100%;font-size:17px}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.src .btn{flex-direction:column;text-align:center}
+.src small{font-weight:400;color:var(--soft);font-size:13px}
+.meter{margin-top:20px;border-radius:14px;padding:16px;border:2px solid var(--line)}
+.meter.bad{border-color:var(--warn)}.meter.good{border-color:var(--ok)}
+.meter h2{margin:0 0 4px;font-size:19px}
+.meter.bad h2{color:var(--warn)}.meter.good h2{color:var(--ok)}
+.meter ul{margin:8px 0 0;padding-inline-start:20px}.meter li{margin:4px 0}
+.meter li b{color:var(--warn)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+h3{font:700 24px/1.3 "Amiri",serif;margin:0 0 10px}
+ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:8px 0}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.g{border-radius:10px;padding:10px 12px;background:var(--field);border-inline-start:5px solid}
+.g b{display:block}.g span{font-size:14px;color:var(--soft)}
+.g.s{border-color:var(--ok)}.g.h{border-color:#3b8fb3}.g.d{border-color:var(--gold)}.g.m{border-color:var(--warn)}
+.out{white-space:pre-wrap;background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:15px}
+.toast{min-height:22px;font-size:14px;color:var(--ok);margin-top:6px}
+footer{color:var(--onbg);opacity:.8;font-size:14px;text-align:center}
+@media(max-width:600px){.src,.grades{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- عداد الزيارات والاستخدام: GoatCounter -->
+<script data-goatcounter="https://mmw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>تحقّق من الحديث قبل أن تنشره</h1>
+<p>الصق نص الحديث الذي رأيته على فيسبوك أو واتساب، وستظهر لك علامات التحذير وروابط مباشرة لحكم العلماء عليه.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section class="card" aria-label="أداة التحقق">
+<label for="txt">الصق نص الحديث، أو رابط المقطع، أو اضغط 🎤 وتكلّم</label>
+<textarea id="txt" placeholder="نص الحديث، أو رابط فيديو من يوتيوب أو تيك توك أو فيسبوك…"></textarea>
+<div class="row">
+<button id="mic" type="button" class="btn" style="background:var(--gold);border-color:var(--gold);color:#1a1405">🎤 أدخل الحديث بصوتك</button>
+<button id="sample" type="button">جرّب مثالاً</button>
+<button id="clear" type="button">مسح</button>
+</div>
+
+<div id="micmsg" class="note" aria-live="polite"></div>
+<div id="linkhelp" class="meter" style="display:none"></div>
+<div style="margin-top:18px">
+<label for="q">كلمات البحث (أهم جزء من الحديث، يمكنك تعديلها)</label>
+<input id="q" placeholder="ستظهر هنا تلقائياً">
+<div class="note">نصيحة: اختصر الكلمات إلى جزء مميز من الحديث (من 5 إلى 10 كلمات) لتكون النتيجة أدق.</div>
+</div>
+
+<div class="src" id="src"></div>
+<div id="meter" class="meter" aria-live="polite"></div>
+<p class="note">هذه الأداة لا تحكم على الحديث بنفسها، بل تنبّه وتوصلك إلى أحكام العلماء في الموسوعات الحديثية المعتمدة.</p>
+</section>
+
+<section class="card">
+<h3>كيف تقرأ النتيجة في الدرر السنية؟</h3>
+<ol class="steps">
+<li>ابحث في النتائج عن نص يطابق الحديث الذي وصلك.</li>
+<li>انظر إلى سطر <b>«خلاصة حكم المحدث»</b> واسم العالم الذي حكم عليه.</li>
+<li>إن تعددت الأحكام، فقدّم حكم كبار المحدثين، واسأل أهل العلم عند الاشتباه.</li>
+<li>إن لم تجد الحديث في أي موسوعة، فلا تنسبه إلى النبي ﷺ.</li>
+</ol>
+<div class="grades">
+<div class="g s"><b>صحيح</b><span>يجوز نشره ونسبته للنبي ﷺ</span></div>
+<div class="g h"><b>حسن</b><span>مقبول ويُحتج به</span></div>
+<div class="g d"><b>ضعيف</b><span>لا يُنسب للنبي ﷺ بصيغة الجزم</span></div>
+<div class="g m"><b>موضوع / لا أصل له</b><span>مكذوب، يحرم نشره إلا لبيان كذبه</span></div>
+</div>
+</section>
+
+<section class="card">
+<h3>ردّ جاهز على من نشر حديثاً غير صحيح</h3>
+<label for="grade">حكم الحديث</label>
+<select id="grade"><option>ضعيف</option><option>ضعيف جداً</option><option>موضوع (مكذوب)</option><option>لا أصل له</option></select>
+<label for="link" style="margin-top:12px">رابط الحكم (انسخه من الدرر السنية)</label>
+<input id="link" inputmode="url" placeholder="https://dorar.net/…">
+<div class="out" id="reply"></div>
+<div class="row"><button id="copy" type="button" class="btn main">نسخ الرد</button></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+</section>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+«كفى بالمرء كذباً أن يحدّث بكل ما سمع» — رواه مسلم
+<p id="by" style="font:700 20px/1.6 'Amiri',serif;margin:14px 0 0;opacity:1">أعدّ هذه الصفحة: <span id="name">أخوكم محمد الأمين المرتجي الوافي</span><br><span style="font-weight:400;font-size:17px">ادعوا له جزاكم الله خيراً 🤍</span></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAMPLE='قال رسول الله ﷺ: من قال سبحان الله وبحمده عند النوم بُني له ألف قصر في الجنة، ومن لم ينشرها فهو آثم. انشرها ولك الأجر، أرسلها لعشرة أشخاص!';
+const FLAGS=[
+ [/انشر(ها|ه|وها)?|شارك(ها)?|أرسل(ها)?|ارسل(ها)?/,'طلب النشر أو المشاركة','الأحاديث الصحيحة لا تأتي بأوامر «انشرها».'],
+ [/(من\s+)?لم\s+ي(نشر|رسل|شارك)|إن لم ت(نشر|رسل)|آثم|ذنب.{0,15}(نشر|ترسل)/,'تهديد لمن لا ينشر','تخويف من لا ينشر علامة واضحة على الكذب.'],
+ [/(أجر|ثواب)\s*(ألف|مائة|مئة|سبعين|سبعون)|ألف\s+(قصر|حسنة|شهيد|حجة|عمرة)|(\d{3,})\s*(حسنة|قصر)/,'أجر مبالغ فيه','ثواب ضخم على عمل يسير من علامات الوضع.'],
+ [/لعشرة|ل\s*\d+\s*(أشخاص|اشخاص)|عشر(ة)?\s+(أشخاص|اشخاص)/,'رقم محدد لعدد من ترسل لهم','أسلوب رسائل السلسلة، لا علاقة له بالسنة.'],
+ [/خلال\s+\d+\s*(أيام|ساعات|يوم)|ستسمع\s+خبر|سيأتيك\s+(خير|فرج)/,'وعد بنتيجة سريعة','وعود «ستسمع خبراً سعيداً» من رسائل الخرافة.'],
+ [/وصية\s+(الشيخ|خادم)|رأى\s+(النبي|الرسول)\s+في\s+المنام|حامل\s+مفاتيح/,'وصية أو منام منسوب','قصص المنامات والوصايا المتداولة مكذوبة غالباً.'],
+ [/عام\s+\d{4}|سنة\s+\d{4}|في\s+رمضان\s+القادم/,'تحديد تاريخ أو حدث مستقبلي','تحديد التواريخ بدقة يدل غالباً على الاختلاق.'],
+ [/لا\s+تجعل(ها)?\s+تقف\s+عندك|لا\s+توقف(ها)?/,'«لا تجعلها تقف عندك»','عبارة مشهورة في المنشورات المكذوبة.']
+];
+const norm=t=>t.replace(/https?:\/\/\S+|(www\.)?\S+\.(com|be|watch)\/\S*/g,' ').replace(/[ً-ٰٟـ]/g,'')
+ .replace(/ﷺ|صلى\s*الله\s*عليه\s*و\s*سلم|عليه\s+الصلاة\s+والسلام|رضي\s+الله\s+عن(ه|ها|هم)/g,' ')
+ .replace(/(قال|يقول)\s+(رسول\s+الله|النبي|الرسول)/g,' ')
+ .replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+const coreQuery=t=>{
+ let s=t.split(/انشر|شارك|أرسل|ارسل|ومن\s+لم|لا\s+تجعل/)[0];
+ const w=norm(s).split(' ').filter(x=>x.length>1);
+ return w.slice(0,10).join(' ');
+};
+const SRC=[
+ ['الدرر السنية','الموسوعة الحديثية — الأهم',q=>'https://dorar.net/hadith/search?q='+encodeURIComponent(q)],
+ ['جوجل داخل الدرر','إن لم تظهر نتيجة في الموسوعة',q=>'https://www.google.com/search?q='+encodeURIComponent('site:dorar.net '+q)],
+ ['إسلام ويب','فتاوى وتخريج الأحاديث',q=>'https://www.google.com/search?q='+encodeURIComponent('site:islamweb.net '+q)],
+ ['Sunnah.com','الكتب الستة وغيرها',q=>'https://sunnah.com/search?q='+encodeURIComponent(q)]
+];
+let edited=false;
+const gc=(ev,t)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,title:t||ev,event:true})}catch(e){}};
+let lastChecked='',tmr;
+const trackCheck=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const t=$('txt').value.trim();if(t.length>15&&t!==lastChecked&&t!==SAMPLE){lastChecked=t;gc('check-hadith','فحص حديث')}},2000)};
+const renderSrc=()=>{
+ const q=$('q').value.trim();
+ $('src').innerHTML=q?SRC.map(([n,d,f],i)=>`<a data-i="${i}" class="btn${n==='الدرر السنية'?' main':''}" href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}<small>${esc(d)}</small></a>`).join(''):'';
+};
+const renderMeter=()=>{
+ const t=$('txt').value, m=$('meter');
+ if(!t.trim()){m.className='meter';m.innerHTML='<h2>بانتظار النص</h2><div class="note">الصق الحديث في الأعلى لتظهر النتيجة.</div>';return}
+ if(!norm(t)){m.className='meter';m.innerHTML='<h2>بانتظار نص الحديث</h2><div class="note">اتبع الخطوات بالأعلى لإخراج كلمات الحديث من المقطع.</div>';return}
+ const n=norm(t), hits=FLAGS.filter(([r])=>r.test(n)||r.test(t));
+ if(hits.length){m.className='meter bad';
+  m.innerHTML=`<h2>${hits.length===1?'علامة تحذير واحدة':hits.length===2?'علامتا تحذير':hits.length+' علامات تحذير'} — الغالب أنه غير صحيح</h2><ul>${hits.map(([,a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul><div class="note">لا تنشره حتى تتأكد من حكمه عبر الروابط أعلاه.</div>`;
+ }else{m.className='meter good';
+  m.innerHTML='<h2>لا توجد علامات تحذير ظاهرة</h2><div class="note">هذا لا يعني أن الحديث صحيح؛ تحقّق من حكمه في الدرر السنية قبل النشر.</div>';}
+};
+const renderReply=()=>{
+ const g=$('grade').value, l=$('link').value.trim();
+ $('reply').textContent=`جزاك الله خيراً على حرصك 🌿\nلكن هذا الحديث حكم عليه أهل العلم بأنه ${g}، فلا يصح نسبته إلى النبي ﷺ.${l?'\nرابط الحكم: '+l:''}\nقال ﷺ: «كفى بالمرء كذباً أن يحدّث بكل ما سمع» (رواه مسلم).\nنسأل الله أن يجعلنا ممن ينشرون الحق.`;
+};
+const URLRE=/https?:\/\/\S+|(www\.)?(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com)\/\S*/gi;
+const HOW={
+ yt:['يوتيوب','افتح الفيديو ← اضغط على الوصف ← «عرض النص» (Show transcript) ← انسخ الجزء الذي فيه الحديث والصقه هنا.'],
+ tt:['تيك توك','شغّل المقطع ← اضغط ⋯ ← «التسميات التوضيحية» (Captions) لتظهر الكلمات مكتوبة، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده.'],
+ fb:['فيسبوك أو إنستجرام','شغّل المقطع مع الترجمة التلقائية إن ظهرت، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده بصوتك.'],
+ x:['تويتر / X','انسخ نص التغريدة إن كان الحديث مكتوباً، أو شغّل المقطع واضغط 🎤 وردّد الحديث.'],
+ other:['المقطع','شغّل المقطع، ثم اضغط 🎤 وردّد الحديث بصوتك، أو شغّله من جهاز آخر قريب من الميكروفون.']};
+let linkCounted='';
+const renderLink=()=>{
+ const t=$('txt').value, m=t.match(URLRE), box=$('linkhelp');
+ if(!m){box.style.display='none';return false}
+ const u=m[0].toLowerCase(), k=/youtu/.test(u)?'yt':/tiktok/.test(u)?'tt':/facebook|fb\.watch|instagram/.test(u)?'fb':/x\.com|twitter/.test(u)?'x':'other';
+ box.style.display='block';box.className='meter';
+ box.innerHTML=`<h2>وصلك الحديث في مقطع من ${esc(HOW[k][0])}؟</h2><div>لا يمكن للصفحة أن تسمع المقطع من الرابط مباشرة، لكن أخرج كلماته بخطوة واحدة:</div><ol class="steps"><li>${esc(HOW[k][1])}</li><li>تظهر لك علامات التحذير وروابط حكم العلماء تلقائياً.</li></ol><div class="row"><a class="btn" href="${esc(m[0].startsWith('http')?m[0]:'https://'+m[0])}" target="_blank" rel="noopener">فتح المقطع</a></div>`;
+ if(m[0]!==linkCounted){linkCounted=m[0];gc('link-'+k,'رابط مقطع: '+HOW[k][0])}
+ return true;
+};
+const update=()=>{ renderLink(); if(!edited) $('q').value=coreQuery($('txt').value); renderSrc(); renderMeter(); };
+$('txt').addEventListener('input',()=>{edited=false;update();trackCheck();});
+$('q').addEventListener('input',()=>{edited=true;renderSrc();});
+$('sample').addEventListener('click',()=>{$('txt').value=SAMPLE;edited=false;update();});
+$('clear').addEventListener('click',()=>{$('txt').value='';$('q').value='';edited=false;update();$('txt').focus();});
+$('src').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a)gc('search-'+['dorar','google-dorar','islamweb','sunnah'][a.dataset.i],'بحث في '+SRC[a.dataset.i][0])});
+$('grade').addEventListener('change',renderReply);
+$('link').addEventListener('input',renderReply);
+$('copy').addEventListener('click',async()=>{
+ gc('copy-reply','نسخ الرد الجاهز');
+ try{await navigator.clipboard.writeText($('reply').textContent);$('toast').textContent='تم النسخ ✓ الصقه في التعليقات.';}
+ catch(e){const r=document.createRange();r.selectNodeContents($('reply'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('toast').textContent='حدّد النص الظاهر وانسخه يدوياً.';}
+});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+$('mic').addEventListener('click',()=>{
+ if(!SR){$('micmsg').textContent='متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.';$('txt').focus();return}
+ if(listening){rec.stop();return}
+ rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
+ const base=$('txt').value.replace(URLRE,'').trim();
+ rec.onresult=e=>{let f='';for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+' ';$('txt').value=(base?base+' ':'')+f.trim();edited=false;update()};
+ rec.onstart=()=>{listening=true;$('mic').textContent='⏹ إيقاف الاستماع';$('micmsg').textContent='أستمع الآن… ردّد الحديث بوضوح.';gc('voice-input','إدخال صوتي')};
+ rec.onerror=e=>{$('micmsg').textContent=e.error==='not-allowed'?'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.':'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.'};
+ rec.onend=()=>{listening=false;$('mic').textContent='🎤 أدخل الحديث بصوتك';if($('micmsg').textContent.startsWith('أستمع'))$('micmsg').textContent='';trackCheck()};
+ try{rec.start()}catch(e){}
+});
+update();renderReply();
+}
+</script>
+</body>
+</html>

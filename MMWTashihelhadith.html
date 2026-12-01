@@ -335,7 +335,7 @@ const showRes=(state,data)=>{const r=$('res');
  const qw=[...new Set(nkS($('q').value).split(' ').filter(x=>x.length>1&&!STOP.has(x)))];
  const scored=items.map(([h,inf],i)=>{const kw=new Set(nkS(h.textContent).split(' '));const sc=qw.length?qw.filter(x=>kw.has(x)).length/qw.length:0;return{h,inf,sc,i}})
   .sort((a,b)=>(b.sc-a.sc)||(a.i-b.i));
- const best=scored[0].sc,miss=best<.6,top=miss?[]:scored.filter((x,i)=>i<2&&x.sc>=Math.max(.6,best-.15)),rest=scored.filter(x=>!top.includes(x)).slice(0,miss?8:6);
+ const best=scored[0].sc,miss=best<.75,top=miss?[]:scored.filter((x,i)=>i<2&&x.sc>=Math.max(.75,best-.15)),rest=scored.filter(x=>!top.includes(x)).slice(0,miss?8:6);
  gc(miss?'result-miss':'result-match',miss?'لم يُعثر':'وُجد');
  r.innerHTML=(miss?`<div class="meter bad"><h2>${esc(t('missH'))}</h2><div>${esc(t('missD'))}</div><div class="row"><button type="button" class="btn" id="repBtn">${esc(t('repBtn'))}</button></div><div class="note" id="repMsg" aria-live="polite"></div></div>`:`<div class="rh"><h2>${esc(best>=.8?t('bestH'):t('nearH'))}</h2></div>${best>=.8?'':`<div class="note" style="color:var(--warn)">${esc(t('nearD'))}</div>`}`)+`<div id="items"></div>${rest.length?`<details class="more"><summary>${esc(miss?t('unrelRes')(rest.length):t('otherRes')(rest.length))}</summary><div id="items2"></div></details>`:''}<div class="note">${esc(t('src0'))}</div><div class="row"><button type="button" class="btn" id="extGo">${esc(t('extBtn'))}</button></div>`;$('extGo').onclick=()=>{extQ='';runExt(false)};
  const render=(list,wrap)=>list.forEach(({h,inf})=>{const it=document.createElement('div');it.className='item';

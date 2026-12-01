@@ -83,6 +83,8 @@ button,.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px soli
 .spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-inline-end:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.ext-h{margin:0 0 4px;font-size:19px}
+.bk{font-weight:700;color:var(--gold)}
 .more{margin-top:18px}.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 h3{font:700 24px/1.3 "Amiri",serif;margin:0 0 10px}
 ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:8px 0}
@@ -134,6 +136,7 @@ footer{color:var(--onbg);opacity:.8;font-size:14px;text-align:center}
 <div class="note" data-t="tipQ"></div>
 </div>
 <div id="res" class="res" aria-live="polite"></div>
+<div id="ext" class="res" aria-live="polite"></div>
 <div id="meter" class="meter" aria-live="polite"></div>
 <details class="more" id="moreBox"><summary data-t="moreSrc"></summary><div class="src" id="src"></div></details>
 <p class="note" data-t="disc"></p>
@@ -187,7 +190,8 @@ src:[['الدرر السنية','الموسوعة الحديثية — الأه�
 linkH:p=>`وصلك الحديث في مقطع من ${p}؟`,linkD:'لا يمكن للصفحة أن تسمع المقطع من الرابط مباشرة، لكن أخرج كلماته بخطوة واحدة:',linkS2:'تظهر لك علامات التحذير وروابط حكم العلماء تلقائياً.',openClip:'فتح المقطع',
 plat:{yt:'يوتيوب',tt:'تيك توك',fb:'فيسبوك أو إنستجرام',x:'تويتر / X',other:'المقطع'},
 how:{yt:'افتح الفيديو ← اضغط على الوصف ← «عرض النص» (Show transcript) ← انسخ الجزء الذي فيه الحديث والصقه هنا.',tt:'شغّل المقطع ← اضغط ⋯ ← «التسميات التوضيحية» (Captions) لتظهر الكلمات مكتوبة، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده.',fb:'شغّل المقطع مع الترجمة التلقائية إن ظهرت، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده بصوتك.',x:'انسخ نص التغريدة إن كان الحديث مكتوباً، أو شغّل المقطع واضغط 🎤 وردّد الحديث.',other:'شغّل المقطع، ثم اضغط 🎤 وردّد الحديث بصوتك، أو شغّله من جهاز آخر قريب من الميكروفون.'},
-searching:'جارٍ البحث في الموسوعة الحديثية…',resH:n=>`النتائج من الموسوعة الحديثية (${n})`,matchNote:'تأكد أن النص يطابق الحديث الذي وصلك، ثم انظر إلى حكم العلماء عليه.',noRes:'لم نجد هذا النص في الموسوعة الحديثية',noResD:'جرّب تقصير «كلمات البحث» إلى 3–5 كلمات مميزة من الحديث. وإن لم يوجد أصلاً، فلا تنسبه إلى النبي ﷺ.',apiErr:'تعذّر الاتصال بالموسوعة الآن',apiErrD:'تحقق من الإنترنت ثم أعد المحاولة، أو استعمل الروابط أدناه.',retry:'إعادة البحث',searchBtn:'🔍 ابحث عن الحكم',moreSrc:'مصادر أخرى للتحقق',src0:'المصدر: الدرر السنية — الموسوعة الحديثية',bS:'صحيح',bH:'حسن',bD:'ضعيف',bM:'موضوع / لا أصل له',bU:'انظر الحكم',noSR:'متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.',listen:'أستمع الآن… ردّد الحديث بالعربية بوضوح.',micDenied:'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.',micErr:'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.',micSiri:'على الآيفون: فعّل «الإملاء» من الإعدادات ← عام ← لوحة المفاتيح، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.'},
+extBtn:'🔎 بحث موسّع في كتب السنة التسعة',extLoad:(a,b)=>`جارٍ البحث في كتب السنة… (${a} من ${b})`,extH:n=>`نتائج من كتب السنة (${n})`,extNone:'لم يوجد هذا النص في الموسوعة الحديثية ولا في كتب السنة التسعة',extNoneD:'هذا في حد ذاته جواب: الكلام الذي لا يوجد في كتب الحديث لا يجوز نسبته إلى النبي ﷺ. وإن كنت تظنه حديثاً معروفاً، فجرّب كلمات أقل أو أخرى من لفظه.',extErr:'تعذّر تحميل كتب السنة الآن، تحقق من الإنترنت ثم أعد المحاولة.',sahihain:'صحيح — في الصحيحين',gradeBy:'حكم',extSrc:'المصدر: نصوص كتب السنة (البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه، الموطأ، الأربعون النووية، الأحاديث القدسية) مع أحكام الألباني وغيره على السنن.',
+books:{bukhari:'صحيح البخاري',muslim:'صحيح مسلم',abudawud:'سنن أبي داود',tirmidhi:'جامع الترمذي',nasai:'سنن النسائي',ibnmajah:'سنن ابن ماجه',malik:'موطأ مالك',nawawi:'الأربعون النووية',qudsi:'الأحاديث القدسية'},num:'رقم',searching:'جارٍ البحث في الموسوعة الحديثية…',resH:n=>`النتائج من الموسوعة الحديثية (${n})`,matchNote:'تأكد أن النص يطابق الحديث الذي وصلك، ثم انظر إلى حكم العلماء عليه.',noRes:'لم نجد هذا النص في الموسوعة الحديثية',noResD:'جرّب تقصير «كلمات البحث» إلى 3–5 كلمات مميزة من الحديث. وإن لم يوجد أصلاً، فلا تنسبه إلى النبي ﷺ.',apiErr:'تعذّر الاتصال بالموسوعة الآن',apiErrD:'تحقق من الإنترنت ثم أعد المحاولة، أو استعمل الروابط أدناه.',retry:'إعادة البحث',searchBtn:'🔍 ابحث عن الحكم',moreSrc:'مصادر أخرى للتحقق',src0:'المصدر: الدرر السنية — الموسوعة الحديثية',bS:'صحيح',bH:'حسن',bD:'ضعيف',bM:'موضوع / لا أصل له',bU:'انظر الحكم',noSR:'متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.',listen:'أستمع الآن… ردّد الحديث بالعربية بوضوح.',micDenied:'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.',micErr:'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.',micSiri:'على الآيفون: فعّل «الإملاء» من الإعدادات ← عام ← لوحة المفاتيح، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.'},
 fr:{title:'Vérifier un hadith',sealTr:'Muhammad, Messager d’Allah ﷺ, a transmis le Message, s’est acquitté du dépôt et a lutté pour Allah comme il se doit, jusqu’à ce que lui vienne la certitude.',h1:'Vérifiez un hadith avant de le partager',intro:'Collez le hadith vu sur Facebook ou WhatsApp : le jugement des savants issu de l’encyclopédie Dorar s’affichera ici, avec les signaux d’alerte.',by:'Réalisé par',name:'Mohamed Lemine Elmourteji Elwavi',
 lblTxt:'Collez le texte du hadith, le lien de la vidéo, ou appuyez sur 🎤 et parlez',phTxt:'Texte du hadith (en arabe de préférence), ou lien YouTube, TikTok, Facebook…',mic:'🎤 Dicter le hadith',micStop:'⏹ Arrêter l’écoute',sample:'Essayer un exemple',clear:'Effacer',
 lblQ:'Mots de recherche (la partie clé du hadith, modifiable)',phQ:'Ils apparaîtront ici automatiquement',tipQ:'Astuce : gardez un passage distinctif du hadith (5 à 10 mots) pour un résultat plus précis. Dorar fonctionne avec le texte arabe.',
@@ -205,7 +209,8 @@ src:[['Dorar (الدرر السنية)','Encyclopédie de hadith — la principa
 linkH:p=>`Hadith reçu dans une vidéo ${p} ?`,linkD:'La page ne peut pas écouter la vidéo depuis le lien, mais vous pouvez en extraire les mots en une étape :',linkS2:'Les signaux d’alerte et les liens vers le jugement apparaîtront automatiquement.',openClip:'Ouvrir la vidéo',
 plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook ou Instagram',x:'Twitter / X',other:''},
 how:{yt:'Ouvrez la vidéo ← touchez la description ← « Afficher la transcription » ← copiez le passage du hadith et collez-le ici.',tt:'Lancez la vidéo ← touchez ⋯ ← « Sous-titres » pour voir le texte, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',fb:'Lancez la vidéo avec les sous-titres automatiques s’ils existent, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',x:'Copiez le texte du tweet si le hadith est écrit, ou lancez la vidéo et touchez 🎤 pour le répéter.',other:'Lancez la vidéo, puis touchez 🎤 et répétez le hadith, ou faites-la jouer sur un autre appareil près du micro.'},
-searching:'Recherche dans l’encyclopédie de hadith…',resH:n=>`Résultats de l’encyclopédie Dorar (${n})`,matchNote:'Vérifiez que le texte correspond au hadith reçu, puis regardez le jugement des savants (en arabe).',noRes:'Ce texte n’a pas été trouvé dans l’encyclopédie',noResD:'Essayez de réduire les « mots de recherche » à 3–5 mots distinctifs (en arabe). S’il n’existe pas, ne l’attribuez pas au Prophète ﷺ.',apiErr:'Connexion à l’encyclopédie impossible pour l’instant',apiErrD:'Vérifiez Internet et réessayez, ou utilisez les liens ci-dessous.',retry:'Réessayer',searchBtn:'🔍 Chercher le jugement',moreSrc:'Autres sources de vérification',src0:'Source : Dorar as-Saniyya — encyclopédie de hadith',bS:'Authentique (sahîh)',bH:'Bon (hasan)',bD:'Faible (da‘îf)',bM:'Inventé / sans fondement',bU:'Voir le jugement',noSR:'Votre navigateur ne permet pas la dictée ici. Utilisez le micro 🎤 du clavier de votre téléphone dans la zone de texte.',listen:'J’écoute… récitez le hadith en arabe, clairement.',micDenied:'Autorisez le micro dans les réglages du navigateur, ou utilisez le micro du clavier.',micErr:'Écoute impossible, réessayez ou utilisez le micro du clavier.',micSiri:'Sur iPhone : activez « Dictée » dans Réglages ← Général ← Clavier, ou utilisez le micro 🎤 du clavier dans la zone de texte.'},
+extBtn:'🔎 Recherche étendue dans les neuf livres de la Sunna',extLoad:(a,b)=>`Recherche dans les livres de la Sunna… (${a} sur ${b})`,extH:n=>`Résultats des livres de la Sunna (${n})`,extNone:'Ce texte n’existe ni dans l’encyclopédie Dorar ni dans les neuf livres de la Sunna',extNoneD:'C’est en soi une réponse : ce qui ne figure pas dans les livres de hadith ne doit pas être attribué au Prophète ﷺ. Si vous pensez à un hadith connu, essayez d’autres mots (en arabe).',extErr:'Impossible de charger les livres de la Sunna pour l’instant, vérifiez Internet et réessayez.',sahihain:'Authentique — dans les deux Sahîh',gradeBy:'Jugement',extSrc:'Source : textes des livres de la Sunna (Bukhârî, Muslim, Abû Dâwûd, Tirmidhî, Nasâ’î, Ibn Mâja, Muwatta’, 40 de Nawawî, hadiths qudsî) avec les jugements d’al-Albânî et d’autres sur les Sunan.',
+books:{bukhari:'Sahîh al-Bukhârî',muslim:'Sahîh Muslim',abudawud:'Sunan Abû Dâwûd',tirmidhi:'Jâmi‘ at-Tirmidhî',nasai:'Sunan an-Nasâ’î',ibnmajah:'Sunan Ibn Mâja',malik:'Muwatta’ Mâlik',nawawi:'Les 40 hadiths de Nawawî',qudsi:'Hadiths qudsî'},num:'n°',searching:'Recherche dans l’encyclopédie de hadith…',resH:n=>`Résultats de l’encyclopédie Dorar (${n})`,matchNote:'Vérifiez que le texte correspond au hadith reçu, puis regardez le jugement des savants (en arabe).',noRes:'Ce texte n’a pas été trouvé dans l’encyclopédie',noResD:'Essayez de réduire les « mots de recherche » à 3–5 mots distinctifs (en arabe). S’il n’existe pas, ne l’attribuez pas au Prophète ﷺ.',apiErr:'Connexion à l’encyclopédie impossible pour l’instant',apiErrD:'Vérifiez Internet et réessayez, ou utilisez les liens ci-dessous.',retry:'Réessayer',searchBtn:'🔍 Chercher le jugement',moreSrc:'Autres sources de vérification',src0:'Source : Dorar as-Saniyya — encyclopédie de hadith',bS:'Authentique (sahîh)',bH:'Bon (hasan)',bD:'Faible (da‘îf)',bM:'Inventé / sans fondement',bU:'Voir le jugement',noSR:'Votre navigateur ne permet pas la dictée ici. Utilisez le micro 🎤 du clavier de votre téléphone dans la zone de texte.',listen:'J’écoute… récitez le hadith en arabe, clairement.',micDenied:'Autorisez le micro dans les réglages du navigateur, ou utilisez le micro du clavier.',micErr:'Écoute impossible, réessayez ou utilisez le micro du clavier.',micSiri:'Sur iPhone : activez « Dictée » dans Réglages ← Général ← Clavier, ou utilisez le micro 🎤 du clavier dans la zone de texte.'},
 en:{title:'Verify a Hadith',sealTr:'Muhammad, the Messenger of Allah ﷺ, conveyed the Message, fulfilled the trust, and strove for Allah as He deserves until certainty came to him.',h1:'Verify a hadith before you share it',intro:'Paste the hadith you saw on Facebook or WhatsApp and the scholars’ verdict from the Dorar encyclopedia will appear right here, with warning signs.',by:'Made by',name:'Mohamed Lemine Elmourteji Elwavi',
 lblTxt:'Paste the hadith text, a video link, or tap 🎤 and speak',phTxt:'Hadith text (Arabic preferred), or a YouTube, TikTok or Facebook link…',mic:'🎤 Speak the hadith',micStop:'⏹ Stop listening',sample:'Try an example',clear:'Clear',
 lblQ:'Search words (the key part of the hadith, editable)',phQ:'They will appear here automatically',tipQ:'Tip: keep a distinctive part of the hadith (5–10 words) for a more precise result. Dorar works with the Arabic text.',
@@ -223,7 +228,8 @@ src:[['Dorar (الدرر السنية)','Hadith encyclopedia — the main one'],
 linkH:p=>`Got the hadith in a ${p} video?`,linkD:'The page can’t listen to the video from its link, but you can get its words out in one step:',linkS2:'Warning signs and verdict links will then appear automatically.',openClip:'Open the video',
 plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook or Instagram',x:'Twitter / X',other:''},
 how:{yt:'Open the video ← tap the description ← “Show transcript” ← copy the part with the hadith and paste it here.',tt:'Play the video ← tap ⋯ ← “Captions” to see the words, then type the hadith here or tap 🎤 and repeat it.',fb:'Play the video with auto-captions if available, then type the hadith here or tap 🎤 and repeat it.',x:'Copy the tweet text if the hadith is written, or play the video and tap 🎤 to repeat it.',other:'Play the video, then tap 🎤 and repeat the hadith, or play it on another device near the microphone.'},
-searching:'Searching the hadith encyclopedia…',resH:n=>`Results from the Dorar encyclopedia (${n})`,matchNote:'Make sure the text matches the hadith you received, then look at the scholars’ verdict (in Arabic).',noRes:'This text was not found in the encyclopedia',noResD:'Try shortening the “search words” to 3–5 distinctive Arabic words. If it does not exist at all, do not attribute it to the Prophet ﷺ.',apiErr:'Could not reach the encyclopedia right now',apiErrD:'Check your internet and try again, or use the links below.',retry:'Search again',searchBtn:'🔍 Find the verdict',moreSrc:'Other sources to check',src0:'Source: Dorar as-Saniyya hadith encyclopedia',bS:'Authentic (sahih)',bH:'Good (hasan)',bD:'Weak (da‘if)',bM:'Fabricated / no basis',bU:'See verdict',noSR:'Your browser doesn’t support voice input here. Use the 🎤 microphone on your phone’s keyboard inside the text box.',listen:'Listening… recite the hadith in Arabic, clearly.',micDenied:'Allow microphone access in your browser settings, or use the keyboard microphone.',micErr:'Couldn’t listen, try again or use the keyboard microphone.',micSiri:'On iPhone: turn on “Dictation” in Settings ← General ← Keyboard, or use the keyboard 🎤 microphone inside the text box.'}
+extBtn:'🔎 Extended search in the nine books of Sunnah',extLoad:(a,b)=>`Searching the books of Sunnah… (${a} of ${b})`,extH:n=>`Results from the books of Sunnah (${n})`,extNone:'This text is not in the Dorar encyclopedia nor in the nine books of Sunnah',extNoneD:'That itself is an answer: what is not found in the hadith books must not be attributed to the Prophet ﷺ. If you think it is a known hadith, try other words (in Arabic).',extErr:'Could not load the books of Sunnah right now, check your internet and try again.',sahihain:'Authentic — in Bukhari and Muslim',gradeBy:'Grade',extSrc:'Source: texts of the books of Sunnah (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa’i, Ibn Majah, Muwatta, Nawawi’s 40, Qudsi) with grades by al-Albani and others on the Sunan.',
+books:{bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abu Dawud',tirmidhi:'Jami‘ at-Tirmidhi',nasai:'Sunan an-Nasa’i',ibnmajah:'Sunan Ibn Majah',malik:'Muwatta Malik',nawawi:'Nawawi’s 40 Hadith',qudsi:'Hadith Qudsi'},num:'no.',searching:'Searching the hadith encyclopedia…',resH:n=>`Results from the Dorar encyclopedia (${n})`,matchNote:'Make sure the text matches the hadith you received, then look at the scholars’ verdict (in Arabic).',noRes:'This text was not found in the encyclopedia',noResD:'Try shortening the “search words” to 3–5 distinctive Arabic words. If it does not exist at all, do not attribute it to the Prophet ﷺ.',apiErr:'Could not reach the encyclopedia right now',apiErrD:'Check your internet and try again, or use the links below.',retry:'Search again',searchBtn:'🔍 Find the verdict',moreSrc:'Other sources to check',src0:'Source: Dorar as-Saniyya hadith encyclopedia',bS:'Authentic (sahih)',bH:'Good (hasan)',bD:'Weak (da‘if)',bM:'Fabricated / no basis',bU:'See verdict',noSR:'Your browser doesn’t support voice input here. Use the 🎤 microphone on your phone’s keyboard inside the text box.',listen:'Listening… recite the hadith in Arabic, clearly.',micDenied:'Allow microphone access in your browser settings, or use the keyboard microphone.',micErr:'Couldn’t listen, try again or use the keyboard microphone.',micSiri:'On iPhone: turn on “Dictation” in Settings ← General ← Keyboard, or use the keyboard 🎤 microphone inside the text box.'}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -293,18 +299,26 @@ const parts=q=>{const w=q.split(' ').filter(Boolean);const a=[w.slice(0,8).join(
 const jsonp=q=>new Promise((ok,ko)=>{const cb='__dr'+Date.now()+Math.floor(Math.random()*1e6);const sc=document.createElement('script');let done=false;
  const end=()=>{try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
  window[cb]=d=>{done=true;end();ok(d)};sc.onerror=()=>{if(!done){end();ko(new Error('net'))}};
- setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},12000);
- sc.src='https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q)+'&callback='+cb;document.head.appendChild(sc)});
+ setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},8000);
+ sc.charset='utf-8';sc.src=API(q)+'&callback='+cb;document.head.appendChild(sc)});
+const API=q=>'https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q);
+const getJSON=async(url)=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);
+ try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('http');const txt=new TextDecoder('utf-8').decode(await r.arrayBuffer());
+  const a=txt.indexOf('{'),b=txt.lastIndexOf('}');return JSON.parse(txt.slice(a,b+1))}finally{clearTimeout(tm)}};
+const WAYS=[q=>getJSON(API(q)),q=>jsonp(q),q=>getJSON('https://api.allorigins.win/raw?url='+encodeURIComponent(API(q))),q=>getJSON('https://corsproxy.io/?url='+encodeURIComponent(API(q)))];
+let way=-1;
+const dorar=async q=>{const order=way>=0?[way,...WAYS.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...WAYS.keys()];
+ for(const i of order){try{const d=await WAYS[i](q);if(d&&d.ahadith){way=i;return d}}catch(e){}}throw new Error('all failed')};
 const showRes=(state,data)=>{const r=$('res');
  if(state==='idle'){r.innerHTML='';return}
  if(state==='load'){r.innerHTML=`<div class="meter"><span class="spin"></span>${esc(t('searching'))}</div>`;return}
- if(state==='err'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('apiErr'))}</h2><div class="note">${esc(t('apiErrD'))}</div><div class="row"><button type="button" class="btn" id="retry">${esc(t('retry'))}</button></div></div>`;$('retry').onclick=()=>doSearch(true);$('moreBox').open=true;return}
- if(state==='none'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('noRes'))}</h2><div class="note">${esc(t('noResD'))}</div></div>`;$('moreBox').open=true;return}
+ if(state==='err'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('apiErr'))}</h2><div class="note">${esc(t('apiErrD'))}</div><div class="row"><button type="button" class="btn" id="retry">${esc(t('retry'))}</button></div></div>`;$('retry').onclick=()=>doSearch(true);runExt(true);return}
+ if(state==='none'){r.innerHTML=`<div class="meter"><h2>${esc(t('noRes'))}</h2><div class="note">${esc(t('noResD'))}</div></div>`;runExt(true);return}
  const box=clean(data);const hs=[...box.querySelectorAll('.hadith')];
  const items=hs.length?hs.map(h=>{let inf=h.nextElementSibling;while(inf&&!inf.classList.contains('hadith-info')&&!inf.classList.contains('hadith'))inf=inf.nextElementSibling;return[h,inf&&inf.classList.contains('hadith-info')?inf:null]}):[];
  if(!items.length){showRes('none');return}
  const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
- r.innerHTML=`<div class="rh"><h2>${esc(t('resH')(items.length))}</h2></div><div class="note">${esc(t('matchNote'))}</div><div id="items"></div><div class="note">${esc(t('src0'))}</div>`;
+ r.innerHTML=`<div class="rh"><h2>${esc(t('resH')(items.length))}</h2></div><div class="note">${esc(t('matchNote'))}</div><div id="items"></div><div class="note">${esc(t('src0'))}</div><div class="row"><button type="button" class="btn" id="extGo">${esc(t('extBtn'))}</button></div>`;$('extGo').onclick=()=>{extQ='';runExt(false)};
  const wrap=$('items');
  items.slice(0,8).forEach(([h,inf])=>{const it=document.createElement('div');it.className='item';
   const [k,g]=gradeOf(inf?inf.textContent:'');const bd=document.createElement('span');bd.className='badge '+k;bd.textContent=B[k];it.appendChild(bd);
@@ -313,12 +327,49 @@ const showRes=(state,data)=>{const r=$('res');
   wrap.appendChild(it)});
 };
 const doSearch=async force=>{const q=$('q').value.trim();
- if(!q||q.split(' ').length<2||!AR.test(q)){showRes('idle');return}
- if(!force&&q===lastQ)return;lastQ=q;const my=++reqId;showRes('load');
- try{for(const sq of parts(q)){const d=await jsonp(sq);if(my!==reqId)return;const html=d&&d.ahadith&&d.ahadith.result;
+ if(!q||q.split(' ').length<2||!AR.test(q)){showRes('idle');$('ext').innerHTML='';return}
+ if(!force&&q===lastQ)return;lastQ=q;const my=++reqId;showRes('load');if(q!==extQ)$('ext').innerHTML='';
+ try{for(const sq of parts(q)){const d=await dorar(sq);if(my!==reqId)return;const html=d&&d.ahadith&&d.ahadith.result;
    if(html&&/class=["']?hadith/.test(html)){showRes('ok',html);gc('api-found','وجد نتيجة');return}}
   if(my===reqId){showRes('none');gc('api-none','لا نتيجة')}}
  catch(e){if(my===reqId){showRes('err');gc('api-error','خطأ اتصال')}}};
+
+const BOOKS=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik','nawawi','qudsi'];
+const nA=x=>x.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+const DB={};let dbLoading=null;
+const fetchBook=async b=>{const f='ara-'+b+'1.min.json';const urls=['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+f,'https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+f,'https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/'+f];
+ for(const u of urls){try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),45000);const r=await fetch(u,{signal:ac.signal});clearTimeout(tm);if(!r.ok)continue;const d=await r.json();
+  return d.hadiths.filter(h=>h.text).map(h=>({n:h.hadithnumber,t:h.text,k:' '+nA(h.text)+' ',g:h.grades||[]}))}catch(e){}}throw new Error('book '+b)};
+const loadDB=onp=>{if(!dbLoading){let c=0;dbLoading=Promise.all(BOOKS.map(b=>fetchBook(b).then(x=>{DB[b]=x;onp&&onp(++c,BOOKS.length)}).catch(()=>{DB[b]=null;onp&&onp(++c,BOOKS.length)}))).then(()=>{if(BOOKS.every(b=>!DB[b])){dbLoading=null;throw new Error('none')}})}return dbLoading};
+const GMAP=[[/maudu|mawdu|fabricat|موضوع/i,'m'],[/da.?if|weak|munkar|shadh|ضعيف/i,'d'],[/hasan/i,'h'],[/sahih|صحيح/i,'s']];
+const GAR={s:'صحيح',h:'حسن',d:'ضعيف',m:'موضوع'};
+const NAMES={'Al-Albani':'الألباني','Zubair Ali Zai':'زبير علي زئي','Darussalam':'دار السلام','Muhammad Muhyi Al-Din Abdul Hamid':'محيي الدين عبد الحميد','Shuaib Al Arnaut':'شعيب الأرناؤوط','Ahmad Muhammad Shakir':'أحمد شاكر'};
+const gradeKey=(b,g)=>{if(b==='bukhari'||b==='muslim')return['s',null];if(!g.length)return['u',null];
+ const ks=g.map(x=>{for(const [r,k] of GMAP)if(r.test(x.grade))return k;return 'u'});const pri=['m','d','h','s'];let best='u';
+ const alb=g.findIndex(x=>/albani/i.test(x.name));if(alb>=0&&ks[alb]!=='u')best=ks[alb];else for(const p of pri.slice().reverse())if(ks.includes(p))best=p;
+ return[best,g.map(x=>{let k='u';for(const [r,kk] of GMAP)if(r.test(x.grade)){k=kk;break}return (L==='ar'?(NAMES[x.name]||x.name):x.name)+': '+(L==='ar'&&GAR[k]?GAR[k]:x.grade)}).join(' — ')]};
+const searchDB=q=>{const w=nA(q).split(' ').filter(x=>x.length>1);if(w.length<2)return[];
+ const tries=[w.slice(0,8),w.slice(0,5),w.slice(1,5),w.slice(2,6),w.slice(0,3)].filter(a=>a.length>=2);
+ for(const ws of tries){const out=[];const phrase=' '+ws.join(' ')+' ';
+  for(const b of BOOKS){const arr=DB[b];if(!arr)continue;for(const h of arr){if(ws.every(x=>h.k.includes(x))){out.push({b,h,exact:h.k.includes(phrase)});}}}
+  if(out.length){out.sort((a,c)=>(c.exact-a.exact)||(BOOKS.indexOf(a.b)-BOOKS.indexOf(c.b)));return out.slice(0,10)}}
+ return[]};
+const excerpt=t=>{const i=t.indexOf('"');let x=i>=0&&i<t.length-40?t.slice(i+1):t;x=x.replace(/["\s]+$/,'');return x.length>420?x.slice(0,420)+'…':x};
+let extQ='';
+const runExt=async(auto)=>{const q=$('q').value.trim(),E=$('ext');if(!q||!AR.test(q)){E.innerHTML='';return}
+ if(auto&&q===extQ)return;extQ=q;const my=reqId;
+ E.innerHTML=`<div class="meter"><span class="spin"></span><span id="extp">${esc(t('extLoad')(0,BOOKS.length))}</span></div>`;
+ try{await loadDB((a,b)=>{const p=$('extp');if(p)p.textContent=t('extLoad')(a,b)})}catch(e){if(my===reqId)E.innerHTML=`<div class="meter bad"><h2>${esc(t('extErr'))}</h2><div class="row"><button type="button" class="btn" id="extRetry">${esc(t('retry'))}</button></div></div>`;const r=$('extRetry');if(r)r.onclick=()=>{extQ='';runExt(false)};return}
+ if(my!==reqId)return;const res=searchDB(q);
+ if(!res.length){E.innerHTML=`<div class="meter bad"><h2>${esc(t('extNone'))}</h2><div class="note">${esc(t('extNoneD'))}</div></div>`;gc('ext-none','لا نتيجة في الكتب');return}
+ const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
+ E.innerHTML=`<h2 class="ext-h">${esc(t('extH')(res.length))}</h2><div id="extItems"></div><div class="note">${esc(t('extSrc'))}</div>`;
+ const W=$('extItems');res.forEach(({b,h})=>{const [k,gl]=gradeKey(b,h.g);const it=document.createElement('div');it.className='item';
+  const bd=document.createElement('span');bd.className='badge '+k;bd.textContent=(b==='bukhari'||b==='muslim')?t('sahihain'):B[k];it.appendChild(bd);
+  const tx=document.createElement('div');tx.className='htx';tx.textContent=excerpt(h.t);it.appendChild(tx);
+  const inf=document.createElement('div');inf.className='inf';const bk=document.createElement('span');bk.className='bk';bk.textContent=t('books')[b]+' — '+t('num')+' '+h.n;inf.appendChild(bk);
+  if(gl){inf.appendChild(document.createElement('br'));const g=document.createElement('span');g.textContent=t('gradeBy')+': '+gl;inf.appendChild(g)}
+  it.appendChild(inf);W.appendChild(it)});gc('ext-found','نتيجة في الكتب')};
 const schedule=()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>doSearch(false),1200)};
 const update=()=>{renderLink(); if(!edited) $('q').value=coreQuery($('txt').value); renderSrc(); renderMeter(); schedule();};
 let listening=false;
@@ -332,7 +383,7 @@ const setLang=(l,track)=>{
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
  [...$('grade').options].forEach(o=>o.textContent=t('grades')[o.value]);
  $('mic').textContent=listening?t('micStop'):t('mic');
- $('micmsg').textContent='';$('toast').textContent='';lastQ='';
+ $('micmsg').textContent='';$('toast').textContent='';lastQ='';extQ='';
  update();renderReply();
  try{localStorage.setItem('hlang',l)}catch(e){}
  if(track)gc('lang-'+l,'لغة: '+l);

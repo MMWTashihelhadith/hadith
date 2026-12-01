@@ -302,20 +302,20 @@ const parts=q=>{const w=q.split(' ').filter(Boolean);const a=[w.slice(0,8).join(
 const jsonp=q=>new Promise((ok,ko)=>{const cb='__dr'+Date.now()+Math.floor(Math.random()*1e6);const sc=document.createElement('script');let done=false;
  const end=()=>{try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
  window[cb]=d=>{done=true;end();ok(d)};sc.onerror=()=>{if(!done){end();ko(new Error('net'))}};
- setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},8000);
+ setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},5000);
  sc.charset='utf-8';sc.src=API(q)+'&callback='+cb;document.head.appendChild(sc)});
 const API=q=>'https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q);
 const getJSON=async(url)=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);
  try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('http');const txt=new TextDecoder('utf-8').decode(await r.arrayBuffer());
   const a=txt.indexOf('{'),b=txt.lastIndexOf('}');return JSON.parse(txt.slice(a,b+1))}finally{clearTimeout(tm)}};
-const WAYS=[q=>getJSON(API(q)),q=>jsonp(q),q=>getJSON('https://api.allorigins.win/raw?url='+encodeURIComponent(API(q))),q=>getJSON('https://corsproxy.io/?url='+encodeURIComponent(API(q)))];
+const WAYS=[q=>getJSON(API(q)),q=>getJSON('https://api.allorigins.win/raw?url='+encodeURIComponent(API(q))),q=>getJSON('https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(API(q))),q=>getJSON('https://corsproxy.io/?url='+encodeURIComponent(API(q))),q=>getJSON('https://thingproxy.freeboard.io/fetch/'+API(q)),q=>jsonp(q)];
 let way=-1;
 const dorar=async q=>{const order=way>=0?[way,...WAYS.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...WAYS.keys()];
  for(const i of order){try{const d=await WAYS[i](q);if(d&&d.ahadith){way=i;return d}}catch(e){}}throw new Error('all failed')};
 const showRes=(state,data)=>{const r=$('res');
  if(state==='idle'){r.innerHTML='';return}
  if(state==='load'){r.innerHTML=`<div class="meter"><span class="spin"></span>${esc(t('searching'))}</div>`;return}
- if(state==='err'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('apiErr'))}</h2><div class="note">${esc(t('apiErrD'))}</div><div class="row"><button type="button" class="btn" id="retry">${esc(t('retry'))}</button></div></div>`;$('retry').onclick=()=>doSearch(true);runExt(true);return}
+ if(state==='err'){r.innerHTML='';runExt(true);return}
  if(state==='none'){r.innerHTML=`<div class="meter"><h2>${esc(t('noRes'))}</h2><div class="note">${esc(t('noResD'))}</div></div>`;runExt(true);return}
  const box=clean(data);const hs=[...box.querySelectorAll('.hadith')];
  const items=hs.length?hs.map(h=>{let inf=h.nextElementSibling;while(inf&&!inf.classList.contains('hadith-info')&&!inf.classList.contains('hadith'))inf=inf.nextElementSibling;return[h,inf&&inf.classList.contains('hadith-info')?inf:null]}):[];

@@ -13,6 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mmwtashihelhadith.github.io/hadith/IMG_3327.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3a3b'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e0b84a' stroke-width='3'/%3E%3Cpath d='M20 22h11c1 0 1 1 1 1v20c-2-2-5-2-12-2z M44 22H33c-1 0-1 1-1 1v20c2-2 5-2 12-2z' fill='%23e0b84a'/%3E%3C/svg%3E">
@@ -35,6 +37,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:760px;margin:0 auto}
 header{color:var(--onbg)}
+.langs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 18px}
+.langs button{min-height:40px;padding:6px 16px;border-radius:999px;background:transparent;color:var(--onbg);border:1px solid #e0b84a88;font-size:15px}
+.langs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.seal .tr{display:block;font-size:14px;line-height:1.6;color:var(--onbg);opacity:.8;margin-top:6px;direction:ltr}
+.seal .tr:empty{display:none}
 h1{font:700 clamp(32px,6vw,48px)/1.15 "Amiri",serif;margin:0 0 8px;text-wrap:balance}
 .seal{margin:0 auto 26px;max-width:620px;text-align:center;border:2px solid var(--gold);border-radius:22px;padding:18px 22px;position:relative;box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px #e0b84a66}
 .seal .orn{display:block;color:var(--gold);font-size:22px;line-height:1;margin-bottom:6px}
@@ -49,14 +56,14 @@ header p{margin:0;opacity:.85;max-width:60ch}
 .card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px #0004;margin-top:22px}
 label{font-weight:600;display:block;margin-bottom:6px}
 textarea,input,select{width:100%;font:16px/1.8 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-textarea{min-height:150px;resize:vertical;font-family:"Amiri",serif;font-size:19px}
+textarea{min-height:150px;resize:vertical;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:19px}
 textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 button,.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.main{background:var(--gold);border-color:var(--gold);color:#1a1405;flex:1 1 100%;font-size:17px}
 .src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .src .btn{flex-direction:column;text-align:center}
-.src small{font-weight:400;color:var(--soft);font-size:13px}
+.src small{font-weight:400;color:var(--soft);font-size:13px}.src .btn.main small{color:#3a2c05}
 .meter{margin-top:20px;border-radius:14px;padding:16px;border:2px solid var(--line)}
 .meter.bad{border-color:var(--warn)}.meter.good{border-color:var(--ok)}
 .meter h2{margin:0 0 4px;font-size:19px}
@@ -64,6 +71,19 @@ button,.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px soli
 .meter ul{margin:8px 0 0;padding-inline-start:20px}.meter li{margin:4px 0}
 .meter li b{color:var(--warn)}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
+.res{margin-top:18px}
+.res .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res .rh h2{margin:0;font-size:19px}
+.res .item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--field)}
+.res .item .htx{font:400 19px/1.9 "Amiri","IBM Plex Sans Arabic",serif;direction:rtl;text-align:right}
+.res .item .inf{font-size:14px;color:var(--soft);margin-top:8px;direction:rtl;text-align:right;line-height:1.8}
+.res .item .inf b{color:var(--ink);font-weight:600}
+.badge{display:inline-block;font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;margin-bottom:8px;color:#fff}
+.badge.s{background:var(--ok)}.badge.h{background:#2f7fa3}.badge.d{background:#9a6f0c}.badge.m{background:var(--warn)}.badge.u{background:#5b6a6b}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-inline-end:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.more{margin-top:18px}.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 h3{font:700 24px/1.3 "Amiri",serif;margin:0 0 10px}
 ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:8px 0}
 .grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
@@ -75,172 +95,277 @@ ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:8px 0}
 footer{color:var(--onbg);opacity:.8;font-size:14px;text-align:center}
 @media(max-width:600px){.src,.grades{grid-template-columns:minmax(0,1fr)}}
 </style>
-<!-- عداد الزيارات والاستخدام: GoatCounter -->
+<!-- GoatCounter -->
 <script data-goatcounter="https://mmw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
+<div class="langs" role="group" aria-label="Language">
+<button type="button" data-lang="ar" lang="ar">العربية</button>
+<button type="button" data-lang="fr" lang="fr">Français</button>
+<button type="button" data-lang="en" lang="en">English</button>
+</div>
 <div class="seal" role="img" aria-label="محمد رسول الله صلى الله عليه وسلم بلّغ الرسالة وأدّى الأمانة وجاهد في الله حق جهاده حتى أتاه اليقين">
 <span class="orn">۞</span>
-<span class="nm">مُحمَّدٌ رسولُ اللهِ ﷺ</span>
-<span class="tx">بلَّغ الرسالة، وأدَّى الأمانة، وجاهد في الله حقَّ جهاده حتى أتاه اليقين</span>
+<span class="nm" lang="ar" dir="rtl">مُحمَّدٌ رسولُ اللهِ ﷺ</span>
+<span class="tx" lang="ar" dir="rtl">بلَّغ الرسالة، وأدَّى الأمانة، وجاهد في الله حقَّ جهاده حتى أتاه اليقين</span>
+<span class="tr" data-t="sealTr"></span>
 </div>
-<h1>تحقّق من الحديث قبل أن تنشره</h1>
-<p>الصق نص الحديث الذي رأيته على فيسبوك أو واتساب، وستظهر لك علامات التحذير وروابط مباشرة لحكم العلماء عليه.</p>
-<div class="author"><img src="data:image/jpeg;base64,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" alt="محمد الأمين المرتجي الوافي"><div><small>إعداد</small><b>محمد الأمين المرتجي الوافي</b></div></div>
+<h1 data-t="h1"></h1>
+<p data-t="intro"></p>
+<div class="author"><img src="data:image/jpeg;base64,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" alt="محمد الأمين المرتجي الوافي"><div><small data-t="by"></small><b data-t="name"></b></div></div>
 </div></header>
 
 <main class="band"><div class="wrap">
-<section class="card" aria-label="أداة التحقق">
-<label for="txt">الصق نص الحديث، أو رابط المقطع، أو اضغط 🎤 وتكلّم</label>
-<textarea id="txt" placeholder="نص الحديث، أو رابط فيديو من يوتيوب أو تيك توك أو فيسبوك…"></textarea>
+<section class="card">
+<label for="txt" data-t="lblTxt"></label>
+<textarea id="txt" data-tp="phTxt" dir="auto"></textarea>
 <div class="row">
-<button id="mic" type="button" class="btn" style="background:var(--gold);border-color:var(--gold);color:#1a1405">🎤 أدخل الحديث بصوتك</button>
-<button id="sample" type="button">جرّب مثالاً</button>
-<button id="clear" type="button">مسح</button>
+<button id="mic" type="button" class="btn" style="background:var(--gold);border-color:var(--gold);color:#1a1405"></button>
+<button id="sample" type="button" data-t="sample"></button>
+<button id="clear" type="button" data-t="clear"></button>
 </div>
-
 <div id="micmsg" class="note" aria-live="polite"></div>
 <div id="linkhelp" class="meter" style="display:none"></div>
 <div style="margin-top:18px">
-<label for="q">كلمات البحث (أهم جزء من الحديث، يمكنك تعديلها)</label>
-<input id="q" placeholder="ستظهر هنا تلقائياً">
-<div class="note">نصيحة: اختصر الكلمات إلى جزء مميز من الحديث (من 5 إلى 10 كلمات) لتكون النتيجة أدق.</div>
+<label for="q" data-t="lblQ"></label>
+<input id="q" data-tp="phQ" dir="auto">
+<div class="row"><button id="go" type="button" class="btn main" data-t="searchBtn"></button></div>
+<div class="note" data-t="tipQ"></div>
 </div>
-
-<div class="src" id="src"></div>
+<div id="res" class="res" aria-live="polite"></div>
 <div id="meter" class="meter" aria-live="polite"></div>
-<p class="note">هذه الأداة لا تحكم على الحديث بنفسها، بل تنبّه وتوصلك إلى أحكام العلماء في الموسوعات الحديثية المعتمدة.</p>
+<details class="more" id="moreBox"><summary data-t="moreSrc"></summary><div class="src" id="src"></div></details>
+<p class="note" data-t="disc"></p>
 </section>
 
 <section class="card">
-<h3>كيف تقرأ النتيجة في الدرر السنية؟</h3>
-<ol class="steps">
-<li>ابحث في النتائج عن نص يطابق الحديث الذي وصلك.</li>
-<li>انظر إلى سطر <b>«خلاصة حكم المحدث»</b> واسم العالم الذي حكم عليه.</li>
-<li>إن تعددت الأحكام، فقدّم حكم كبار المحدثين، واسأل أهل العلم عند الاشتباه.</li>
-<li>إن لم تجد الحديث في أي موسوعة، فلا تنسبه إلى النبي ﷺ.</li>
-</ol>
+<h3 data-t="howH"></h3>
+<ol class="steps"><li data-t="how1"></li><li data-th="how2"></li><li data-t="how3"></li><li data-t="how4"></li></ol>
 <div class="grades">
-<div class="g s"><b>صحيح</b><span>يجوز نشره ونسبته للنبي ﷺ</span></div>
-<div class="g h"><b>حسن</b><span>مقبول ويُحتج به</span></div>
-<div class="g d"><b>ضعيف</b><span>لا يُنسب للنبي ﷺ بصيغة الجزم</span></div>
-<div class="g m"><b>موضوع / لا أصل له</b><span>مكذوب، يحرم نشره إلا لبيان كذبه</span></div>
+<div class="g s"><b data-t="gS"></b><span data-t="gSd"></span></div>
+<div class="g h"><b data-t="gH"></b><span data-t="gHd"></span></div>
+<div class="g d"><b data-t="gD"></b><span data-t="gDd"></span></div>
+<div class="g m"><b data-t="gM"></b><span data-t="gMd"></span></div>
 </div>
 </section>
 
 <section class="card">
-<h3>ردّ جاهز على من نشر حديثاً غير صحيح</h3>
-<label for="grade">حكم الحديث</label>
-<select id="grade"><option>ضعيف</option><option>ضعيف جداً</option><option>موضوع (مكذوب)</option><option>لا أصل له</option></select>
-<label for="link" style="margin-top:12px">رابط الحكم (انسخه من الدرر السنية)</label>
-<input id="link" inputmode="url" placeholder="https://dorar.net/…">
-<div class="out" id="reply"></div>
-<div class="row"><button id="copy" type="button" class="btn main">نسخ الرد</button></div>
+<h3 data-t="repH"></h3>
+<label for="grade" data-t="lblGrade"></label>
+<select id="grade"><option value="weak"></option><option value="vweak"></option><option value="fab"></option><option value="nobasis"></option></select>
+<label for="link" style="margin-top:12px" data-t="lblLink"></label>
+<input id="link" inputmode="url" placeholder="https://dorar.net/…" dir="ltr">
+<div class="out" id="reply" dir="auto"></div>
+<div class="row"><button id="copy" type="button" class="btn main" data-t="copy"></button></div>
 <div class="toast" id="toast" aria-live="polite"></div>
 </section>
 </div></main>
 
 <footer class="band" style="padding-top:0"><div class="wrap">
-«كفى بالمرء كذباً أن يحدّث بكل ما سمع» — رواه مسلم
-<p id="by" style="font:700 20px/1.6 'Amiri',serif;margin:14px 0 0;opacity:1"><img class="byph" src="data:image/jpeg;base64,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" alt="">أعدّ هذه الصفحة: <span id="name">أخوكم محمد الأمين المرتجي الوافي</span><br><span style="font-weight:400;font-size:17px">ادعوا له جزاكم الله خيراً 🤍</span></p>
+<span data-t="quote"></span>
+<p id="by" style="font:700 20px/1.6 'Amiri','IBM Plex Sans Arabic',serif;margin:14px 0 0;opacity:1"><img class="byph" src="data:image/jpeg;base64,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" alt=""><span data-t="madeBy"></span> <span data-t="name"></span><br><span style="font-weight:400;font-size:17px" data-t="dua"></span></p>
 </div></footer>
 
 <script>
 {
+const T={
+ar:{title:'تحقق من الحديث',sealTr:'',h1:'تحقّق من الحديث قبل أن تنشره',intro:'الصق نص الحديث الذي رأيته على فيسبوك أو واتساب، وسيظهر لك هنا حكم العلماء عليه من الموسوعة الحديثية، مع علامات التحذير.',by:'إعداد',name:'محمد الأمين المرتجي الوافي',
+lblTxt:'الصق نص الحديث، أو رابط المقطع، أو اضغط 🎤 وتكلّم',phTxt:'نص الحديث، أو رابط فيديو من يوتيوب أو تيك توك أو فيسبوك…',mic:'🎤 أدخل الحديث بصوتك',micStop:'⏹ إيقاف الاستماع',sample:'جرّب مثالاً',clear:'مسح',
+lblQ:'كلمات البحث (أهم جزء من الحديث، يمكنك تعديلها)',phQ:'ستظهر هنا تلقائياً',tipQ:'نصيحة: اختصر الكلمات إلى جزء مميز من الحديث (من 5 إلى 10 كلمات) لتكون النتيجة أدق.',
+disc:'هذه الأداة لا تحكم على الحديث بنفسها، بل تعرض لك أحكام العلماء كما هي في الموسوعة الحديثية للدرر السنية.',
+howH:'كيف تقرأ النتيجة في الدرر السنية؟',how1:'ابحث في النتائج عن نص يطابق الحديث الذي وصلك.',how2:'انظر إلى سطر <b>«خلاصة حكم المحدث»</b> واسم العالم الذي حكم عليه.',how3:'إن تعددت الأحكام، فقدّم حكم كبار المحدثين، واسأل أهل العلم عند الاشتباه.',how4:'إن لم تجد الحديث في أي موسوعة، فلا تنسبه إلى النبي ﷺ.',
+gS:'صحيح',gSd:'يجوز نشره ونسبته للنبي ﷺ',gH:'حسن',gHd:'مقبول ويُحتج به',gD:'ضعيف',gDd:'لا يُنسب للنبي ﷺ بصيغة الجزم',gM:'موضوع / لا أصل له',gMd:'مكذوب، يحرم نشره إلا لبيان كذبه',
+repH:'ردّ جاهز على من نشر حديثاً غير صحيح',lblGrade:'حكم الحديث',lblLink:'رابط الحكم (انسخه من الدرر السنية)',copy:'نسخ الرد',copied:'تم النسخ ✓ الصقه في التعليقات.',copyFail:'حدّد النص الظاهر وانسخه يدوياً.',
+grades:{weak:'ضعيف',vweak:'ضعيف جداً',fab:'موضوع (مكذوب)',nobasis:'لا أصل له'},
+reply:(g,l)=>`جزاك الله خيراً على حرصك 🌿\nلكن هذا الحديث حكم عليه أهل العلم بأنه ${g}، فلا يصح نسبته إلى النبي ﷺ.${l?'\nرابط الحكم: '+l:''}\nقال ﷺ: «كفى بالمرء كذباً أن يحدّث بكل ما سمع» (رواه مسلم).\nنسأل الله أن يجعلنا ممن ينشرون الحق.`,
+quote:'«كفى بالمرء كذباً أن يحدّث بكل ما سمع» — رواه مسلم',madeBy:'أعدّ هذه الصفحة: أخوكم',dua:'ادعوا له جزاكم الله خيراً 🤍',
+wait:'بانتظار النص',waitD:'الصق الحديث في الأعلى لتظهر النتيجة.',waitV:'بانتظار نص الحديث',waitVD:'اتبع الخطوات بالأعلى لإخراج كلمات الحديث من المقطع.',
+warnN:n=>n===1?'علامة تحذير واحدة':n===2?'علامتا تحذير':n+' علامات تحذير',warnT:' — الغالب أنه غير صحيح',warnD:'لا تنشره حتى تتأكد من حكمه عبر الروابط أعلاه.',okT:'لا توجد علامات تحذير ظاهرة',okD:'هذا لا يعني أن الحديث صحيح؛ تحقّق من حكمه في الدرر السنية قبل النشر.',
+flags:[['طلب النشر أو المشاركة','الأحاديث الصحيحة لا تأتي بأوامر «انشرها».'],['تهديد لمن لا ينشر','تخويف من لا ينشر علامة واضحة على الكذب.'],['أجر مبالغ فيه','ثواب ضخم على عمل يسير من علامات الوضع.'],['رقم محدد لعدد من ترسل لهم','أسلوب رسائل السلسلة، لا علاقة له بالسنة.'],['وعد بنتيجة سريعة','وعود «ستسمع خبراً سعيداً» من رسائل الخرافة.'],['وصية أو منام منسوب','قصص المنامات والوصايا المتداولة مكذوبة غالباً.'],['تحديد تاريخ أو حدث مستقبلي','تحديد التواريخ بدقة يدل غالباً على الاختلاق.'],['«لا تجعلها تقف عندك»','عبارة مشهورة في المنشورات المكذوبة.']],
+src:[['الدرر السنية','الموسوعة الحديثية — الأهم'],['جوجل داخل الدرر','إن لم تظهر نتيجة في الموسوعة'],['إسلام ويب','فتاوى وتخريج الأحاديث'],['Sunnah.com','الكتب الستة وغيرها']],
+linkH:p=>`وصلك الحديث في مقطع من ${p}؟`,linkD:'لا يمكن للصفحة أن تسمع المقطع من الرابط مباشرة، لكن أخرج كلماته بخطوة واحدة:',linkS2:'تظهر لك علامات التحذير وروابط حكم العلماء تلقائياً.',openClip:'فتح المقطع',
+plat:{yt:'يوتيوب',tt:'تيك توك',fb:'فيسبوك أو إنستجرام',x:'تويتر / X',other:'المقطع'},
+how:{yt:'افتح الفيديو ← اضغط على الوصف ← «عرض النص» (Show transcript) ← انسخ الجزء الذي فيه الحديث والصقه هنا.',tt:'شغّل المقطع ← اضغط ⋯ ← «التسميات التوضيحية» (Captions) لتظهر الكلمات مكتوبة، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده.',fb:'شغّل المقطع مع الترجمة التلقائية إن ظهرت، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده بصوتك.',x:'انسخ نص التغريدة إن كان الحديث مكتوباً، أو شغّل المقطع واضغط 🎤 وردّد الحديث.',other:'شغّل المقطع، ثم اضغط 🎤 وردّد الحديث بصوتك، أو شغّله من جهاز آخر قريب من الميكروفون.'},
+searching:'جارٍ البحث في الموسوعة الحديثية…',resH:n=>`النتائج من الموسوعة الحديثية (${n})`,matchNote:'تأكد أن النص يطابق الحديث الذي وصلك، ثم انظر إلى حكم العلماء عليه.',noRes:'لم نجد هذا النص في الموسوعة الحديثية',noResD:'جرّب تقصير «كلمات البحث» إلى 3–5 كلمات مميزة من الحديث. وإن لم يوجد أصلاً، فلا تنسبه إلى النبي ﷺ.',apiErr:'تعذّر الاتصال بالموسوعة الآن',apiErrD:'تحقق من الإنترنت ثم أعد المحاولة، أو استعمل الروابط أدناه.',retry:'إعادة البحث',searchBtn:'🔍 ابحث عن الحكم',moreSrc:'مصادر أخرى للتحقق',src0:'المصدر: الدرر السنية — الموسوعة الحديثية',bS:'صحيح',bH:'حسن',bD:'ضعيف',bM:'موضوع / لا أصل له',bU:'انظر الحكم',noSR:'متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.',listen:'أستمع الآن… ردّد الحديث بالعربية بوضوح.',micDenied:'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.',micErr:'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.',micSiri:'على الآيفون: فعّل «الإملاء» من الإعدادات ← عام ← لوحة المفاتيح، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.'},
+fr:{title:'Vérifier un hadith',sealTr:'Muhammad, Messager d’Allah ﷺ, a transmis le Message, s’est acquitté du dépôt et a lutté pour Allah comme il se doit, jusqu’à ce que lui vienne la certitude.',h1:'Vérifiez un hadith avant de le partager',intro:'Collez le hadith vu sur Facebook ou WhatsApp : le jugement des savants issu de l’encyclopédie Dorar s’affichera ici, avec les signaux d’alerte.',by:'Réalisé par',name:'Mohamed Lemine Elmourteji Elwavi',
+lblTxt:'Collez le texte du hadith, le lien de la vidéo, ou appuyez sur 🎤 et parlez',phTxt:'Texte du hadith (en arabe de préférence), ou lien YouTube, TikTok, Facebook…',mic:'🎤 Dicter le hadith',micStop:'⏹ Arrêter l’écoute',sample:'Essayer un exemple',clear:'Effacer',
+lblQ:'Mots de recherche (la partie clé du hadith, modifiable)',phQ:'Ils apparaîtront ici automatiquement',tipQ:'Astuce : gardez un passage distinctif du hadith (5 à 10 mots) pour un résultat plus précis. Dorar fonctionne avec le texte arabe.',
+disc:'Cet outil ne juge pas le hadith lui-même : il vous alerte et vous mène aux jugements des savants dans les encyclopédies de hadith reconnues.',
+howH:'Comment lire le résultat sur Dorar ?',how1:'Cherchez dans les résultats un texte identique au hadith reçu.',how2:'Regardez la ligne <b>« خلاصة حكم المحدث »</b> (verdict du spécialiste) et le nom du savant.',how3:'Si les jugements divergent, privilégiez les grands spécialistes et demandez aux gens de science en cas de doute.',how4:'Si le hadith n’apparaît dans aucune encyclopédie, ne l’attribuez pas au Prophète ﷺ.',
+gS:'Sahîh (authentique)',gSd:'Peut être partagé et attribué au Prophète ﷺ',gH:'Hasan (bon)',gHd:'Accepté et utilisable comme preuve',gD:'Da‘îf (faible)',gDd:'Ne pas l’attribuer au Prophète ﷺ de façon affirmative',gM:'Mawdû‘ / sans fondement',gMd:'Inventé : interdit de le diffuser, sauf pour dénoncer sa fausseté',
+repH:'Réponse prête pour qui partage un hadith non authentique',lblGrade:'Jugement du hadith',lblLink:'Lien du jugement (copié depuis Dorar)',copy:'Copier la réponse',copied:'Copié ✓ Collez-la en commentaire.',copyFail:'Sélectionnez le texte affiché et copiez-le manuellement.',
+grades:{weak:'faible (da‘îf)',vweak:'très faible',fab:'inventé (mawdû‘)',nobasis:'sans fondement'},
+reply:(g,l)=>`Qu’Allah vous récompense pour votre bonne intention 🌿\nMais les savants ont jugé ce hadith ${g} : on ne peut donc pas l’attribuer au Prophète ﷺ.${l?'\nLien du jugement : '+l:''}\nLe Prophète ﷺ a dit : « Il suffit à l’homme comme mensonge de répéter tout ce qu’il entend. » (Muslim)\nQu’Allah fasse de nous des gens qui diffusent la vérité.`,
+quote:'« Il suffit à l’homme comme mensonge de répéter tout ce qu’il entend. » — Muslim',madeBy:'Page réalisée par votre frère',dua:'Faites des invocations pour lui, qu’Allah vous récompense 🤍',
+wait:'En attente du texte',waitD:'Collez le hadith ci-dessus pour voir le résultat.',waitV:'En attente du texte du hadith',waitVD:'Suivez les étapes ci-dessus pour extraire les mots de la vidéo.',
+warnN:n=>n===1?'1 signal d’alerte':n+' signaux d’alerte',warnT:' — probablement non authentique',warnD:'Ne le partagez pas avant d’avoir vérifié son jugement via les liens ci-dessus.',okT:'Aucun signal d’alerte visible',okD:'Cela ne veut pas dire que le hadith est authentique : vérifiez son jugement sur Dorar avant de le partager.',
+flags:[['Demande de partager','Les hadiths authentiques ne viennent pas avec l’ordre « partagez ».'],['Menace contre qui ne partage pas','Effrayer celui qui ne partage pas est un signe clair de mensonge.'],['Récompense exagérée','Une récompense énorme pour un acte minime est un signe d’invention.'],['Nombre précis de destinataires','Style des chaînes de messages, sans lien avec la Sunna.'],['Promesse de résultat rapide','Les promesses du type « vous recevrez une bonne nouvelle » relèvent de la superstition.'],['Testament ou rêve attribué','Les récits de rêves et testaments qui circulent sont souvent inventés.'],['Date ou événement futur précis','Fixer des dates précises indique souvent une invention.'],['« Ne la laissez pas s’arrêter chez vous »','Formule typique des publications mensongères.']],
+src:[['Dorar (الدرر السنية)','Encyclopédie de hadith — la principale'],['Google dans Dorar','Si l’encyclopédie ne trouve rien'],['IslamWeb','Fatwas et takhrîj des hadiths'],['Sunnah.com','Les six livres et d’autres (en anglais)']],
+linkH:p=>`Hadith reçu dans une vidéo ${p} ?`,linkD:'La page ne peut pas écouter la vidéo depuis le lien, mais vous pouvez en extraire les mots en une étape :',linkS2:'Les signaux d’alerte et les liens vers le jugement apparaîtront automatiquement.',openClip:'Ouvrir la vidéo',
+plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook ou Instagram',x:'Twitter / X',other:''},
+how:{yt:'Ouvrez la vidéo ← touchez la description ← « Afficher la transcription » ← copiez le passage du hadith et collez-le ici.',tt:'Lancez la vidéo ← touchez ⋯ ← « Sous-titres » pour voir le texte, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',fb:'Lancez la vidéo avec les sous-titres automatiques s’ils existent, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',x:'Copiez le texte du tweet si le hadith est écrit, ou lancez la vidéo et touchez 🎤 pour le répéter.',other:'Lancez la vidéo, puis touchez 🎤 et répétez le hadith, ou faites-la jouer sur un autre appareil près du micro.'},
+searching:'Recherche dans l’encyclopédie de hadith…',resH:n=>`Résultats de l’encyclopédie Dorar (${n})`,matchNote:'Vérifiez que le texte correspond au hadith reçu, puis regardez le jugement des savants (en arabe).',noRes:'Ce texte n’a pas été trouvé dans l’encyclopédie',noResD:'Essayez de réduire les « mots de recherche » à 3–5 mots distinctifs (en arabe). S’il n’existe pas, ne l’attribuez pas au Prophète ﷺ.',apiErr:'Connexion à l’encyclopédie impossible pour l’instant',apiErrD:'Vérifiez Internet et réessayez, ou utilisez les liens ci-dessous.',retry:'Réessayer',searchBtn:'🔍 Chercher le jugement',moreSrc:'Autres sources de vérification',src0:'Source : Dorar as-Saniyya — encyclopédie de hadith',bS:'Authentique (sahîh)',bH:'Bon (hasan)',bD:'Faible (da‘îf)',bM:'Inventé / sans fondement',bU:'Voir le jugement',noSR:'Votre navigateur ne permet pas la dictée ici. Utilisez le micro 🎤 du clavier de votre téléphone dans la zone de texte.',listen:'J’écoute… récitez le hadith en arabe, clairement.',micDenied:'Autorisez le micro dans les réglages du navigateur, ou utilisez le micro du clavier.',micErr:'Écoute impossible, réessayez ou utilisez le micro du clavier.',micSiri:'Sur iPhone : activez « Dictée » dans Réglages ← Général ← Clavier, ou utilisez le micro 🎤 du clavier dans la zone de texte.'},
+en:{title:'Verify a Hadith',sealTr:'Muhammad, the Messenger of Allah ﷺ, conveyed the Message, fulfilled the trust, and strove for Allah as He deserves until certainty came to him.',h1:'Verify a hadith before you share it',intro:'Paste the hadith you saw on Facebook or WhatsApp and the scholars’ verdict from the Dorar encyclopedia will appear right here, with warning signs.',by:'Made by',name:'Mohamed Lemine Elmourteji Elwavi',
+lblTxt:'Paste the hadith text, a video link, or tap 🎤 and speak',phTxt:'Hadith text (Arabic preferred), or a YouTube, TikTok or Facebook link…',mic:'🎤 Speak the hadith',micStop:'⏹ Stop listening',sample:'Try an example',clear:'Clear',
+lblQ:'Search words (the key part of the hadith, editable)',phQ:'They will appear here automatically',tipQ:'Tip: keep a distinctive part of the hadith (5–10 words) for a more precise result. Dorar works with the Arabic text.',
+disc:'This tool does not grade the hadith itself: it warns you and takes you to the scholars’ verdicts in trusted hadith encyclopedias.',
+howH:'How to read the result on Dorar',how1:'Look in the results for a text matching the hadith you received.',how2:'Check the line <b>“خلاصة حكم المحدث”</b> (the specialist’s verdict) and the scholar’s name.',how3:'If verdicts differ, give priority to the leading hadith scholars, and ask people of knowledge when in doubt.',how4:'If the hadith is not found in any encyclopedia, do not attribute it to the Prophet ﷺ.',
+gS:'Sahih (authentic)',gSd:'May be shared and attributed to the Prophet ﷺ',gH:'Hasan (good)',gHd:'Accepted and used as evidence',gD:'Da‘if (weak)',gDd:'Not to be attributed to the Prophet ﷺ with certainty',gM:'Mawdu‘ / no basis',gMd:'Fabricated: forbidden to spread except to expose it',
+repH:'Ready reply for someone who shared an unauthentic hadith',lblGrade:'Verdict on the hadith',lblLink:'Link to the verdict (copied from Dorar)',copy:'Copy reply',copied:'Copied ✓ Paste it in the comments.',copyFail:'Select the text shown and copy it manually.',
+grades:{weak:'weak (da‘if)',vweak:'very weak',fab:'fabricated (mawdu‘)',nobasis:'without basis'},
+reply:(g,l)=>`May Allah reward you for your good intention 🌿\nBut the scholars graded this hadith as ${g}, so it cannot be attributed to the Prophet ﷺ.${l?'\nVerdict link: '+l:''}\nThe Prophet ﷺ said: “It is enough of a lie for a person to repeat everything he hears.” (Muslim)\nMay Allah make us among those who spread the truth.`,
+quote:'“It is enough of a lie for a person to repeat everything he hears.” — Muslim',madeBy:'Page made by your brother',dua:'Please make du‘a for him, may Allah reward you 🤍',
+wait:'Waiting for text',waitD:'Paste the hadith above to see the result.',waitV:'Waiting for the hadith text',waitVD:'Follow the steps above to get the words out of the video.',
+warnN:n=>n===1?'1 warning sign':n+' warning signs',warnT:' — most likely not authentic',warnD:'Do not share it until you have checked its verdict through the links above.',okT:'No visible warning signs',okD:'This does not mean the hadith is authentic: check its verdict on Dorar before sharing.',
+flags:[['Asks you to share','Authentic hadiths do not come with “share this” orders.'],['Threatens those who don’t share','Scaring people who don’t share is a clear sign of a lie.'],['Exaggerated reward','A huge reward for a small deed is a sign of fabrication.'],['Exact number of recipients','Chain-message style, unrelated to the Sunnah.'],['Promise of quick results','“You will hear good news” promises are superstition.'],['Attributed will or dream','Circulating dream stories and “wills” are usually fabricated.'],['Precise date or future event','Setting precise dates usually indicates fabrication.'],['“Don’t let it stop with you”','A typical phrase in fake posts.']],
+src:[['Dorar (الدرر السنية)','Hadith encyclopedia — the main one'],['Google inside Dorar','If the encyclopedia finds nothing'],['IslamWeb','Fatwas and hadith sourcing'],['Sunnah.com','The six books and more (English)']],
+linkH:p=>`Got the hadith in a ${p} video?`,linkD:'The page can’t listen to the video from its link, but you can get its words out in one step:',linkS2:'Warning signs and verdict links will then appear automatically.',openClip:'Open the video',
+plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook or Instagram',x:'Twitter / X',other:''},
+how:{yt:'Open the video ← tap the description ← “Show transcript” ← copy the part with the hadith and paste it here.',tt:'Play the video ← tap ⋯ ← “Captions” to see the words, then type the hadith here or tap 🎤 and repeat it.',fb:'Play the video with auto-captions if available, then type the hadith here or tap 🎤 and repeat it.',x:'Copy the tweet text if the hadith is written, or play the video and tap 🎤 to repeat it.',other:'Play the video, then tap 🎤 and repeat the hadith, or play it on another device near the microphone.'},
+searching:'Searching the hadith encyclopedia…',resH:n=>`Results from the Dorar encyclopedia (${n})`,matchNote:'Make sure the text matches the hadith you received, then look at the scholars’ verdict (in Arabic).',noRes:'This text was not found in the encyclopedia',noResD:'Try shortening the “search words” to 3–5 distinctive Arabic words. If it does not exist at all, do not attribute it to the Prophet ﷺ.',apiErr:'Could not reach the encyclopedia right now',apiErrD:'Check your internet and try again, or use the links below.',retry:'Search again',searchBtn:'🔍 Find the verdict',moreSrc:'Other sources to check',src0:'Source: Dorar as-Saniyya hadith encyclopedia',bS:'Authentic (sahih)',bH:'Good (hasan)',bD:'Weak (da‘if)',bM:'Fabricated / no basis',bU:'See verdict',noSR:'Your browser doesn’t support voice input here. Use the 🎤 microphone on your phone’s keyboard inside the text box.',listen:'Listening… recite the hadith in Arabic, clearly.',micDenied:'Allow microphone access in your browser settings, or use the keyboard microphone.',micErr:'Couldn’t listen, try again or use the keyboard microphone.',micSiri:'On iPhone: turn on “Dictation” in Settings ← General ← Keyboard, or use the keyboard 🎤 microphone inside the text box.'}
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='ar';
+const t=k=>T[L][k];
 const SAMPLE='قال رسول الله ﷺ: من قال سبحان الله وبحمده عند النوم بُني له ألف قصر في الجنة، ومن لم ينشرها فهو آثم. انشرها ولك الأجر، أرسلها لعشرة أشخاص!';
-const FLAGS=[
- [/انشر(ها|ه|وها)?|شارك(ها)?|أرسل(ها)?|ارسل(ها)?/,'طلب النشر أو المشاركة','الأحاديث الصحيحة لا تأتي بأوامر «انشرها».'],
- [/(من\s+)?لم\s+ي(نشر|رسل|شارك)|إن لم ت(نشر|رسل)|آثم|ذنب.{0,15}(نشر|ترسل)/,'تهديد لمن لا ينشر','تخويف من لا ينشر علامة واضحة على الكذب.'],
- [/(أجر|ثواب)\s*(ألف|مائة|مئة|سبعين|سبعون)|ألف\s+(قصر|حسنة|شهيد|حجة|عمرة)|(\d{3,})\s*(حسنة|قصر)/,'أجر مبالغ فيه','ثواب ضخم على عمل يسير من علامات الوضع.'],
- [/لعشرة|ل\s*\d+\s*(أشخاص|اشخاص)|عشر(ة)?\s+(أشخاص|اشخاص)/,'رقم محدد لعدد من ترسل لهم','أسلوب رسائل السلسلة، لا علاقة له بالسنة.'],
- [/خلال\s+\d+\s*(أيام|ساعات|يوم)|ستسمع\s+خبر|سيأتيك\s+(خير|فرج)/,'وعد بنتيجة سريعة','وعود «ستسمع خبراً سعيداً» من رسائل الخرافة.'],
- [/وصية\s+(الشيخ|خادم)|رأى\s+(النبي|الرسول)\s+في\s+المنام|حامل\s+مفاتيح/,'وصية أو منام منسوب','قصص المنامات والوصايا المتداولة مكذوبة غالباً.'],
- [/عام\s+\d{4}|سنة\s+\d{4}|في\s+رمضان\s+القادم/,'تحديد تاريخ أو حدث مستقبلي','تحديد التواريخ بدقة يدل غالباً على الاختلاق.'],
- [/لا\s+تجعل(ها)?\s+تقف\s+عندك|لا\s+توقف(ها)?/,'«لا تجعلها تقف عندك»','عبارة مشهورة في المنشورات المكذوبة.']
+const FLAGRE=[
+ /انشر(ها|ه|وها)?|شارك(ها)?|أرسل(ها)?|ارسل(ها)?|\bpartage[zr]?\b|\bshare (this|it)\b|\bforward (this|it)\b|\benvoie[zr]?\b/i,
+ /(من\s+)?لم\s+ي(نشر|رسل|شارك)|إن لم ت(نشر|رسل)|آثم|ذنب.{0,15}(نشر|ترسل)|si (tu|vous) ne (la |le )?partage|if you (don'?t|do not) share|if you ignore/i,
+ /(أجر|ثواب)\s*(ألف|مائة|مئة|سبعين|سبعون)|ألف\s+(قصر|حسنة|شهيد|حجة|عمرة)|(\d{3,})\s*(حسنة|قصر)|\b(1000|mille|thousand)\s+(palais|palaces|hasanat|bonnes actions|good deeds)/i,
+ /لعشرة|ل\s*\d+\s*(أشخاص|اشخاص)|عشر(ة)?\s+(أشخاص|اشخاص)|\b(à|a|to)\s+\d+\s+(personnes|people|amis|friends|contacts)/i,
+ /خلال\s+\d+\s*(أيام|ساعات|يوم)|ستسمع\s+خبر|سيأتيك\s+(خير|فرج)|bonne nouvelle dans|good news (with)?in/i,
+ /وصية\s+(الشيخ|خادم)|رأى\s+(النبي|الرسول)\s+في\s+المنام|حامل\s+مفاتيح/,
+ /عام\s+\d{4}|سنة\s+\d{4}|في\s+رمضان\s+القادم/,
+ /لا\s+تجعل(ها)?\s+تقف\s+عندك|لا\s+توقف(ها)?|ne (la |le )?laisse[zr]? pas s.arr[eê]ter|don'?t let (it|this) stop/i
 ];
-const norm=t=>t.replace(/https?:\/\/\S+|(www\.)?\S+\.(com|be|watch)\/\S*/g,' ').replace(/[ً-ٰٟـ]/g,'')
+const AR=/[ء-ي]/;
+const normAr=s=>s.replace(/https?:\/\/\S+|(www\.)?\S+\.(com|be|watch)\/\S*/g,' ').replace(/[ً-ٰٟـ]/g,'')
  .replace(/ﷺ|صلى\s*الله\s*عليه\s*و\s*سلم|عليه\s+الصلاة\s+والسلام|رضي\s+الله\s+عن(ه|ها|هم)/g,' ')
- .replace(/(قال|يقول)\s+(رسول\s+الله|النبي|الرسول)/g,' ')
- .replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
-const coreQuery=t=>{
- let s=t.split(/انشر|شارك|أرسل|ارسل|ومن\s+لم|لا\s+تجعل/)[0];
- const w=norm(s).split(' ').filter(x=>x.length>1);
+ .replace(/(قال|يقول)\s+(رسول\s+الله|النبي|الرسول)/g,' ').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+const normLat=s=>s.replace(/https?:\/\/\S+/g,' ').replace(/ﷺ|\((saw|pbuh|sws)\)|peace be upon him|paix et salut sur lui|que la paix soit sur lui/gi,' ')
+ .replace(/(the )?(prophet|messenger of allah)( said)?|le (prophète|messager d.allah)( a dit)?/gi,' ').replace(/[^\p{L}\s']/gu,' ').replace(/\s+/g,' ').trim();
+const hasText=s=>AR.test(s)?!!normAr(s):!!normLat(s);
+const coreQuery=s=>{
+ let cut=s.split(/انشر|شارك|أرسل|ارسل|ومن\s+لم|لا\s+تجعل|partage|share this|forward/i)[0];
+ const ci=cut.search(/[:：]/);if(ci>0&&cut.slice(0,ci).trim().split(/\s+/).length<=3)cut=cut.slice(ci+1);
+ const w=(AR.test(cut)?normAr(cut):normLat(cut)).split(' ').filter(x=>x.length>1);
  return w.slice(0,10).join(' ');
 };
-const SRC=[
- ['الدرر السنية','الموسوعة الحديثية — الأهم',q=>'https://dorar.net/hadith/search?q='+encodeURIComponent(q)],
- ['جوجل داخل الدرر','إن لم تظهر نتيجة في الموسوعة',q=>'https://www.google.com/search?q='+encodeURIComponent('site:dorar.net '+q)],
- ['إسلام ويب','فتاوى وتخريج الأحاديث',q=>'https://www.google.com/search?q='+encodeURIComponent('site:islamweb.net '+q)],
- ['Sunnah.com','الكتب الستة وغيرها',q=>'https://sunnah.com/search?q='+encodeURIComponent(q)]
-];
+const SRCU=[q=>'https://dorar.net/hadith/search?q='+encodeURIComponent(q),q=>'https://www.google.com/search?q='+encodeURIComponent('site:dorar.net '+q),q=>'https://www.google.com/search?q='+encodeURIComponent('site:islamweb.net '+q),q=>'https://sunnah.com/search?q='+encodeURIComponent(q)];
 let edited=false;
-const gc=(ev,t)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,title:t||ev,event:true})}catch(e){}};
+const gc=(ev,ti)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,title:ti||ev,event:true})}catch(e){}};
 let lastChecked='',tmr;
-const trackCheck=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const t=$('txt').value.trim();if(t.length>15&&t!==lastChecked&&t!==SAMPLE){lastChecked=t;gc('check-hadith','فحص حديث')}},2000)};
+const trackCheck=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const s=$('txt').value.trim();if(s.length>15&&s!==lastChecked&&s!==SAMPLE){lastChecked=s;gc('check-hadith-'+L,'فحص حديث')}},2000)};
 const renderSrc=()=>{
- const q=$('q').value.trim();
- $('src').innerHTML=q?SRC.map(([n,d,f],i)=>`<a data-i="${i}" class="btn${n==='الدرر السنية'?' main':''}" href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}<small>${esc(d)}</small></a>`).join(''):'';
+ const q=$('q').value.trim(), S=t('src');
+ $('src').innerHTML=q?SRCU.map((f,i)=>`<a data-i="${i}" class="btn${i===0?' main':''}" href="${esc(f(q))}" target="_blank" rel="noopener">${esc(S[i][0])}<small>${esc(S[i][1])}</small></a>`).join(''):'';
 };
 const renderMeter=()=>{
- const t=$('txt').value, m=$('meter');
- if(!t.trim()){m.className='meter';m.innerHTML='<h2>بانتظار النص</h2><div class="note">الصق الحديث في الأعلى لتظهر النتيجة.</div>';return}
- if(!norm(t)){m.className='meter';m.innerHTML='<h2>بانتظار نص الحديث</h2><div class="note">اتبع الخطوات بالأعلى لإخراج كلمات الحديث من المقطع.</div>';return}
- const n=norm(t), hits=FLAGS.filter(([r])=>r.test(n)||r.test(t));
+ const s=$('txt').value, m=$('meter');
+ if(!s.trim()){m.className='meter';m.innerHTML=`<h2>${esc(t('wait'))}</h2><div class="note">${esc(t('waitD'))}</div>`;return}
+ if(!hasText(s)){m.className='meter';m.innerHTML=`<h2>${esc(t('waitV'))}</h2><div class="note">${esc(t('waitVD'))}</div>`;return}
+ const n=AR.test(s)?normAr(s):s, F=t('flags'), hits=FLAGRE.map((r,i)=>(r.test(n)||r.test(s))?i:-1).filter(i=>i>=0);
  if(hits.length){m.className='meter bad';
-  m.innerHTML=`<h2>${hits.length===1?'علامة تحذير واحدة':hits.length===2?'علامتا تحذير':hits.length+' علامات تحذير'} — الغالب أنه غير صحيح</h2><ul>${hits.map(([,a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul><div class="note">لا تنشره حتى تتأكد من حكمه عبر الروابط أعلاه.</div>`;
- }else{m.className='meter good';
-  m.innerHTML='<h2>لا توجد علامات تحذير ظاهرة</h2><div class="note">هذا لا يعني أن الحديث صحيح؛ تحقّق من حكمه في الدرر السنية قبل النشر.</div>';}
+  m.innerHTML=`<h2>${esc(t('warnN')(hits.length)+t('warnT'))}</h2><ul>${hits.map(i=>`<li><b>${esc(F[i][0])}:</b> ${esc(F[i][1])}</li>`).join('')}</ul><div class="note">${esc(t('warnD'))}</div>`;
+ }else{m.className='meter good';m.innerHTML=`<h2>${esc(t('okT'))}</h2><div class="note">${esc(t('okD'))}</div>`;}
 };
-const renderReply=()=>{
- const g=$('grade').value, l=$('link').value.trim();
- $('reply').textContent=`جزاك الله خيراً على حرصك 🌿\nلكن هذا الحديث حكم عليه أهل العلم بأنه ${g}، فلا يصح نسبته إلى النبي ﷺ.${l?'\nرابط الحكم: '+l:''}\nقال ﷺ: «كفى بالمرء كذباً أن يحدّث بكل ما سمع» (رواه مسلم).\nنسأل الله أن يجعلنا ممن ينشرون الحق.`;
-};
+const renderReply=()=>{$('reply').textContent=t('reply')(t('grades')[$('grade').value],$('link').value.trim())};
 const URLRE=/https?:\/\/\S+|(www\.)?(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com)\/\S*/gi;
-const HOW={
- yt:['يوتيوب','افتح الفيديو ← اضغط على الوصف ← «عرض النص» (Show transcript) ← انسخ الجزء الذي فيه الحديث والصقه هنا.'],
- tt:['تيك توك','شغّل المقطع ← اضغط ⋯ ← «التسميات التوضيحية» (Captions) لتظهر الكلمات مكتوبة، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده.'],
- fb:['فيسبوك أو إنستجرام','شغّل المقطع مع الترجمة التلقائية إن ظهرت، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده بصوتك.'],
- x:['تويتر / X','انسخ نص التغريدة إن كان الحديث مكتوباً، أو شغّل المقطع واضغط 🎤 وردّد الحديث.'],
- other:['المقطع','شغّل المقطع، ثم اضغط 🎤 وردّد الحديث بصوتك، أو شغّله من جهاز آخر قريب من الميكروفون.']};
 let linkCounted='';
 const renderLink=()=>{
- const t=$('txt').value, m=t.match(URLRE), box=$('linkhelp');
- if(!m){box.style.display='none';return false}
+ const s=$('txt').value, m=s.match(URLRE), box=$('linkhelp');
+ if(!m){box.style.display='none';return}
  const u=m[0].toLowerCase(), k=/youtu/.test(u)?'yt':/tiktok/.test(u)?'tt':/facebook|fb\.watch|instagram/.test(u)?'fb':/x\.com|twitter/.test(u)?'x':'other';
  box.style.display='block';box.className='meter';
- box.innerHTML=`<h2>وصلك الحديث في مقطع من ${esc(HOW[k][0])}؟</h2><div>لا يمكن للصفحة أن تسمع المقطع من الرابط مباشرة، لكن أخرج كلماته بخطوة واحدة:</div><ol class="steps"><li>${esc(HOW[k][1])}</li><li>تظهر لك علامات التحذير وروابط حكم العلماء تلقائياً.</li></ol><div class="row"><a class="btn" href="${esc(m[0].startsWith('http')?m[0]:'https://'+m[0])}" target="_blank" rel="noopener">فتح المقطع</a></div>`;
- if(m[0]!==linkCounted){linkCounted=m[0];gc('link-'+k,'رابط مقطع: '+HOW[k][0])}
- return true;
+ box.innerHTML=`<h2>${esc(t('linkH')(t('plat')[k]))}</h2><div>${esc(t('linkD'))}</div><ol class="steps"><li>${esc(t('how')[k])}</li><li>${esc(t('linkS2'))}</li></ol><div class="row"><a class="btn" href="${esc(m[0].startsWith('http')?m[0]:'https://'+m[0])}" target="_blank" rel="noopener">${esc(t('openClip'))}</a></div>`;
+ if(m[0]!==linkCounted){linkCounted=m[0];gc('link-'+k,'رابط مقطع')}
 };
-const update=()=>{ renderLink(); if(!edited) $('q').value=coreQuery($('txt').value); renderSrc(); renderMeter(); };
+const ALLOW={DIV:1,SPAN:1,B:1,STRONG:1,BR:1,P:1,HR:1,EM:1,I:1};
+const clean=html=>{const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');const out=document.createElement('div');
+ const walk=(src,dst)=>{for(const n of src.childNodes){if(n.nodeType===3){dst.appendChild(document.createTextNode(n.textContent))}else if(n.nodeType===1){if(ALLOW[n.tagName]){const e=document.createElement(n.tagName);const c=(n.getAttribute('class')||'').split(/\s+/).filter(x=>/^(hadith|hadith-info|info-subtitle|search-keys)$/.test(x));if(c.length)e.className=c.join(' ');walk(n,e);dst.appendChild(e)}else if(!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|IMG|SVG)$/.test(n.tagName)){walk(n,dst)}}}};
+ walk(d.body.firstChild,out);return out};
+const gradeOf=txt=>{const m=txt.match(/خلاصة حكم المحدث\s*:?\s*([^\n]{0,80})/);const g=(m?m[1]:'').trim();
+ if(/موضوع|باطل|لا أصل|كذب|مكذوب|منكر جدا/.test(g))return['m',g];if(/ضعيف|منكر|شاذ|لا يصح|لم يثبت|مرسل|منقطع/.test(g))return['d',g];if(/حسن/.test(g))return['h',g];if(/صحيح|إسناده صحيح|متفق|ثابت|أخرجه البخاري|أخرجه مسلم/.test(g))return['s',g];return['u',g]};
+let reqId=0,lastQ='',qTimer;
+const parts=q=>{const w=q.split(' ').filter(Boolean);const a=[w.slice(0,8).join(' ')];if(w.length>5)a.push(w.slice(0,5).join(' '));if(w.length>6)a.push(w.slice(2,6).join(' '));return [...new Set(a)].filter(x=>x.split(' ').length>=2)};
+const jsonp=q=>new Promise((ok,ko)=>{const cb='__dr'+Date.now()+Math.floor(Math.random()*1e6);const sc=document.createElement('script');let done=false;
+ const end=()=>{try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
+ window[cb]=d=>{done=true;end();ok(d)};sc.onerror=()=>{if(!done){end();ko(new Error('net'))}};
+ setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},12000);
+ sc.src='https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q)+'&callback='+cb;document.head.appendChild(sc)});
+const showRes=(state,data)=>{const r=$('res');
+ if(state==='idle'){r.innerHTML='';return}
+ if(state==='load'){r.innerHTML=`<div class="meter"><span class="spin"></span>${esc(t('searching'))}</div>`;return}
+ if(state==='err'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('apiErr'))}</h2><div class="note">${esc(t('apiErrD'))}</div><div class="row"><button type="button" class="btn" id="retry">${esc(t('retry'))}</button></div></div>`;$('retry').onclick=()=>doSearch(true);$('moreBox').open=true;return}
+ if(state==='none'){r.innerHTML=`<div class="meter bad"><h2>${esc(t('noRes'))}</h2><div class="note">${esc(t('noResD'))}</div></div>`;$('moreBox').open=true;return}
+ const box=clean(data);const hs=[...box.querySelectorAll('.hadith')];
+ const items=hs.length?hs.map(h=>{let inf=h.nextElementSibling;while(inf&&!inf.classList.contains('hadith-info')&&!inf.classList.contains('hadith'))inf=inf.nextElementSibling;return[h,inf&&inf.classList.contains('hadith-info')?inf:null]}):[];
+ if(!items.length){showRes('none');return}
+ const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
+ r.innerHTML=`<div class="rh"><h2>${esc(t('resH')(items.length))}</h2></div><div class="note">${esc(t('matchNote'))}</div><div id="items"></div><div class="note">${esc(t('src0'))}</div>`;
+ const wrap=$('items');
+ items.slice(0,8).forEach(([h,inf])=>{const it=document.createElement('div');it.className='item';
+  const [k,g]=gradeOf(inf?inf.textContent:'');const bd=document.createElement('span');bd.className='badge '+k;bd.textContent=B[k];it.appendChild(bd);
+  const tx=document.createElement('div');tx.className='htx';tx.textContent=h.textContent.replace(/^\s*\d+\s*-\s*/,'').trim();it.appendChild(tx);
+  if(inf){const d=document.createElement('div');d.className='inf';[...inf.childNodes].forEach(n=>d.appendChild(n.cloneNode(true)));d.querySelectorAll('.info-subtitle').forEach(x=>{const b=document.createElement('b');b.textContent=x.textContent;x.replaceWith(b)});it.appendChild(d)}
+  wrap.appendChild(it)});
+};
+const doSearch=async force=>{const q=$('q').value.trim();
+ if(!q||q.split(' ').length<2||!AR.test(q)){showRes('idle');return}
+ if(!force&&q===lastQ)return;lastQ=q;const my=++reqId;showRes('load');
+ try{for(const sq of parts(q)){const d=await jsonp(sq);if(my!==reqId)return;const html=d&&d.ahadith&&d.ahadith.result;
+   if(html&&/class=["']?hadith/.test(html)){showRes('ok',html);gc('api-found','وجد نتيجة');return}}
+  if(my===reqId){showRes('none');gc('api-none','لا نتيجة')}}
+ catch(e){if(my===reqId){showRes('err');gc('api-error','خطأ اتصال')}}};
+const schedule=()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>doSearch(false),1200)};
+const update=()=>{renderLink(); if(!edited) $('q').value=coreQuery($('txt').value); renderSrc(); renderMeter(); schedule();};
+let listening=false;
+const setLang=(l,track)=>{
+ if(!T[l])l='ar';L=l;
+ const R=document.documentElement;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';
+ document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ [...$('grade').options].forEach(o=>o.textContent=t('grades')[o.value]);
+ $('mic').textContent=listening?t('micStop'):t('mic');
+ $('micmsg').textContent='';$('toast').textContent='';lastQ='';
+ update();renderReply();
+ try{localStorage.setItem('hlang',l)}catch(e){}
+ if(track)gc('lang-'+l,'لغة: '+l);
+};
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
 $('txt').addEventListener('input',()=>{edited=false;update();trackCheck();});
-$('q').addEventListener('input',()=>{edited=true;renderSrc();});
+$('q').addEventListener('input',()=>{edited=true;renderSrc();schedule();});
+$('go').addEventListener('click',()=>{clearTimeout(qTimer);doSearch(true)});
 $('sample').addEventListener('click',()=>{$('txt').value=SAMPLE;edited=false;update();});
 $('clear').addEventListener('click',()=>{$('txt').value='';$('q').value='';edited=false;update();$('txt').focus();});
-$('src').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a)gc('search-'+['dorar','google-dorar','islamweb','sunnah'][a.dataset.i],'بحث في '+SRC[a.dataset.i][0])});
+$('src').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a)gc('search-'+['dorar','google-dorar','islamweb','sunnah'][a.dataset.i],'بحث')});
 $('grade').addEventListener('change',renderReply);
 $('link').addEventListener('input',renderReply);
 $('copy').addEventListener('click',async()=>{
- gc('copy-reply','نسخ الرد الجاهز');
- try{await navigator.clipboard.writeText($('reply').textContent);$('toast').textContent='تم النسخ ✓ الصقه في التعليقات.';}
- catch(e){const r=document.createRange();r.selectNodeContents($('reply'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('toast').textContent='حدّد النص الظاهر وانسخه يدوياً.';}
+ gc('copy-reply-'+L,'نسخ الرد الجاهز');
+ try{await navigator.clipboard.writeText($('reply').textContent);$('toast').textContent=t('copied');}
+ catch(e){const r=document.createRange();r.selectNodeContents($('reply'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('toast').textContent=t('copyFail');}
 });
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 $('mic').addEventListener('click',()=>{
- if(!SR){$('micmsg').textContent='متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.';$('txt').focus();return}
+ if(!SR){$('micmsg').textContent=t('noSR');$('txt').focus();return}
  if(listening){rec.stop();return}
  rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
  const base=$('txt').value.replace(URLRE,'').trim();
  rec.onresult=e=>{let f='';for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+' ';$('txt').value=(base?base+' ':'')+f.trim();edited=false;update()};
- rec.onstart=()=>{listening=true;$('mic').textContent='⏹ إيقاف الاستماع';$('micmsg').textContent='أستمع الآن… ردّد الحديث بوضوح.';gc('voice-input','إدخال صوتي')};
- rec.onerror=e=>{$('micmsg').textContent=e.error==='not-allowed'?'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.':'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.'};
- rec.onend=()=>{listening=false;$('mic').textContent='🎤 أدخل الحديث بصوتك';if($('micmsg').textContent.startsWith('أستمع'))$('micmsg').textContent='';trackCheck()};
+ rec.onstart=()=>{listening=true;$('mic').textContent=t('micStop');$('micmsg').textContent=t('listen');gc('voice-input','إدخال صوتي')};
+ rec.onerror=e=>{$('micmsg').textContent=e.error==='not-allowed'?t('micDenied'):e.error==='service-not-allowed'?t('micSiri'):t('micErr')};
+ rec.onend=()=>{listening=false;$('mic').textContent=t('mic');if($('micmsg').textContent===t('listen'))$('micmsg').textContent='';trackCheck()};
  try{rec.start()}catch(e){}
 });
-update();renderReply();
+let start='ar';
+try{const p=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('hlang');start=T[p]?p:T[s]?s:(/^fr/i.test(navigator.language)?'fr':/^en/i.test(navigator.language)?'en':'ar')}catch(e){}
+setLang(start,false);
 }
 </script>
 </body>

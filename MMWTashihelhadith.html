@@ -1,554 +1,698 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحقق من الحديث</title>
-<meta name="author" content="محمد الأمين المرتجي الوافي — Mohamed Lemine Elmourteji Elwavi">
-<meta name="copyright" content="© 2026 محمد الأمين المرتجي الوافي">
-<meta name="description" content="الصق نص الحديث أو رابط المقطع أو تكلّم بصوتك، واعرف حكم العلماء عليه قبل أن تنشره.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="قبل أن تنشر حديثاً… تحقّق منه هنا">
-<meta property="og:description" content="الصق نص الحديث أو رابط المقطع أو تكلّم بصوتك، واعرف حكم العلماء عليه. أخوكم محمد الأمين المرتجي الوافي">
-<meta property="og:url" content="https://mmwtashihelhadith.github.io/hadith/MMWTashihelhadith.html">
-<meta property="og:image" content="https://mmwtashihelhadith.github.io/hadith/IMG_3327.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mmwtashihelhadith.github.io/hadith/IMG_3327.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3a3b'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e0b84a' stroke-width='3'/%3E%3Cpath d='M20 22h11c1 0 1 1 1 1v20c-2-2-5-2-12-2z M44 22H33c-1 0-1 1-1 1v20c2-2 5-2 12-2z' fill='%23e0b84a'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0f3a3b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm, trustworthy, scholarly — a tool for ordinary people, no drama
-   IDEA: a scholar's verification slip — text on the right, the ruling sought from the sources
-   PICTURE: the working tool itself: paste box, live warning meter, source buttons
-   COLOUR and TYPE: deep ink-teal ground, white paper panel, gold accent; Amiri for hadith text, Plex Sans Arabic for UI
-   LAYOUT: one calm column, tool first, then how to read the ruling, then the reply template */
-:root{color-scheme:light dark;
---bg:light-dark(#0f3a3b,#081f20);--paper:light-dark(#ffffff,#12292a);--ink:light-dark(#1b2526,#e9efee);
---soft:light-dark(#5b6a6b,#a7b6b5);--line:light-dark(#dfe5e4,#29403f);--gold:light-dark(#b8891a,#e0b84a);
---warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1f7a4d,#6fd49c);--field:light-dark(#f6f8f7,#0d2223);--onbg:#f3f6f5}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:760px;margin:0 auto}
-header{color:var(--onbg)}
-.langs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 18px}
-.langs button{min-height:40px;padding:6px 16px;border-radius:999px;background:transparent;color:var(--onbg);border:1px solid #e0b84a88;font-size:15px}
-.langs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1405}
-.seal .tr{display:block;font-size:14px;line-height:1.6;color:var(--onbg);opacity:.8;margin-top:6px;direction:ltr}
-.seal .tr:empty{display:none}
-h1{font:700 clamp(32px,6vw,48px)/1.15 "Amiri",serif;margin:0 0 8px;text-wrap:balance}
-.seal{margin:0 auto 26px;max-width:620px;text-align:center;border:2px solid var(--gold);border-radius:22px;padding:18px 22px;position:relative;box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px #e0b84a66}
-.seal .orn{display:block;color:var(--gold);font-size:22px;line-height:1;margin-bottom:6px}
-.seal .nm{display:block;font:700 clamp(26px,6vw,36px)/1.4 "Amiri",serif;color:var(--gold)}
-.seal .tx{display:block;font:400 clamp(18px,4.4vw,22px)/1.9 "Amiri",serif;color:var(--onbg);text-wrap:balance}
-.author{display:flex;align-items:center;gap:12px;margin-top:16px}
-.author img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
-.author small{display:block;opacity:.75;font-size:13px}
-.author b{font:700 18px/1.3 "Amiri",serif;color:var(--gold)}
-.byph{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin:0 auto 8px}
-header p{margin:0;opacity:.85;max-width:60ch}
-.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px #0004;margin-top:22px}
-label{font-weight:600;display:block;margin-bottom:6px}
-textarea,input,select{width:100%;font:16px/1.8 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-textarea{min-height:150px;resize:vertical;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:19px}
-textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-button,.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.main{background:var(--gold);border-color:var(--gold);color:#1a1405;flex:1 1 100%;font-size:17px}
-.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.src .btn{flex-direction:column;text-align:center}
-.src small{font-weight:400;color:var(--soft);font-size:13px}.src .btn.main small{color:#3a2c05}
-.meter{margin-top:20px;border-radius:14px;padding:16px;border:2px solid var(--line)}
-.meter.bad{border-color:var(--warn)}.meter.good{border-color:var(--ok)}
-.meter h2{margin:0 0 4px;font-size:19px}
-.meter.bad h2{color:var(--warn)}.meter.good h2{color:var(--ok)}
-.meter ul{margin:8px 0 0;padding-inline-start:20px}.meter li{margin:4px 0}
-.meter li b{color:var(--warn)}
-.note{font-size:14px;color:var(--soft);margin-top:10px}
-.res{margin-top:18px}
-.res .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.res .rh h2{margin:0;font-size:19px}
-.res .item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--field)}
-.res .item .htx{font:400 19px/1.9 "Amiri","IBM Plex Sans Arabic",serif;direction:rtl;text-align:right}
-.res .item .inf{font-size:14px;color:var(--soft);margin-top:8px;direction:rtl;text-align:right;line-height:1.8}
-.res .item .htx.tr{font:400 17px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;direction:ltr;text-align:left}
-.res .item .inf.tr{direction:ltr;text-align:left}
-.res .item .trn{font-size:12px;color:var(--soft);font-style:italic;margin-top:6px;direction:ltr;text-align:left}
-.res .item details.orig{margin-top:8px}.res .item details.orig summary{font-size:13px;color:var(--soft);cursor:pointer;direction:ltr;text-align:left}
-.res .item .inf b{color:var(--ink);font-weight:600}
-.badge{display:inline-block;font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;margin-bottom:8px;color:#fff}
-.badge.s{background:var(--ok)}.badge.h{background:#2f7fa3}.badge.d{background:#9a6f0c}.badge.m{background:var(--warn)}.badge.u{background:#5b6a6b}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-inline-end:8px}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.ext-h{margin:0 0 4px;font-size:19px}
-.bk{font-weight:700;color:var(--gold)}
-.guide{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--field);border-inline-start:5px solid var(--gold);display:flex;flex-direction:column;gap:6px}
-.guide .btn{align-self:flex-start;margin-top:4px}
-.more{margin-top:18px}.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-h3{font:700 24px/1.3 "Amiri",serif;margin:0 0 10px}
-ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:8px 0}
-.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.g{border-radius:10px;padding:10px 12px;background:var(--field);border-inline-start:5px solid}
-.g b{display:block}.g span{font-size:14px;color:var(--soft)}
-.g.s{border-color:var(--ok)}.g.h{border-color:#3b8fb3}.g.d{border-color:var(--gold)}.g.m{border-color:var(--warn)}
-.out{white-space:pre-wrap;background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:15px}
-.toast{min-height:22px;font-size:14px;color:var(--ok);margin-top:6px}
-footer{color:var(--onbg);opacity:.8;font-size:14px;text-align:center}
-@media(max-width:600px){.src,.grades{grid-template-columns:minmax(0,1fr)}}
-</style>
-<!-- GoatCounter -->
-<script data-goatcounter="https://mmw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-<header class="band" style="padding-bottom:0"><div class="wrap">
-<div class="langs" role="group" aria-label="Language">
-<button type="button" data-lang="ar" lang="ar">العربية</button>
-<button type="button" data-lang="fr" lang="fr">Français</button>
-<button type="button" data-lang="en" lang="en">English</button>
-</div>
-<div class="seal" role="img" aria-label="محمد رسول الله صلى الله عليه وسلم بلّغ الرسالة وأدّى الأمانة وجاهد في الله حق جهاده حتى أتاه اليقين">
-<span class="orn">۞</span>
-<span class="nm" lang="ar" dir="rtl">مُحمَّدٌ رسولُ اللهِ ﷺ</span>
-<span class="tx" lang="ar" dir="rtl">بلَّغ الرسالة، وأدَّى الأمانة، وجاهد في الله حقَّ جهاده حتى أتاه اليقين</span>
-<span class="tr" data-t="sealTr"></span>
-</div>
-<h1 data-t="h1"></h1>
-<p data-t="intro"></p>
-<div class="author"><img src="data:image/jpeg;base64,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" alt="محمد الأمين المرتجي الوافي"><div><small data-t="by"></small><b data-t="name"></b></div></div>
-</div></header>
+// ============================================================
+//  تحقّق من الحديث — الخادم (Cloudflare Worker)
+//  © 2026 محمد الأمين المرتجي الوافي — جميع الحقوق محفوظة
+//
+//  يقوم بثلاثة أعمال:
+//   1) بوت تيليجرام: نص، صوت، فيديو → حكم الحديث من الدرر السنية
+//   2) /transcribe : يحوّل مقطع صوت/فيديو مرفوع من الموقع إلى نص
+//   3) /dorar      : وسيط مضمون للموسوعة الحديثية للدرر السنية
+//
+//  الإعدادات (Settings → Variables and Secrets):
+//   BOT_TOKEN       (سري)  رمز البوت من BotFather
+//   OPENAI_API_KEY  (سري)  مفتاح OpenAI لتحويل الصوت إلى نص
+//   WEBHOOK_SECRET  (سري)  أي كلمة سر طويلة من اختيارك
+//   SITE_URL        (نص)   رابط موقعك
+//   DB              (D1)   مكتبة كتب السنة التسعة (تُملأ تلقائياً كل دقيقة)
+// ============================================================
 
-<main class="band"><div class="wrap">
-<section class="card">
-<label for="txt" data-t="lblTxt"></label>
-<textarea id="txt" data-tp="phTxt" dir="auto"></textarea>
-<div class="row">
-<button id="mic" type="button" class="btn" style="background:var(--gold);border-color:var(--gold);color:#1a1405"></button>
-<button id="sample" type="button" data-t="sample"></button>
-<button id="clear" type="button" data-t="clear"></button>
-</div>
-<div class="row" id="upRow" hidden><label class="btn" for="up" style="flex:1 1 100%;background:var(--field)"><span data-t="upBtn"></span></label><input id="up" type="file" accept="video/*,audio/*" hidden></div>
-<div class="row" id="docRow"><label class="btn" for="doc" style="flex:1 1 100%;background:var(--field)"><span data-t="docBtn"></span></label><input id="doc" type="file" accept="image/*,application/pdf,.pdf,.docx,.txt,text/plain" hidden></div>
-<div class="row" id="botRow" hidden><a class="btn" id="botLink" target="_blank" rel="noopener" style="flex:1 1 100%"><span data-t="botBtn"></span></a></div>
-<div id="micmsg" class="note" aria-live="polite"></div>
-<div id="linkhelp" class="meter" style="display:none"></div>
-<div style="margin-top:18px">
-<label for="q" data-t="lblQ"></label>
-<input id="q" data-tp="phQ" dir="auto">
-<div class="row"><button id="go" type="button" class="btn main" data-t="searchBtn"></button></div>
-<div class="note" data-t="tipQ"></div>
-</div>
-<div id="res" class="res" aria-live="polite"></div>
-<div id="ext" class="res" aria-live="polite"></div>
-<div id="meter" class="meter" aria-live="polite"></div>
-<details class="more" id="moreBox"><summary data-t="moreSrc"></summary><div class="src" id="src"></div></details>
-<div class="guide"><b data-t="guideH"></b><span data-t="guide"></span><a class="btn" href="https://www.islamweb.net/ar/fatwa/" target="_blank" rel="noopener" data-t="askLink"></a></div>
-<p class="note" data-t="disc"></p>
-</section>
+const DORAR = "https://dorar.net/dorar_api.json?skey=";
+const MAX_BYTES = 20 * 1024 * 1024;
 
-<section class="card">
-<h3 data-t="howH"></h3>
-<ol class="steps"><li data-t="how1"></li><li data-th="how2"></li><li data-t="how3"></li><li data-t="how4"></li></ol>
-<div class="grades">
-<div class="g s"><b data-t="gS"></b><span data-t="gSd"></span></div>
-<div class="g h"><b data-t="gH"></b><span data-t="gHd"></span></div>
-<div class="g d"><b data-t="gD"></b><span data-t="gDd"></span></div>
-<div class="g m"><b data-t="gM"></b><span data-t="gMd"></span></div>
-</div>
-</section>
+export default {
+  async scheduled(event, env, ctx) {
+    if (env.DB) ctx.waitUntil(importBatch(env).catch(e => console.log("import", e && e.stack || e)));
+  },
 
-<section class="card">
-<h3 data-t="repH"></h3>
-<label for="grade" data-t="lblGrade"></label>
-<select id="grade"><option value="weak"></option><option value="vweak"></option><option value="fab"></option><option value="nobasis"></option></select>
-<label for="link" style="margin-top:12px" data-t="lblLink"></label>
-<input id="link" inputmode="url" placeholder="https://dorar.net/…" dir="ltr">
-<div class="out" id="reply" dir="auto"></div>
-<div class="row"><button id="copy" type="button" class="btn main" data-t="copy"></button></div>
-<div class="toast" id="toast" aria-live="polite"></div>
-</section>
-</div></main>
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    const cors = corsHeaders(origin, env);
 
-<footer class="band" style="padding-top:0"><div class="wrap">
-<span data-t="quote"></span>
-<p id="by" style="font:700 20px/1.6 'Amiri','IBM Plex Sans Arabic',serif;margin:14px 0 0;opacity:1"><img class="byph" src="data:image/jpeg;base64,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" alt=""><span data-t="madeBy"></span> <span data-t="name"></span><br><span style="font-weight:400;font-size:17px" data-t="dua"></span></p>
-<p class="copy" style="font-size:13px;opacity:.85;margin:16px 0 0;line-height:1.7"><span data-t="rights"></span><br><span data-t="official"></span> <a href="https://mmwtashihelhadith.github.io/hadith/MMWTashihelhadith.html" style="color:var(--gold);word-break:break-all" dir="ltr">mmwtashihelhadith.github.io/hadith</a></p>
-</div></footer>
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
 
-<script>
-{
-const T={
-ar:{title:'تحقق من الحديث',sealTr:'',h1:'تحقّق من الحديث قبل أن تنشره',intro:'الصق نص الحديث الذي رأيته على فيسبوك أو واتساب، وسيظهر لك هنا حكم العلماء عليه من الموسوعة الحديثية، مع علامات التحذير.',by:'إعداد',name:'محمد الأمين المرتجي الوافي',
-lblTxt:'الصق نص الحديث، أو رابط المقطع، أو اضغط 🎤 وتكلّم',phTxt:'نص الحديث، أو رابط فيديو من يوتيوب أو تيك توك أو فيسبوك…',mic:'🎤 أدخل الحديث بصوتك',micStop:'⏹ إيقاف الاستماع',sample:'جرّب مثالاً',clear:'مسح',
-lblQ:'كلمات البحث (أهم جزء من الحديث، يمكنك تعديلها)',phQ:'ستظهر هنا تلقائياً',tipQ:'نصيحة: اختصر الكلمات إلى جزء مميز من الحديث (من 5 إلى 10 كلمات) لتكون النتيجة أدق.',
-disc:'هذه الأداة لا تحكم على الحديث بنفسها، بل تعرض لك أحكام العلماء كما هي في الموسوعة الحديثية للدرر السنية.',
-howH:'كيف تقرأ النتيجة في الدرر السنية؟',how1:'ابحث في النتائج عن نص يطابق الحديث الذي وصلك.',how2:'انظر إلى سطر <b>«خلاصة حكم المحدث»</b> واسم العالم الذي حكم عليه.',how3:'إن تعددت الأحكام، فقدّم حكم كبار المحدثين، واسأل أهل العلم عند الاشتباه.',how4:'إن لم تجد الحديث في أي موسوعة، فلا تنسبه إلى النبي ﷺ.',
-gS:'صحيح',gSd:'يجوز نشره ونسبته للنبي ﷺ',gH:'حسن',gHd:'مقبول ويُحتج به',gD:'ضعيف',gDd:'لا يُنسب للنبي ﷺ بصيغة الجزم',gM:'موضوع / لا أصل له',gMd:'مكذوب، يحرم نشره إلا لبيان كذبه',
-repH:'ردّ جاهز على من نشر حديثاً غير صحيح',lblGrade:'حكم الحديث',lblLink:'رابط الحكم (انسخه من الدرر السنية)',copy:'نسخ الرد',copied:'تم النسخ ✓ الصقه في التعليقات.',copyFail:'حدّد النص الظاهر وانسخه يدوياً.',
-grades:{weak:'ضعيف',vweak:'ضعيف جداً',fab:'موضوع (مكذوب)',nobasis:'لا أصل له'},
-reply:(g,l)=>`جزاك الله خيراً على حرصك 🌿\nلكن هذا الحديث حكم عليه أهل العلم بأنه ${g}، فلا يصح نسبته إلى النبي ﷺ.${l?'\nرابط الحكم: '+l:''}\nقال ﷺ: «كفى بالمرء كذباً أن يحدّث بكل ما سمع» (رواه مسلم).\nنسأل الله أن يجعلنا ممن ينشرون الحق.`,
-rights:'© 2026 محمد الأمين المرتجي الوافي — جميع الحقوق محفوظة. يُسمح بمشاركة الرابط، ولا يُسمح بنسخ الموقع أو نشره باسم آخر.',official:'الرابط الرسمي الوحيد:',quote:'«كفى بالمرء كذباً أن يحدّث بكل ما سمع» — رواه مسلم',madeBy:'أعدّ هذه الصفحة: أخوكم',dua:'ادعوا له جزاكم الله خيراً 🤍',
-wait:'بانتظار النص',waitD:'الصق الحديث في الأعلى لتظهر النتيجة.',waitV:'بانتظار نص الحديث',waitVD:'اتبع الخطوات بالأعلى لإخراج كلمات الحديث من المقطع.',
-warnN:n=>n===1?'علامة تحذير واحدة':n===2?'علامتا تحذير':n+' علامات تحذير',warnT:' — الغالب أنه غير صحيح',warnD:'لا تنشره حتى تتأكد من حكمه عبر الروابط أعلاه.',okT:'لا توجد علامات تحذير ظاهرة',okD:'هذا لا يعني أن الحديث صحيح؛ تحقّق من حكمه في الدرر السنية قبل النشر.',
-flags:[['طلب النشر أو المشاركة','الأحاديث الصحيحة لا تأتي بأوامر «انشرها».'],['تهديد لمن لا ينشر','تخويف من لا ينشر علامة واضحة على الكذب.'],['أجر مبالغ فيه','ثواب ضخم على عمل يسير من علامات الوضع.'],['رقم محدد لعدد من ترسل لهم','أسلوب رسائل السلسلة، لا علاقة له بالسنة.'],['وعد بنتيجة سريعة','وعود «ستسمع خبراً سعيداً» من رسائل الخرافة.'],['وصية أو منام منسوب','قصص المنامات والوصايا المتداولة مكذوبة غالباً.'],['تحديد تاريخ أو حدث مستقبلي','تحديد التواريخ بدقة يدل غالباً على الاختلاق.'],['«لا تجعلها تقف عندك»','عبارة مشهورة في المنشورات المكذوبة.']],
-src:[['الدرر السنية','الموسوعة الحديثية — الأهم'],['جوجل داخل الدرر','إن لم تظهر نتيجة في الموسوعة'],['إسلام ويب','فتاوى وتخريج الأحاديث'],['Sunnah.com','الكتب الستة وغيرها']],
-linkH:p=>`وصلك الحديث في مقطع من ${p}؟`,linkD:'لا يمكن للصفحة أن تسمع المقطع من الرابط مباشرة، لكن أخرج كلماته بخطوة واحدة:',linkS2:'تظهر لك علامات التحذير وروابط حكم العلماء تلقائياً.',openClip:'فتح المقطع',
-plat:{yt:'يوتيوب',tt:'تيك توك',fb:'فيسبوك أو إنستجرام',x:'تويتر / X',other:'المقطع'},
-how:{yt:'افتح الفيديو ← اضغط على الوصف ← «عرض النص» (Show transcript) ← انسخ الجزء الذي فيه الحديث والصقه هنا.',tt:'شغّل المقطع ← اضغط ⋯ ← «التسميات التوضيحية» (Captions) لتظهر الكلمات مكتوبة، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده.',fb:'شغّل المقطع مع الترجمة التلقائية إن ظهرت، ثم اكتب الحديث هنا أو اضغط 🎤 وردّده بصوتك.',x:'انسخ نص التغريدة إن كان الحديث مكتوباً، أو شغّل المقطع واضغط 🎤 وردّد الحديث.',other:'شغّل المقطع، ثم اضغط 🎤 وردّد الحديث بصوتك، أو شغّله من جهاز آخر قريب من الميكروفون.'},
-docBtn:'📷 أرفق صورة أو وثيقة فيها الحديث (لقطة شاشة، PDF، Word)',docLoad:'⏳ أقرأ النص من الملف…',docTool:'⏳ أحمّل أداة القراءة (أول مرة فقط)…',docRead:'📄 هذا ما قرأته من الملف، وهذه النتيجة. صحّح كلمات البحث إن لزم:',docErr:'تعذّرت قراءة نص عربي من هذا الملف. جرّب صورة أوضح أو انسخ النص والصقه.',upBtn:'🎬 ارفع فيديو أو تسجيلاً صوتياً فيه الحديث',botBtn:'↪️ أو أرسل المقطع إلى بوت تيليجرام',upLoad:'⏳ أستمع إلى المقطع وأستخرج الحديث…',upHeard:'🎧 سمعتُ في المقطع، وهذه النتيجة:',upErr:'تعذّر سماع المقطع. جرّب مقطعاً أقصر أو اكتب نص الحديث.',upBig:'لم أستطع قراءة صوت هذا المقطع، وهو أكبر من 20 ميغابايت. قصّه من «الصور» ← تعديل، واترك الجزء الذي فيه الحديث فقط، ثم ارفعه.',extBtn:'🔎 بحث موسّع في كتب السنة التسعة',extLoad:(a,b)=>`جارٍ البحث في كتب السنة… (${a} من ${b})`,extH:n=>`نتائج من كتب السنة (${n})`,extNone:'لم يوجد هذا النص في الموسوعة الحديثية ولا في كتب السنة التسعة',extNoneD:'هذا في حد ذاته جواب: الكلام الذي لا يوجد في كتب الحديث لا يجوز نسبته إلى النبي ﷺ. وإن كنت تظنه حديثاً معروفاً، فجرّب كلمات أقل أو أخرى من لفظه.',extErr:'تعذّر تحميل كتب السنة الآن، تحقق من الإنترنت ثم أعد المحاولة.',sahihain:'صحيح — في الصحيحين',gradeBy:'حكم',extSrc:'المصدر: نصوص كتب السنة (البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه، الموطأ، الأربعون النووية، الأحاديث القدسية) مع أحكام الألباني وغيره على السنن.',
-books:{bukhari:'صحيح البخاري',muslim:'صحيح مسلم',abudawud:'سنن أبي داود',tirmidhi:'جامع الترمذي',nasai:'سنن النسائي',ibnmajah:'سنن ابن ماجه',malik:'موطأ مالك',nawawi:'الأربعون النووية',qudsi:'الأحاديث القدسية'},num:'رقم',guideH:'تنبيه: ',guide:'الموقع أداة تحذير وإرشاد، وليس مفتياً. ما ثبت فانشره، وما لم تجده فتوقف عنه، وما اشتبه عليك فاسأل أهل العلم.',askLink:'📚 اسأل أهل العلم (إسلام ويب)',repBtn:'📩 لم أجد الحديث؟ أرسله للمراجعة',repOk:'جزاك الله خيراً، وصل البلاغ وسيُراجَع بإذن الله.',repDone:'أُرسل للمراجعة',repErr:'تعذّر الإرسال الآن، حاول بعد قليل.',missH:'🔴 لم أجد هذا الحديث في الموسوعة الحديثية',missD:'ما ظهر من نتائج أحاديث أخرى لا علاقة لها بنصك. ما لا يوجد في كتب الحديث لا تجوز نسبته إلى النبي ﷺ، فلا تنشره. وإن كان في رسالتك حديث آخر، فعدّل «كلمات البحث» إلى جزء مميز منه.',unrelRes:n=>`نتائج غير مطابقة (${n})`,bestH:'✅ الحديث المطابق وحكمه',nearH:'أقرب ما وجدته',nearD:'لم أجد النص بلفظه تماماً. قارن بنفسك، وأي زيادة غير موجودة هنا لا تثبت.',otherRes:n=>`روايات أخرى مشابهة (${n})`,searching:'جارٍ البحث في الموسوعة الحديثية…',resH:n=>`النتائج من الموسوعة الحديثية (${n})`,matchNote:'تأكد أن النص يطابق الحديث الذي وصلك، ثم انظر إلى حكم العلماء عليه.',noRes:'لم نجد هذا النص في الموسوعة الحديثية',noResD:'جرّب تقصير «كلمات البحث» إلى 3–5 كلمات مميزة من الحديث. وإن لم يوجد أصلاً، فلا تنسبه إلى النبي ﷺ.',apiErr:'تعذّر الاتصال بالموسوعة الآن',apiErrD:'تحقق من الإنترنت ثم أعد المحاولة، أو استعمل الروابط أدناه.',retry:'إعادة البحث',searchBtn:'🔍 ابحث عن الحكم',moreSrc:'مصادر أخرى للتحقق',src0:'المصدر: الدرر السنية — الموسوعة الحديثية',bS:'صحيح',bH:'حسن',bD:'ضعيف',bM:'موضوع / لا أصل له',bU:'انظر الحكم',noSR:'متصفحك لا يدعم الإدخال الصوتي هنا. استخدم زر الميكروفون 🎤 في لوحة مفاتيح جوالك داخل المربع.',listen:'أستمع الآن… ردّد الحديث بالعربية بوضوح.',micDenied:'اسمح للصفحة باستخدام الميكروفون من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح.',micErr:'تعذّر الاستماع، حاول مرة أخرى أو استخدم ميكروفون لوحة المفاتيح.',micSiri:'على الآيفون: فعّل «الإملاء» من الإعدادات ← عام ← لوحة المفاتيح، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.'},
-fr:{title:'Vérifier un hadith',sealTr:'Muhammad, Messager d’Allah ﷺ, a transmis le Message, s’est acquitté du dépôt et a lutté pour Allah comme il se doit, jusqu’à ce que lui vienne la certitude.',h1:'Vérifiez un hadith avant de le partager',intro:'Collez le hadith vu sur Facebook ou WhatsApp : le jugement des savants issu de l’encyclopédie Dorar s’affichera ici, avec les signaux d’alerte.',by:'Réalisé par',name:'Mohamed Lemine Elmourteji Elwavi',
-lblTxt:'Collez le texte du hadith, le lien de la vidéo, ou appuyez sur 🎤 et parlez',phTxt:'Texte du hadith (en arabe de préférence), ou lien YouTube, TikTok, Facebook…',mic:'🎤 Dicter le hadith',micStop:'⏹ Arrêter l’écoute',sample:'Essayer un exemple',clear:'Effacer',
-lblQ:'Mots de recherche (la partie clé du hadith, modifiable)',phQ:'Ils apparaîtront ici automatiquement',tipQ:'Astuce : gardez un passage distinctif du hadith (5 à 10 mots) pour un résultat plus précis. Dorar fonctionne avec le texte arabe.',
-disc:'Cet outil ne juge pas le hadith lui-même : il vous alerte et vous mène aux jugements des savants dans les encyclopédies de hadith reconnues.',
-howH:'Comment lire le résultat sur Dorar ?',how1:'Cherchez dans les résultats un texte identique au hadith reçu.',how2:'Regardez la ligne <b>« خلاصة حكم المحدث »</b> (verdict du spécialiste) et le nom du savant.',how3:'Si les jugements divergent, privilégiez les grands spécialistes et demandez aux gens de science en cas de doute.',how4:'Si le hadith n’apparaît dans aucune encyclopédie, ne l’attribuez pas au Prophète ﷺ.',
-gS:'Sahîh (authentique)',gSd:'Peut être partagé et attribué au Prophète ﷺ',gH:'Hasan (bon)',gHd:'Accepté et utilisable comme preuve',gD:'Da‘îf (faible)',gDd:'Ne pas l’attribuer au Prophète ﷺ de façon affirmative',gM:'Mawdû‘ / sans fondement',gMd:'Inventé : interdit de le diffuser, sauf pour dénoncer sa fausseté',
-repH:'Réponse prête pour qui partage un hadith non authentique',lblGrade:'Jugement du hadith',lblLink:'Lien du jugement (copié depuis Dorar)',copy:'Copier la réponse',copied:'Copié ✓ Collez-la en commentaire.',copyFail:'Sélectionnez le texte affiché et copiez-le manuellement.',
-grades:{weak:'faible (da‘îf)',vweak:'très faible',fab:'inventé (mawdû‘)',nobasis:'sans fondement'},
-reply:(g,l)=>`Qu’Allah vous récompense pour votre bonne intention 🌿\nMais les savants ont jugé ce hadith ${g} : on ne peut donc pas l’attribuer au Prophète ﷺ.${l?'\nLien du jugement : '+l:''}\nLe Prophète ﷺ a dit : « Il suffit à l’homme comme mensonge de répéter tout ce qu’il entend. » (Muslim)\nQu’Allah fasse de nous des gens qui diffusent la vérité.`,
-rights:'© 2026 Mohamed Lemine Elmourteji Elwavi — Tous droits réservés. Partager le lien est permis ; copier le site ou le publier sous un autre nom ne l’est pas.',official:'Seul lien officiel :',quote:'« Il suffit à l’homme comme mensonge de répéter tout ce qu’il entend. » — Muslim',madeBy:'Page réalisée par votre frère',dua:'Faites des invocations pour lui, qu’Allah vous récompense 🤍',
-wait:'En attente du texte',waitD:'Collez le hadith ci-dessus pour voir le résultat.',waitV:'En attente du texte du hadith',waitVD:'Suivez les étapes ci-dessus pour extraire les mots de la vidéo.',
-warnN:n=>n===1?'1 signal d’alerte':n+' signaux d’alerte',warnT:' — probablement non authentique',warnD:'Ne le partagez pas avant d’avoir vérifié son jugement via les liens ci-dessus.',okT:'Aucun signal d’alerte visible',okD:'Cela ne veut pas dire que le hadith est authentique : vérifiez son jugement sur Dorar avant de le partager.',
-flags:[['Demande de partager','Les hadiths authentiques ne viennent pas avec l’ordre « partagez ».'],['Menace contre qui ne partage pas','Effrayer celui qui ne partage pas est un signe clair de mensonge.'],['Récompense exagérée','Une récompense énorme pour un acte minime est un signe d’invention.'],['Nombre précis de destinataires','Style des chaînes de messages, sans lien avec la Sunna.'],['Promesse de résultat rapide','Les promesses du type « vous recevrez une bonne nouvelle » relèvent de la superstition.'],['Testament ou rêve attribué','Les récits de rêves et testaments qui circulent sont souvent inventés.'],['Date ou événement futur précis','Fixer des dates précises indique souvent une invention.'],['« Ne la laissez pas s’arrêter chez vous »','Formule typique des publications mensongères.']],
-src:[['Dorar (الدرر السنية)','Encyclopédie de hadith — la principale'],['Google dans Dorar','Si l’encyclopédie ne trouve rien'],['IslamWeb','Fatwas et takhrîj des hadiths'],['Sunnah.com','Les six livres et d’autres (en anglais)']],
-linkH:p=>`Hadith reçu dans une vidéo ${p} ?`,linkD:'La page ne peut pas écouter la vidéo depuis le lien, mais vous pouvez en extraire les mots en une étape :',linkS2:'Les signaux d’alerte et les liens vers le jugement apparaîtront automatiquement.',openClip:'Ouvrir la vidéo',
-plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook ou Instagram',x:'Twitter / X',other:''},
-how:{yt:'Ouvrez la vidéo ← touchez la description ← « Afficher la transcription » ← copiez le passage du hadith et collez-le ici.',tt:'Lancez la vidéo ← touchez ⋯ ← « Sous-titres » pour voir le texte, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',fb:'Lancez la vidéo avec les sous-titres automatiques s’ils existent, puis écrivez le hadith ici ou touchez 🎤 et répétez-le.',x:'Copiez le texte du tweet si le hadith est écrit, ou lancez la vidéo et touchez 🎤 pour le répéter.',other:'Lancez la vidéo, puis touchez 🎤 et répétez le hadith, ou faites-la jouer sur un autre appareil près du micro.'},
-docBtn:'📷 Joindre une image ou un document (capture, PDF, Word)',docLoad:'⏳ Lecture du texte du fichier…',docTool:'⏳ Chargement de l’outil de lecture (première fois seulement)…',docRead:'📄 Voici le texte lu dans le fichier, et le résultat. Corrigez les mots de recherche si besoin :',docErr:'Impossible de lire un texte arabe dans ce fichier. Essayez une image plus nette ou copiez le texte.',upBtn:'🎬 Téléverser une vidéo ou un audio contenant le hadith',botBtn:'↪️ Ou envoyer la vidéo au bot Telegram',upLoad:'⏳ J’écoute l’extrait et j’extrais le hadith…',upHeard:'🎧 Voici ce que j’ai entendu, et le résultat :',upErr:'Impossible d’écouter l’extrait. Essayez un extrait plus court ou écrivez le hadith.',upBig:'Fichier de plus de 20 Mo : choisissez un extrait plus court.',extBtn:'🔎 Recherche étendue dans les neuf livres de la Sunna',extLoad:(a,b)=>`Recherche dans les livres de la Sunna… (${a} sur ${b})`,extH:n=>`Résultats des livres de la Sunna (${n})`,extNone:'Ce texte n’existe ni dans l’encyclopédie Dorar ni dans les neuf livres de la Sunna',extNoneD:'C’est en soi une réponse : ce qui ne figure pas dans les livres de hadith ne doit pas être attribué au Prophète ﷺ. Si vous pensez à un hadith connu, essayez d’autres mots (en arabe).',extErr:'Impossible de charger les livres de la Sunna pour l’instant, vérifiez Internet et réessayez.',sahihain:'Authentique — dans les deux Sahîh',gradeBy:'Jugement',extSrc:'Source : textes des livres de la Sunna (Bukhârî, Muslim, Abû Dâwûd, Tirmidhî, Nasâ’î, Ibn Mâja, Muwatta’, 40 de Nawawî, hadiths qudsî) avec les jugements d’al-Albânî et d’autres sur les Sunan.',
-books:{bukhari:'Sahîh al-Bukhârî',muslim:'Sahîh Muslim',abudawud:'Sunan Abû Dâwûd',tirmidhi:'Jâmi‘ at-Tirmidhî',nasai:'Sunan an-Nasâ’î',ibnmajah:'Sunan Ibn Mâja',malik:'Muwatta’ Mâlik',nawawi:'Les 40 hadiths de Nawawî',qudsi:'Hadiths qudsî'},num:'n°',trNote:'Traduction automatique du sens — seul le texte arabe fait foi.',trBook:'Traduction publiée du recueil — le texte arabe fait foi.',origAr:'Texte arabe original',trWait:'Traduction…',LB:{'الراوي':'Rapporteur','المحدث':'Savant','المصدر':'Source','الصفحة أو الرقم':'Page ou numéro','خلاصة حكم المحدث':'Verdict du savant','التخريج':'Référence'},guideH:'Note : ',guide:'Ce site est un outil d’alerte et d’orientation, pas une fatwa. Ce qui est établi, partagez-le ; ce que vous ne trouvez pas, abstenez-vous ; en cas de doute, demandez aux savants.',askLink:'📚 Demander aux savants (IslamWeb)',repBtn:'📩 Hadith introuvable ? Envoyez-le pour vérification',repOk:'Qu’Allah vous récompense, le signalement a été reçu.',repDone:'Envoyé pour vérification',repErr:'Envoi impossible pour l’instant, réessayez.',missH:'🔴 Ce hadith est introuvable dans l’encyclopédie',missD:'Les résultats trouvés sont d’autres hadiths sans rapport. Ce qui ne figure pas dans les livres de hadith ne doit pas être attribué au Prophète ﷺ : ne le partagez pas.',unrelRes:n=>`Résultats non correspondants (${n})`,bestH:'✅ Le hadith correspondant et son jugement',nearH:'Le plus proche trouvé',nearD:'Texte non trouvé mot pour mot. Comparez vous-même : tout ajout absent ici n’est pas établi.',otherRes:n=>`Autres versions proches (${n})`,searching:'Recherche dans l’encyclopédie de hadith…',resH:n=>`Résultats de l’encyclopédie Dorar (${n})`,matchNote:'Vérifiez que le texte correspond au hadith reçu, puis regardez le jugement des savants (en arabe).',noRes:'Ce texte n’a pas été trouvé dans l’encyclopédie',noResD:'Essayez de réduire les « mots de recherche » à 3–5 mots distinctifs (en arabe). S’il n’existe pas, ne l’attribuez pas au Prophète ﷺ.',apiErr:'Connexion à l’encyclopédie impossible pour l’instant',apiErrD:'Vérifiez Internet et réessayez, ou utilisez les liens ci-dessous.',retry:'Réessayer',searchBtn:'🔍 Chercher le jugement',moreSrc:'Autres sources de vérification',src0:'Source : Dorar as-Saniyya — encyclopédie de hadith',bS:'Authentique (sahîh)',bH:'Bon (hasan)',bD:'Faible (da‘îf)',bM:'Inventé / sans fondement',bU:'Voir le jugement',noSR:'Votre navigateur ne permet pas la dictée ici. Utilisez le micro 🎤 du clavier de votre téléphone dans la zone de texte.',listen:'J’écoute… récitez le hadith en arabe, clairement.',micDenied:'Autorisez le micro dans les réglages du navigateur, ou utilisez le micro du clavier.',micErr:'Écoute impossible, réessayez ou utilisez le micro du clavier.',micSiri:'Sur iPhone : activez « Dictée » dans Réglages ← Général ← Clavier, ou utilisez le micro 🎤 du clavier dans la zone de texte.'},
-en:{title:'Verify a Hadith',sealTr:'Muhammad, the Messenger of Allah ﷺ, conveyed the Message, fulfilled the trust, and strove for Allah as He deserves until certainty came to him.',h1:'Verify a hadith before you share it',intro:'Paste the hadith you saw on Facebook or WhatsApp and the scholars’ verdict from the Dorar encyclopedia will appear right here, with warning signs.',by:'Made by',name:'Mohamed Lemine Elmourteji Elwavi',
-lblTxt:'Paste the hadith text, a video link, or tap 🎤 and speak',phTxt:'Hadith text (Arabic preferred), or a YouTube, TikTok or Facebook link…',mic:'🎤 Speak the hadith',micStop:'⏹ Stop listening',sample:'Try an example',clear:'Clear',
-lblQ:'Search words (the key part of the hadith, editable)',phQ:'They will appear here automatically',tipQ:'Tip: keep a distinctive part of the hadith (5–10 words) for a more precise result. Dorar works with the Arabic text.',
-disc:'This tool does not grade the hadith itself: it warns you and takes you to the scholars’ verdicts in trusted hadith encyclopedias.',
-howH:'How to read the result on Dorar',how1:'Look in the results for a text matching the hadith you received.',how2:'Check the line <b>“خلاصة حكم المحدث”</b> (the specialist’s verdict) and the scholar’s name.',how3:'If verdicts differ, give priority to the leading hadith scholars, and ask people of knowledge when in doubt.',how4:'If the hadith is not found in any encyclopedia, do not attribute it to the Prophet ﷺ.',
-gS:'Sahih (authentic)',gSd:'May be shared and attributed to the Prophet ﷺ',gH:'Hasan (good)',gHd:'Accepted and used as evidence',gD:'Da‘if (weak)',gDd:'Not to be attributed to the Prophet ﷺ with certainty',gM:'Mawdu‘ / no basis',gMd:'Fabricated: forbidden to spread except to expose it',
-repH:'Ready reply for someone who shared an unauthentic hadith',lblGrade:'Verdict on the hadith',lblLink:'Link to the verdict (copied from Dorar)',copy:'Copy reply',copied:'Copied ✓ Paste it in the comments.',copyFail:'Select the text shown and copy it manually.',
-grades:{weak:'weak (da‘if)',vweak:'very weak',fab:'fabricated (mawdu‘)',nobasis:'without basis'},
-reply:(g,l)=>`May Allah reward you for your good intention 🌿\nBut the scholars graded this hadith as ${g}, so it cannot be attributed to the Prophet ﷺ.${l?'\nVerdict link: '+l:''}\nThe Prophet ﷺ said: “It is enough of a lie for a person to repeat everything he hears.” (Muslim)\nMay Allah make us among those who spread the truth.`,
-rights:'© 2026 Mohamed Lemine Elmourteji Elwavi — All rights reserved. Sharing the link is welcome; copying the site or publishing it under another name is not permitted.',official:'The only official link:',quote:'“It is enough of a lie for a person to repeat everything he hears.” — Muslim',madeBy:'Page made by your brother',dua:'Please make du‘a for him, may Allah reward you 🤍',
-wait:'Waiting for text',waitD:'Paste the hadith above to see the result.',waitV:'Waiting for the hadith text',waitVD:'Follow the steps above to get the words out of the video.',
-warnN:n=>n===1?'1 warning sign':n+' warning signs',warnT:' — most likely not authentic',warnD:'Do not share it until you have checked its verdict through the links above.',okT:'No visible warning signs',okD:'This does not mean the hadith is authentic: check its verdict on Dorar before sharing.',
-flags:[['Asks you to share','Authentic hadiths do not come with “share this” orders.'],['Threatens those who don’t share','Scaring people who don’t share is a clear sign of a lie.'],['Exaggerated reward','A huge reward for a small deed is a sign of fabrication.'],['Exact number of recipients','Chain-message style, unrelated to the Sunnah.'],['Promise of quick results','“You will hear good news” promises are superstition.'],['Attributed will or dream','Circulating dream stories and “wills” are usually fabricated.'],['Precise date or future event','Setting precise dates usually indicates fabrication.'],['“Don’t let it stop with you”','A typical phrase in fake posts.']],
-src:[['Dorar (الدرر السنية)','Hadith encyclopedia — the main one'],['Google inside Dorar','If the encyclopedia finds nothing'],['IslamWeb','Fatwas and hadith sourcing'],['Sunnah.com','The six books and more (English)']],
-linkH:p=>`Got the hadith in a ${p} video?`,linkD:'The page can’t listen to the video from its link, but you can get its words out in one step:',linkS2:'Warning signs and verdict links will then appear automatically.',openClip:'Open the video',
-plat:{yt:'YouTube',tt:'TikTok',fb:'Facebook or Instagram',x:'Twitter / X',other:''},
-how:{yt:'Open the video ← tap the description ← “Show transcript” ← copy the part with the hadith and paste it here.',tt:'Play the video ← tap ⋯ ← “Captions” to see the words, then type the hadith here or tap 🎤 and repeat it.',fb:'Play the video with auto-captions if available, then type the hadith here or tap 🎤 and repeat it.',x:'Copy the tweet text if the hadith is written, or play the video and tap 🎤 to repeat it.',other:'Play the video, then tap 🎤 and repeat the hadith, or play it on another device near the microphone.'},
-docBtn:'📷 Attach an image or document (screenshot, PDF, Word)',docLoad:'⏳ Reading the text from the file…',docTool:'⏳ Loading the reading tool (first time only)…',docRead:'📄 Here is the text read from the file, and the result. Fix the search words if needed:',docErr:'Could not read Arabic text from this file. Try a clearer image or copy the text.',upBtn:'🎬 Upload a video or audio containing the hadith',botBtn:'↪️ Or send the clip to the Telegram bot',upLoad:'⏳ Listening to the clip and extracting the hadith…',upHeard:'🎧 Here is what I heard, and the result:',upErr:'Could not listen to the clip. Try a shorter clip or type the hadith.',upBig:'The file is over 20 MB, choose a shorter clip.',extBtn:'🔎 Extended search in the nine books of Sunnah',extLoad:(a,b)=>`Searching the books of Sunnah… (${a} of ${b})`,extH:n=>`Results from the books of Sunnah (${n})`,extNone:'This text is not in the Dorar encyclopedia nor in the nine books of Sunnah',extNoneD:'That itself is an answer: what is not found in the hadith books must not be attributed to the Prophet ﷺ. If you think it is a known hadith, try other words (in Arabic).',extErr:'Could not load the books of Sunnah right now, check your internet and try again.',sahihain:'Authentic — in Bukhari and Muslim',gradeBy:'Grade',extSrc:'Source: texts of the books of Sunnah (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa’i, Ibn Majah, Muwatta, Nawawi’s 40, Qudsi) with grades by al-Albani and others on the Sunan.',
-books:{bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abu Dawud',tirmidhi:'Jami‘ at-Tirmidhi',nasai:'Sunan an-Nasa’i',ibnmajah:'Sunan Ibn Majah',malik:'Muwatta Malik',nawawi:'Nawawi’s 40 Hadith',qudsi:'Hadith Qudsi'},num:'no.',trNote:'Machine translation of the meaning — only the Arabic text is authoritative.',trBook:'Published translation of the collection — the Arabic text is authoritative.',origAr:'Original Arabic text',trWait:'Translating…',LB:{'الراوي':'Narrator','المحدث':'Scholar','المصدر':'Source','الصفحة أو الرقم':'Page or number','خلاصة حكم المحدث':'Scholar’s verdict','التخريج':'Reference'},guideH:'Note: ',guide:'This site is a warning and guidance tool, not a fatwa. Share what is established, hold back from what you cannot find, and ask the scholars when in doubt.',askLink:'📚 Ask the scholars (IslamWeb)',repBtn:'📩 Hadith not found? Send it for review',repOk:'May Allah reward you, the report was received.',repDone:'Sent for review',repErr:'Could not send right now, try again.',missH:'🔴 This hadith was not found in the encyclopedia',missD:'The results shown are other, unrelated hadiths. What is not found in the hadith books must not be attributed to the Prophet ﷺ: do not share it.',unrelRes:n=>`Unrelated results (${n})`,bestH:'✅ Matching hadith and its verdict',nearH:'Closest match found',nearD:'Not found word for word. Compare yourself: any addition not found here is not established.',otherRes:n=>`Other similar narrations (${n})`,searching:'Searching the hadith encyclopedia…',resH:n=>`Results from the Dorar encyclopedia (${n})`,matchNote:'Make sure the text matches the hadith you received, then look at the scholars’ verdict (in Arabic).',noRes:'This text was not found in the encyclopedia',noResD:'Try shortening the “search words” to 3–5 distinctive Arabic words. If it does not exist at all, do not attribute it to the Prophet ﷺ.',apiErr:'Could not reach the encyclopedia right now',apiErrD:'Check your internet and try again, or use the links below.',retry:'Search again',searchBtn:'🔍 Find the verdict',moreSrc:'Other sources to check',src0:'Source: Dorar as-Saniyya hadith encyclopedia',bS:'Authentic (sahih)',bH:'Good (hasan)',bD:'Weak (da‘if)',bM:'Fabricated / no basis',bU:'See verdict',noSR:'Your browser doesn’t support voice input here. Use the 🎤 microphone on your phone’s keyboard inside the text box.',listen:'Listening… recite the hadith in Arabic, clearly.',micDenied:'Allow microphone access in your browser settings, or use the keyboard microphone.',micErr:'Couldn’t listen, try again or use the keyboard microphone.',micSiri:'On iPhone: turn on “Dictation” in Settings ← General ← Keyboard, or use the keyboard 🎤 microphone inside the text box.'}
-};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let L='ar';
-const t=k=>T[L][k];
-const SAMPLE='قال رسول الله ﷺ: من قال سبحان الله وبحمده عند النوم بُني له ألف قصر في الجنة، ومن لم ينشرها فهو آثم. انشرها ولك الأجر، أرسلها لعشرة أشخاص!';
-const FLAGRE=[
- /انشر(ها|ه|وها)?|شارك(ها)?|أرسل(ها)?|ارسل(ها)?|\bpartage[zr]?\b|\bshare (this|it)\b|\bforward (this|it)\b|\benvoie[zr]?\b/i,
- /(من\s+)?لم\s+ي(نشر|رسل|شارك)|إن لم ت(نشر|رسل)|آثم|ذنب.{0,15}(نشر|ترسل)|si (tu|vous) ne (la |le )?partage|if you (don'?t|do not) share|if you ignore/i,
- /(أجر|ثواب)\s*(ألف|مائة|مئة|سبعين|سبعون)|ألف\s+(قصر|حسنة|شهيد|حجة|عمرة)|(\d{3,})\s*(حسنة|قصر)|\b(1000|mille|thousand)\s+(palais|palaces|hasanat|bonnes actions|good deeds)/i,
- /لعشرة|ل\s*\d+\s*(أشخاص|اشخاص)|عشر(ة)?\s+(أشخاص|اشخاص)|\b(à|a|to)\s+\d+\s+(personnes|people|amis|friends|contacts)/i,
- /خلال\s+\d+\s*(أيام|ساعات|يوم)|ستسمع\s+خبر|سيأتيك\s+(خير|فرج)|bonne nouvelle dans|good news (with)?in/i,
- /وصية\s+(الشيخ|خادم)|رأى\s+(النبي|الرسول)\s+في\s+المنام|حامل\s+مفاتيح/,
- /عام\s+\d{4}|سنة\s+\d{4}|في\s+رمضان\s+القادم/,
- /لا\s+تجعل(ها)?\s+تقف\s+عندك|لا\s+توقف(ها)?|ne (la |le )?laisse[zr]? pas s.arr[eê]ter|don'?t let (it|this) stop/i
-];
-const AR=/[ء-ي]/;
-const normAr=s=>s.replace(/https?:\/\/\S+|(www\.)?\S+\.(com|be|watch)\/\S*/g,' ').replace(/[ً-ٰٟـ]/g,'')
- .replace(/ﷺ|صلى\s*الله\s*عليه\s*و\s*سلم|عليه\s+الصلاة\s+والسلام|رضي\s+الله\s+عن(ه|ها|هم)/g,' ')
- .replace(/(قال|يقول)\s+(رسول\s+الله|النبي|الرسول)/g,' ').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
-const normLat=s=>s.replace(/https?:\/\/\S+/g,' ').replace(/ﷺ|\((saw|pbuh|sws)\)|peace be upon him|paix et salut sur lui|que la paix soit sur lui/gi,' ')
- .replace(/(the )?(prophet|messenger of allah)( said)?|le (prophète|messager d.allah)( a dit)?/gi,' ').replace(/[^\p{L}\s']/gu,' ').replace(/\s+/g,' ').trim();
-const hasText=s=>AR.test(s)?!!normAr(s):!!normLat(s);
-const coreQuery=s=>{s=s.replace(/\S*(https?:|www\.|\.com|\.be\/|\.watch|\/)\S*/gi,' ');
- let cut=s.split(/انشر|شارك|أرسل|ارسل|ومن\s+لم|لا\s+تجعل|partage|share this|forward/i)[0];
- const ci=cut.search(/[:：]/);if(ci>0&&cut.slice(0,ci).trim().split(/\s+/).length<=3)cut=cut.slice(ci+1);
- const w=(AR.test(cut)?normAr(cut):normLat(cut)).split(' ').filter(x=>x.length>1);
- return w.slice(0,10).join(' ');
-};
-const SRCU=[q=>'https://dorar.net/hadith/search?q='+encodeURIComponent(q),q=>'https://www.google.com/search?q='+encodeURIComponent('site:dorar.net '+q),q=>'https://www.google.com/search?q='+encodeURIComponent('site:islamweb.net '+q),q=>'https://sunnah.com/search?q='+encodeURIComponent(q)];
-let edited=false;
-const gc=(ev,ti)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,title:ti||ev,event:true})}catch(e){}};
-let lastChecked='',tmr;
-const trackCheck=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const s=$('txt').value.trim();if(s.length>15&&s!==lastChecked&&s!==SAMPLE){lastChecked=s;gc('check-hadith-'+L,'فحص حديث')}},2000)};
-const renderSrc=()=>{
- const q=$('q').value.trim(), S=t('src');
- $('src').innerHTML=q?SRCU.map((f,i)=>`<a data-i="${i}" class="btn${i===0?' main':''}" href="${esc(f(q))}" target="_blank" rel="noopener">${esc(S[i][0])}<small>${esc(S[i][1])}</small></a>`).join(''):'';
-};
-const renderMeter=()=>{
- const s=$('txt').value, m=$('meter');m.style.display='';
- if(!s.trim()){m.className='meter';m.innerHTML=`<h2>${esc(t('wait'))}</h2><div class="note">${esc(t('waitD'))}</div>`;return}
- if(!hasText(s)){m.className='meter';m.innerHTML=`<h2>${esc(t('waitV'))}</h2><div class="note">${esc(t('waitVD'))}</div>`;return}
- const n=AR.test(s)?normAr(s):s, F=t('flags'), hits=FLAGRE.map((r,i)=>(r.test(n)||r.test(s))?i:-1).filter(i=>i>=0);
- if(hits.length){m.className='meter bad';
-  m.innerHTML=`<h2>${esc(t('warnN')(hits.length)+t('warnT'))}</h2><ul>${hits.map(i=>`<li><b>${esc(F[i][0])}:</b> ${esc(F[i][1])}</li>`).join('')}</ul><div class="note">${esc(t('warnD'))}</div>`;
- }else{m.className='meter good';m.innerHTML=`<h2>${esc(t('okT'))}</h2><div class="note">${esc(t('okD'))}</div>`;}
-};
-const renderReply=()=>{$('reply').textContent=t('reply')(t('grades')[$('grade').value],$('link').value.trim())};
-const URLRE=/https?:\/\/\S+|(www\.)?(youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|x\.com|twitter\.com)\/\S*/gi;
-let linkCounted='';
-const renderLink=()=>{
- const s=$('txt').value, m=s.match(URLRE), box=$('linkhelp');
- if(!m){box.style.display='none';return}
- const u=m[0].toLowerCase(), k=/youtu/.test(u)?'yt':/tiktok/.test(u)?'tt':/facebook|fb\.watch|instagram/.test(u)?'fb':/x\.com|twitter/.test(u)?'x':'other';
- box.style.display='block';box.className='meter';
- box.innerHTML=`<h2>${esc(t('linkH')(t('plat')[k]))}</h2><div>${esc(t('linkD'))}</div><ol class="steps"><li>${esc(t('how')[k])}</li><li>${esc(t('linkS2'))}</li></ol><div class="row"><a class="btn" href="${esc(m[0].startsWith('http')?m[0]:'https://'+m[0])}" target="_blank" rel="noopener">${esc(t('openClip'))}</a></div>`;
- if(m[0]!==linkCounted){linkCounted=m[0];gc('link-'+k,'رابط مقطع')}
-};
-const nkS=x=>String(x).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
-const ALLOW={DIV:1,SPAN:1,B:1,STRONG:1,BR:1,P:1,HR:1,EM:1,I:1};
-const clean=html=>{const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');const out=document.createElement('div');
- const walk=(src,dst)=>{for(const n of src.childNodes){if(n.nodeType===3){dst.appendChild(document.createTextNode(n.textContent))}else if(n.nodeType===1){if(ALLOW[n.tagName]){const e=document.createElement(n.tagName);const c=(n.getAttribute('class')||'').split(/\s+/).filter(x=>/^(hadith|hadith-info|info-subtitle|search-keys)$/.test(x));if(c.length)e.className=c.join(' ');walk(n,e);dst.appendChild(e)}else if(!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|IMG|SVG)$/.test(n.tagName)){walk(n,dst)}}}};
- walk(d.body.firstChild,out);return out};
-const gradeOf=txt=>{const m=txt.match(/خلاصة حكم المحدث\s*:?\s*([^\n]{0,80})/);const g=(m?m[1]:'').trim();
- if(/موضوع|باطل|لا أصل|كذب|مكذوب|منكر جدا/.test(g))return['m',g];if(/صحيح لغيره/.test(g))return['s',g];if(/حسن لغيره|يتقوى|فيتقوى|يرتقي|بشواهده|بمجموع طرقه/.test(g))return['h',g];if(/رجاله ثقات|رجاله رجال الصحيح|رجاله موثقون/.test(g)&&!/ضعيف جدا|منكر/.test(g))return['u',g];if(/ضعيف|منكر|شاذ|لا يصح|لم يثبت|مرسل|منقطع/.test(g))return['d',g];if(/حسن/.test(g))return['h',g];if(/صحيح|إسناده صحيح|متفق|ثابت|أخرجه البخاري|أخرجه مسلم/.test(g))return['s',g];return['u',g]};
-let reqId=0,lastQ='',qTimer;
-const parts=q=>{const w=q.split(' ').filter(Boolean);const a=[w.slice(0,8).join(' ')];if(w.length>5)a.push(w.slice(0,5).join(' '));if(w.length>6)a.push(w.slice(2,6).join(' '));return [...new Set(a)].filter(x=>x.split(' ').length>=2)};
-const jsonp=q=>new Promise((ok,ko)=>{const cb='__dr'+Date.now()+Math.floor(Math.random()*1e6);const sc=document.createElement('script');let done=false;
- const end=()=>{try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
- window[cb]=d=>{done=true;end();ok(d)};sc.onerror=()=>{if(!done){end();ko(new Error('net'))}};
- setTimeout(()=>{if(!done){end();ko(new Error('timeout'))}},5000);
- sc.charset='utf-8';sc.src=API(q)+'&callback='+cb;document.head.appendChild(sc)});
-const API=q=>'https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q);
-// ======== الإعدادات: رابط الخادم واسم البوت ========
-const WORKER='https://hadith.mortejiwafi.workers.dev';
-const BOT='MMWTashihelhadithBot';
-// ===================================================
-const getJSON=async(url)=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);
- try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('http');const txt=new TextDecoder('utf-8').decode(await r.arrayBuffer());
-  const a=txt.indexOf('{'),b=txt.lastIndexOf('}');return JSON.parse(txt.slice(a,b+1))}finally{clearTimeout(tm)}};
-const WAYS=[...(WORKER?[q=>getJSON(WORKER+'/dorar?q='+encodeURIComponent(q))]:[]),q=>getJSON(API(q)),q=>getJSON('https://api.allorigins.win/raw?url='+encodeURIComponent(API(q))),q=>getJSON('https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(API(q))),q=>getJSON('https://corsproxy.io/?url='+encodeURIComponent(API(q))),q=>getJSON('https://thingproxy.freeboard.io/fetch/'+API(q)),q=>jsonp(q)];
-let way=-1;
-const dorar=async q=>{const order=way>=0?[way,...WAYS.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...WAYS.keys()];
- for(const i of order){try{const d=await WAYS[i](q);if(d&&d.ahadith){way=i;return d}}catch(e){}}throw new Error('all failed')};
-// ===== ترجمة النتائج عند اختيار الفرنسية أو الإنجليزية =====
-const TRC={};
-const VERD={fr:{'صحيح':'Authentique (sahîh)','إسناده صحيح':'Chaîne authentique','حسن':'Bon (hasan)','إسناده حسن':'Chaîne bonne (hasan)','حسن صحيح':'Hasan sahîh','صحيح لغيره':'Authentique par d’autres voies','حسن لغيره':'Hasan par d’autres voies','ضعيف':'Faible (da‘îf)','إسناده ضعيف':'Chaîne faible','ضعيف جدا':'Très faible','موضوع':'Inventé (mawdû‘)','منكر':'Rejeté (munkar)','باطل':'Faux (bâtil)','لا أصل له':'Sans fondement','[صحيح]':'[Authentique]','[حسن]':'[Bon]','[ضعيف]':'[Faible]','[موضوع]':'[Inventé]'},
- en:{'صحيح':'Authentic (sahih)','إسناده صحيح':'Authentic chain','حسن':'Good (hasan)','إسناده حسن':'Good chain (hasan)','حسن صحيح':'Hasan sahih','صحيح لغيره':'Authentic through other routes','حسن لغيره':'Hasan through other routes','ضعيف':'Weak (da‘if)','إسناده ضعيف':'Weak chain','ضعيف جدا':'Very weak','موضوع':'Fabricated (mawdu‘)','منكر':'Rejected (munkar)','باطل':'False (batil)','لا أصل له':'Baseless','[صحيح]':'[Authentic]','[حسن]':'[Good]','[ضعيف]':'[Weak]','[موضوع]':'[Fabricated]'}};
-const trBatch=async(texts,to)=>{const need=[...new Set(texts.filter(x=>x&&TRC[to+'|'+x]===undefined))];
- for(let i=0;i<need.length;i+=12){const part=need.slice(i,i+12);
-  try{const r=await fetch(WORKER+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts:part,to})});const d=await r.json();
-   part.forEach((x,j)=>{const o=d&&d.out&&d.out[j];if(o)TRC[to+'|'+x]=o})}catch(e){}}
- return texts.map(x=>TRC[to+'|'+x]||'')};
-const trItem=async(it,lang)=>{if(lang==='ar'||!WORKER||it.dataset.tr)return;it.dataset.tr='1';
- const tx=it.querySelector('.htx'),inf=it.querySelector('.inf');const ar=tx.textContent;
- const nodes=[];if(inf){const w=document.createTreeWalker(inf,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.tagName==='B'){const k=n.textContent.replace(/[:：\s]+$/,'').trim();const lb=t('LB')[k];n.textContent=(lb||k)+': ';if(!lb)nodes.push([n,k])}else if(/[؀-ۿ]/.test(n.textContent)){const v=n.textContent.trim();const vv=VERD[lang][v.replace(/[\s.]+$/,'')];if(vv)n.textContent=' '+vv+' ';else nodes.push([n,v])}}inf.classList.add('tr')}
- tx.textContent=t('trWait');tx.classList.add('tr');
- const out=await trBatch([ar,...nodes.map(x=>x[1])],lang);if(L!==lang)return;
- if(out[0]){tx.textContent=out[0];const nt=document.createElement('div');nt.className='trn';nt.textContent=t('trNote');tx.after(nt)}else{tx.textContent=ar;tx.classList.remove('tr')}
- nodes.forEach(([n,v],i)=>{if(out[i+1])n.textContent=' '+out[i+1]+' '});
- if(out[0]){const dt=document.createElement('details');dt.className='orig';const sm=document.createElement('summary');sm.textContent=t('origAr');const o=document.createElement('div');o.className='htx';o.textContent=ar;dt.append(sm,o);it.appendChild(dt)}};
-const bookTr=async(b,n,lang)=>{const ed=(lang==='fr'?'fra-':'eng-')+b;const k='bk|'+ed+'|'+n;if(TRC[k]!==undefined)return TRC[k];
- for(const u of ['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+ed+'/'+n+'.min.json','https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+ed+'/'+n+'.min.json']){
-  try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();const x=(d.hadiths&&d.hadiths[0]&&d.hadiths[0].text||'').trim();if(x){TRC[k]=x;return x}}catch(e){}}
- TRC[k]='';return ''};
-const trBookItem=async(it,b,n,lang)=>{if(lang==='ar')return;const tx=it.querySelector('.htx');const ar=tx.textContent;tx.textContent=t('trWait');tx.classList.add('tr');
- let o=await bookTr(b,n,lang),note=t('trBook');if(!o){o=(await trBatch([ar],lang))[0];note=t('trNote')}if(L!==lang)return;
- if(!o){tx.textContent=ar;tx.classList.remove('tr');return}
- tx.textContent=o.length>900?o.slice(0,900)+'…':o;const nt=document.createElement('div');nt.className='trn';nt.textContent=note;tx.after(nt);
- it.querySelector('.inf').classList.add('tr');
- const dt=document.createElement('details');dt.className='orig';const sm=document.createElement('summary');sm.textContent=t('origAr');const od=document.createElement('div');od.className='htx';od.textContent=ar;dt.append(sm,od);it.appendChild(dt)};
-const showRes=(state,data)=>{const r=$('res');
- if(state==='idle'){r.innerHTML='';return}
- if(state==='load'){r.innerHTML=`<div class="meter"><span class="spin"></span>${esc(t('searching'))}</div>`;return}
- if(state==='err'){r.innerHTML='';runExt(true);return}
- if(state==='none'){r.innerHTML=`<div class="meter"><h2>${esc(t('noRes'))}</h2><div class="note">${esc(t('noResD'))}</div></div>`;runExt(true);return}
- const box=clean(data);const hs=[...box.querySelectorAll('.hadith')];
- const items=hs.length?hs.map(h=>{let inf=h.nextElementSibling;while(inf&&!inf.classList.contains('hadith-info')&&!inf.classList.contains('hadith'))inf=inf.nextElementSibling;return[h,inf&&inf.classList.contains('hadith-info')?inf:null]}):[];
- if(!items.length){showRes('none');return}
- const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
- const STOP=new Set('ما من في على الي عن ان انه الا كل يوم الله قال يقول هو هي له لها لهم لا او ثم قد كان فيه فيها عليه عليها به بها ذلك هذا هذه التي الذي اذا اذ لم لن مع حتي بين وما ومن وفي ولا فان وان صلي وسلم رسول النبي'.split(' '));
- const qw=[...new Set(nkS($('q').value).split(' ').filter(x=>x.length>1&&!STOP.has(x)))];
- const fw=new Set(nkS($('txt').value+' '+$('q').value).split(' '));
- const scored=items.map(([h,inf],i)=>{const hw=nkS(h.textContent).split(' ');const kw=new Set(hw);const sc=qw.length?qw.filter(x=>kw.has(x)).length/qw.length:0;
-   const hd=[...new Set(hw.filter(x=>x.length>1&&!STOP.has(x)))];const pr=hd.length?hd.filter(x=>fw.has(x)).length/hd.length:0;return{h,inf,sc,pr,i}})
-  .sort((a,b)=>(b.sc-a.sc)||(b.pr-a.pr)||(a.i-b.i));
- const best=scored[0].sc,miss=best<.75,top=miss?[]:scored.filter((x,i)=>i<2&&x.sc>=Math.max(.75,best-.15)),rest=scored.filter(x=>!top.includes(x)).slice(0,miss?8:6);
- gc(miss?'result-miss':'result-match',miss?'لم يُعثر':'وُجد');
- r.innerHTML=(miss?`<div class="meter bad"><h2>${esc(t('missH'))}</h2><div>${esc(t('missD'))}</div><div class="row"><button type="button" class="btn" id="repBtn">${esc(t('repBtn'))}</button></div><div class="note" id="repMsg" aria-live="polite"></div></div>`:`<div class="rh"><h2>${esc(best>=.8?t('bestH'):t('nearH'))}</h2></div>${best>=.8?'':`<div class="note" style="color:var(--warn)">${esc(t('nearD'))}</div>`}`)+`<div id="items"></div>${rest.length?`<details class="more"><summary>${esc(miss?t('unrelRes')(rest.length):t('otherRes')(rest.length))}</summary><div id="items2"></div></details>`:''}<div class="note">${esc(t('src0'))}</div><div class="row"><button type="button" class="btn" id="extGo">${esc(t('extBtn'))}</button></div>`;$('extGo').onclick=()=>{extQ='';runExt(false)};
- const render=(list,wrap)=>list.forEach(({h,inf})=>{const it=document.createElement('div');it.className='item';
-  const [k,g]=gradeOf(inf?inf.textContent:'');const bd=document.createElement('span');bd.className='badge '+k;bd.textContent=B[k];it.appendChild(bd);
-  const tx=document.createElement('div');tx.className='htx';tx.textContent=h.textContent.replace(/^\s*\d+\s*-\s*/,'').trim();it.appendChild(tx);
-  if(inf){const d=document.createElement('div');d.className='inf';[...inf.childNodes].forEach(n=>d.appendChild(n.cloneNode(true)));d.querySelectorAll('.info-subtitle').forEach(x=>{const b=document.createElement('b');b.textContent=x.textContent;x.replaceWith(b)});it.appendChild(d)}
-  wrap.appendChild(it)});
- render(top,$('items'));if(rest.length)render(rest,$('items2'));
- if(L!=='ar'){const lg=L;$('items').querySelectorAll('.item').forEach(it=>trItem(it,lg));const mo=$('res').querySelector('details.more');if(mo)mo.addEventListener('toggle',()=>{if(mo.open)$('items2').querySelectorAll('.item').forEach(it=>trItem(it,lg))})}
- if(miss&&$('repBtn'))$('repBtn').onclick=sendReport;
- if($('meter').classList.contains('good'))$('meter').style.display='none';
-};
-const sendReport=async()=>{const b=$('repBtn'),m=$('repMsg');if(!b||!WORKER)return;b.disabled=true;m.textContent='…';
- try{const r=await fetch(WORKER+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('txt').value.slice(0,1500),query:$('q').value.slice(0,300)})});
-  const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.msg||'x');m.textContent=t('repOk');b.textContent='✅ '+t('repDone');gc('report','بلاغ مراجعة')}
- catch(e){m.textContent=t('repErr');b.disabled=false}};
-const doSearch=async force=>{const q=$('q').value.trim();
- if(!q||q.split(' ').length<2||!AR.test(q)){showRes('idle');$('ext').innerHTML='';return}
- if(!force&&q===lastQ)return;lastQ=q;const my=++reqId;showRes('load');if(q!==extQ)$('ext').innerHTML='';
- try{for(const sq of parts(q)){const d=await dorar(sq);if(my!==reqId)return;const html=d&&d.ahadith&&d.ahadith.result;
-   if(html&&/class=["']?hadith/.test(html)){showRes('ok',html);gc('api-found','وجد نتيجة');return}}
-  if(my===reqId){showRes('none');gc('api-none','لا نتيجة')}}
- catch(e){if(my===reqId){showRes('err');gc('api-error','خطأ اتصال')}}};
+    try {
+      if (url.pathname === "/" || url.pathname === "") {
+        return text("✅ خادم «تحقّق من الحديث» يعمل.\nالبوت: " + (env.BOT_TOKEN ? "مفعّل" : "غير مفعّل") +
+          "\nتحويل الصوت: " + (env.OPENAI_API_KEY ? "OpenAI" : env.AI ? "Cloudflare AI" : "غير مفعّل"));
+      }
 
-const BOOKS=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik','nawawi','qudsi'];
-const nA=x=>x.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
-const DB={};let dbLoading=null;
-const fetchBook=async b=>{const f='ara-'+b+'1.min.json';const urls=['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+f,'https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+f,'https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/'+f];
- for(const u of urls){try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),45000);const r=await fetch(u,{signal:ac.signal});clearTimeout(tm);if(!r.ok)continue;const d=await r.json();
-  return d.hadiths.filter(h=>h.text).map(h=>({n:h.hadithnumber,t:h.text,k:' '+nA(h.text)+' ',g:h.grades||[]}))}catch(e){}}throw new Error('book '+b)};
-const loadDB=onp=>{if(!dbLoading){let c=0;dbLoading=Promise.all(BOOKS.map(b=>fetchBook(b).then(x=>{DB[b]=x;onp&&onp(++c,BOOKS.length)}).catch(()=>{DB[b]=null;onp&&onp(++c,BOOKS.length)}))).then(()=>{if(BOOKS.every(b=>!DB[b])){dbLoading=null;throw new Error('none')}})}return dbLoading};
-const GMAP=[[/maudu|mawdu|fabricat|موضوع/i,'m'],[/da.?if|weak|munkar|shadh|ضعيف/i,'d'],[/hasan/i,'h'],[/sahih|صحيح/i,'s']];
-const GAR={s:'صحيح',h:'حسن',d:'ضعيف',m:'موضوع'};
-const NAMES={'Al-Albani':'الألباني','Zubair Ali Zai':'زبير علي زئي','Darussalam':'دار السلام','Muhammad Muhyi Al-Din Abdul Hamid':'محيي الدين عبد الحميد','Shuaib Al Arnaut':'شعيب الأرناؤوط','Ahmad Muhammad Shakir':'أحمد شاكر'};
-const gradeKey=(b,g)=>{if(b==='bukhari'||b==='muslim')return['s',null];if(!g.length)return['u',null];
- const ks=g.map(x=>{for(const [r,k] of GMAP)if(r.test(x.grade))return k;return 'u'});const pri=['m','d','h','s'];let best='u';
- const alb=g.findIndex(x=>/albani/i.test(x.name));if(alb>=0&&ks[alb]!=='u')best=ks[alb];else for(const p of pri.slice().reverse())if(ks.includes(p))best=p;
- return[best,g.map(x=>{let k='u';for(const [r,kk] of GMAP)if(r.test(x.grade)){k=kk;break}return (L==='ar'?(NAMES[x.name]||x.name):x.name)+': '+(L==='ar'&&GAR[k]?GAR[k]:x.grade)}).join(' — ')]};
-const searchDB=q=>{const w=nA(q).split(' ').filter(x=>x.length>1);if(w.length<2)return[];
- const tries=[w.slice(0,8),w.slice(0,5),w.slice(1,5),w.slice(2,6),w.slice(0,3)].filter(a=>a.length>=2);
- for(const ws of tries){const out=[];const phrase=' '+ws.join(' ')+' ';
-  for(const b of BOOKS){const arr=DB[b];if(!arr)continue;for(const h of arr){if(ws.every(x=>h.k.includes(x))){out.push({b,h,exact:h.k.includes(phrase)});}}}
-  if(out.length){out.sort((a,c)=>(c.exact-a.exact)||(BOOKS.indexOf(a.b)-BOOKS.indexOf(c.b)));return out.slice(0,10)}}
- return[]};
-const excerpt=t=>{const i=t.indexOf('"');let x=i>=0&&i<t.length-40?t.slice(i+1):t;x=x.replace(/["\s]+$/,'');return x.length>420?x.slice(0,420)+'…':x};
-let extQ='';
-const runExt=async(auto)=>{const q=$('q').value.trim(),E=$('ext');if(!q||!AR.test(q)){E.innerHTML='';return}
- if(auto&&q===extQ)return;extQ=q;const my=reqId;
- E.innerHTML=`<div class="meter"><span class="spin"></span><span id="extp">${esc(t('extLoad')(0,BOOKS.length))}</span></div>`;
- try{await loadDB((a,b)=>{const p=$('extp');if(p)p.textContent=t('extLoad')(a,b)})}catch(e){if(my===reqId)E.innerHTML=`<div class="meter bad"><h2>${esc(t('extErr'))}</h2><div class="row"><button type="button" class="btn" id="extRetry">${esc(t('retry'))}</button></div></div>`;const r=$('extRetry');if(r)r.onclick=()=>{extQ='';runExt(false)};return}
- if(my!==reqId)return;const res=searchDB(q);
- if(!res.length){E.innerHTML=`<div class="meter bad"><h2>${esc(t('extNone'))}</h2><div class="note">${esc(t('extNoneD'))}</div></div>`;gc('ext-none','لا نتيجة في الكتب');return}
- const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
- E.innerHTML=`<h2 class="ext-h">${esc(t('extH')(res.length))}</h2><div id="extItems"></div><div class="note">${esc(t('extSrc'))}</div>`;
- const W=$('extItems');res.forEach(({b,h})=>{const [k,gl]=gradeKey(b,h.g);const it=document.createElement('div');it.className='item';
-  const bd=document.createElement('span');bd.className='badge '+k;bd.textContent=(b==='bukhari'||b==='muslim')?t('sahihain'):B[k];it.appendChild(bd);
-  const tx=document.createElement('div');tx.className='htx';tx.textContent=excerpt(h.t);it.appendChild(tx);
-  const inf=document.createElement('div');inf.className='inf';const bk=document.createElement('span');bk.className='bk';bk.textContent=t('books')[b]+' — '+t('num')+' '+h.n;inf.appendChild(bk);
-  if(gl){inf.appendChild(document.createElement('br'));const g=document.createElement('span');g.textContent=t('gradeBy')+': '+gl;inf.appendChild(g)}
-  it.appendChild(inf);W.appendChild(it);if(L!=='ar')trBookItem(it,b,h.n,L)});gc('ext-found','نتيجة في الكتب')};
-const schedule=()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>doSearch(false),1200)};
-const update=()=>{renderLink(); if(!edited) $('q').value=coreQuery($('txt').value); renderSrc(); renderMeter(); schedule();};
-let listening=false;
-const setLang=(l,track)=>{
- if(!T[l])l='ar';L=l;
- const R=document.documentElement;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';
- document.title=t('title');
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
- document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
- document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- [...$('grade').options].forEach(o=>o.textContent=t('grades')[o.value]);
- $('mic').textContent=listening?t('micStop'):t('mic');
- $('micmsg').textContent='';$('toast').textContent='';lastQ='';extQ='';
- update();renderReply();
- try{localStorage.setItem('hlang',l)}catch(e){}
- if(track)gc('lang-'+l,'لغة: '+l);
-};
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
-$('txt').addEventListener('input',()=>{edited=false;update();trackCheck();});
-$('q').addEventListener('input',()=>{edited=true;renderSrc();schedule();});
-$('go').addEventListener('click',()=>{clearTimeout(qTimer);doSearch(true)});
-$('sample').addEventListener('click',()=>{$('txt').value=SAMPLE;edited=false;update();});
-$('clear').addEventListener('click',()=>{$('txt').value='';$('q').value='';edited=false;update();$('txt').focus();});
-$('src').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a)gc('search-'+['dorar','google-dorar','islamweb','sunnah'][a.dataset.i],'بحث')});
-$('grade').addEventListener('change',renderReply);
-$('link').addEventListener('input',renderReply);
-$('copy').addEventListener('click',async()=>{
- gc('copy-reply-'+L,'نسخ الرد الجاهز');
- try{await navigator.clipboard.writeText($('reply').textContent);$('toast').textContent=t('copied');}
- catch(e){const r=document.createRange();r.selectNodeContents($('reply'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('toast').textContent=t('copyFail');}
-});
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
-$('mic').addEventListener('click',()=>{
- if(!SR){$('micmsg').textContent=t('noSR');$('txt').focus();return}
- if(listening){rec.stop();return}
- rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
- const base=$('txt').value.replace(URLRE,'').trim();
- rec.onresult=e=>{let f='';for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+' ';$('txt').value=(base?base+' ':'')+f.trim();edited=false;update()};
- rec.onstart=()=>{listening=true;$('mic').textContent=t('micStop');$('micmsg').textContent=t('listen');gc('voice-input','إدخال صوتي')};
- rec.onerror=e=>{$('micmsg').textContent=e.error==='not-allowed'?t('micDenied'):e.error==='service-not-allowed'?t('micSiri'):t('micErr')};
- rec.onend=()=>{listening=false;$('mic').textContent=t('mic');if($('micmsg').textContent===t('listen'))$('micmsg').textContent='';trackCheck()};
- try{rec.start()}catch(e){}
-});
-if(WORKER){$('upRow').hidden=false;
- const say=m=>{$('micmsg').innerHTML='<span class="spin"></span>'+esc(m)};
- // استخراج الصوت من الفيديو داخل الجوال وتقسيمه إلى أجزاء صغيرة (16kHz أحادي، 30 ثانية لكل جزء)
- const decodeAudio=async f=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw 0;const ac=new AC();
-  const buf=await f.arrayBuffer();
-  const ab=await new Promise((ok,ko)=>{const r=ac.decodeAudioData(buf,ok,ko);if(r&&r.then)r.then(ok,ko)});
-  try{ac.close()}catch(e){}
-  const secs=Math.min(ab.duration,600),rate=16000,len=Math.ceil(secs*rate);
-  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OAC(1,len,rate);
-  const src=oc.createBufferSource();src.buffer=ab;src.connect(oc.destination);src.start(0);
-  const out=await new Promise((ok,ko)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const r=oc.startRendering();if(r&&r.then)r.then(ok,ko)});
-  return out.getChannelData(0)};
- const wav=(pcm,rate)=>{const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
-  w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
-  for(let i=0;i<pcm.length;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
-  return new Blob([b],{type:'audio/wav'})};
- const send=async(blob,name)=>{const fd=new FormData();fd.append('file',blob,name);
-  const r=await fetch(WORKER+'/transcribe',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||'x');return d};
- $('up').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  gc('upload','رفع مقطع');say(t('upLoad'));
-  let text='',hadiths=[];
-  try{
-   let pcm=null;try{pcm=await decodeAudio(f)}catch(err){pcm=null}
-   if(pcm&&pcm.length){
-    const step=16000*30,parts=Math.ceil(pcm.length/step);
-    for(let i=0;i<parts;i++){say(t('upLoad')+' ('+(i+1)+' / '+parts+')');
-     const d=await send(wav(pcm.subarray(i*step,(i+1)*step),16000),'part'+i+'.wav');
-     if(d.text)text+=(text?' ':'')+d.text.trim();if(d.hadiths&&d.hadiths.length)hadiths.push(...d.hadiths)}
-   }else{
-    if(f.size>20*1024*1024){$('micmsg').textContent=t('upBig');return}
-    const d=await send(f,f.name||'clip.mp4');text=d.text||'';hadiths=d.hadiths||[]}
-   if(!text.trim())throw new Error('empty');
-   try{const r=await fetch(WORKER+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});const c=await r.json();
-    const q=c&&c.items&&c.items[0]&&c.items[0].query;if(q)hadiths=[q,...hadiths]}catch(err){}
-   $('txt').value=text;edited=!!hadiths.length;if(edited)$('q').value=hadiths[0];
-   renderLink();renderSrc();renderMeter();$('micmsg').textContent=t('upHeard');lastQ='';doSearch(true);
-   $('res').scrollIntoView({behavior:'smooth',block:'start'})}
-  catch(err){$('micmsg').textContent=t('upErr')}})}
+      // ---- وسيط الدرر السنية للموقع ----
+      if (url.pathname === "/dorar") {
+        const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
+        if (!q) return json({ error: "q" }, 400, cors);
+        const data = await dorarRaw(q);
+        return json(data, 200, { ...cors, "Cache-Control": "public, max-age=86400" });
+      }
 
-// ===== إرفاق صورة أو وثيقة: قراءة النص منها =====
-{const LIBS={};const loadJS=u=>LIBS[u]||(LIBS[u]=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{delete LIBS[u];ko(new Error('lib'))};document.head.appendChild(sc)}));
- const msg=x=>{$('micmsg').textContent=x};
- const arCount=x=>(x.match(/[ء-ي]/g)||[]).length;
- const shrink=async src=>{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=typeof src==='string'?src:URL.createObjectURL(src)});
-  const m=2200,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return c};
- const ocr=async canvases=>{if(!window.Tesseract){msg(t('docTool'));await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}
-  const w=await Tesseract.createWorker('ara',1,{logger:m=>{if(m.status==='recognizing text')msg(t('docLoad')+' '+Math.round(m.progress*100)+'%')}});
-  let out='';try{for(const c of canvases){const r=await w.recognize(c);out+=(out?'\n':'')+(r.data.text||'')}}finally{await w.terminate()}return out};
- const readPdf=async f=>{if(!window.pdfjsLib){msg(t('docTool'));await loadJS('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}
-  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(pdf.numPages,5);let tx='';
-  for(let i=1;i<=n;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();tx+=c.items.map(x=>x.str).join(' ')+'\n'}
-  if(arCount(tx)>=20)return tx;
-  const cs=[];for(let i=1;i<=Math.min(n,2);i++){const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;cs.push(c)}
-  return await ocr(cs)};
- const readDocx=async f=>{if(!window.mammoth){msg(t('docTool'));await loadJS('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js')}return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value};
- $('doc').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;gc('doc','إرفاق صورة/وثيقة');msg(t('docLoad'));
-  try{const nm=(f.name||'').toLowerCase();let text='';
-   if(/^image\//.test(f.type)||/\.(png|jpe?g|webp|heic|gif|bmp)$/.test(nm))text=await ocr([await shrink(f)]);
-   else if(f.type==='application/pdf'||/\.pdf$/.test(nm))text=await readPdf(f);
-   else if(/\.docx$/.test(nm)||/wordprocessingml/.test(f.type))text=await readDocx(f);
-   else text=await f.text();
-   text=text.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,3000);
-   if(arCount(text)<8)throw new Error('empty');
-   let q='';if(WORKER){try{const r=await fetch(WORKER+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});const c=await r.json();q=c&&c.items&&c.items[0]&&c.items[0].query||''}catch(err){}}
-   $('txt').value=text;edited=!!q;if(q)$('q').value=q;
-   update();msg(t('docRead'));lastQ='';clearTimeout(qTimer);doSearch(true);
-   $('res').scrollIntoView({behavior:'smooth',block:'start'})}
-  catch(err){msg(t('docErr'))}})}
-if(BOT){$('botRow').hidden=false;$('botLink').href='https://t.me/'+BOT}
-let start='ar';
-try{const p=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('hlang');start=T[p]?p:T[s]?s:(/^fr/i.test(navigator.language)?'fr':/^en/i.test(navigator.language)?'en':'ar')}catch(e){}
-setLang(start,false);
+      // ---- مكتبة كتب السنة: حالة التجهيز ----
+      if (url.pathname === "/status") {
+        return json(await libStatus(env), 200, cors);
+      }
+      // ---- تشغيل دفعة تجهيز يدوياً ----
+      if (url.pathname === "/import") {
+        if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) return text("❌ key", 403);
+        if (!env.DB) return text("❌ لم تُربط قاعدة البيانات DB بعد.");
+        return json(await importBatch(env), 200, cors);
+      }
+      // ---- بحث في كتب السنة (للموقع) ----
+      if (url.pathname === "/books") {
+        const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
+        if (!q || !env.DB) return json({ results: [], ready: false }, 200, cors);
+        const st = await libStatus(env);
+        return json({ ready: st.ready, results: await searchBooks(env, q) }, 200, cors);
+      }
+
+      // ---- بلاغ «لم أجد الحديث» من الموقع ----
+      if (url.pathname === "/report" && request.method === "POST") {
+        if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
+        const body = await request.json().catch(() => ({}));
+        const r = await submitReport(env, String(body.text || ""), String(body.query || ""), "الموقع");
+        return json(r, r.ok ? 200 : 429, cors);
+      }
+
+      // ---- ترجمة نصوص النتائج إلى الفرنسية أو الإنجليزية ----
+      if (url.pathname === "/translate" && request.method === "POST") {
+        if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
+        const body = await request.json().catch(() => ({}));
+        const to = body.to === "fr" ? "fr" : body.to === "en" ? "en" : "";
+        const texts = Array.isArray(body.texts) ? body.texts.slice(0, 12).map(x => String(x || "").slice(0, 1500)) : [];
+        if (!to || !texts.length || !env.AI) return json({ out: [] }, 200, cors);
+        const out = await Promise.all(texts.map(t => translateOne(env, ctx, t, to)));
+        return json({ out }, 200, cors);
+      }
+
+      // ---- فحص الاتصال بالدرر (للتشخيص) ----
+      if (url.pathname === "/test") {
+        const q = (url.searchParams.get("q") || "انما الاعمال بالنيات").trim().slice(0, 200);
+        const diag = [];
+        let n = -1, err = "";
+        try { n = parseDorar((await dorarRaw(q, diag)).ahadith.result || "").length; } catch (e) { err = String(e.message || e); }
+        return json({ colo: request.cf && request.cf.colo, query: q, results: n, error: err, attempts: diag }, 200, cors);
+      }
+
+      // ---- بحث كامل (نص → أحاديث مستخرجة → نتائج) ----
+      if (url.pathname === "/check" && request.method === "POST") {
+        if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
+        const body = await request.json();
+        const out = await checkText(String(body.text || "").slice(0, 6000), env);
+        return json(out, 200, cors);
+      }
+
+      // ---- تحويل مقطع مرفوع إلى نص ----
+      if (url.pathname === "/transcribe" && request.method === "POST") {
+        if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
+        const form = await request.formData();
+        const file = form.get("file");
+        if (!file || typeof file === "string") return json({ error: "file" }, 400, cors);
+        if (file.size > MAX_BYTES) return json({ error: "size" }, 413, cors);
+        const buf = await file.arrayBuffer();
+        const transcript = await transcribe(buf, file.name || "clip.mp4", file.type, env);
+        const hadiths = await extractHadiths(transcript, env);
+        return json({ text: transcript, hadiths }, 200, cors);
+      }
+
+      // ---- تفعيل البوت مرة واحدة ----
+      if (url.pathname === "/setup") {
+        if (!env.BOT_TOKEN || !env.WEBHOOK_SECRET) return text("❌ أضف BOT_TOKEN و WEBHOOK_SECRET أولاً.");
+        if (url.searchParams.get("key") !== env.WEBHOOK_SECRET) return text("❌ أضف ?key= ثم كلمة السر WEBHOOK_SECRET في آخر الرابط.");
+        const hook = url.origin + "/telegram";
+        const r1 = await tg(env, "setWebhook", {
+          url: hook, secret_token: env.WEBHOOK_SECRET,
+          allowed_updates: ["message", "callback_query"], drop_pending_updates: true,
+        });
+        await tg(env, "setMyCommands", { commands: [
+          { command: "start", description: "طريقة الاستعمال" },
+          { command: "site", description: "رابط موقع التحقق" },
+        ]});
+        await tg(env, "setMyDescription", { description:
+          "أرسل لي أي حديث: نصاً، أو رسالة صوتية، أو فيديو، أو أعد توجيه المنشور كما هو، وسأخبرك بحكم العلماء عليه من الموسوعة الحديثية للدرر السنية.\n\nإعداد: محمد الأمين المرتجي الوافي" });
+        return text(r1.ok ? "✅ تم تفعيل البوت بنجاح. افتح تيليجرام وأرسل /start للبوت." : "❌ " + JSON.stringify(r1));
+      }
+
+      // ---- رسائل تيليجرام ----
+      if (url.pathname === "/telegram" && request.method === "POST") {
+        if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
+        const update = await request.json();
+        ctx.waitUntil(handleUpdate(update, env).catch(e => console.log("ERR", e && e.stack || e)));
+        return new Response("ok");
+      }
+
+      return text("not found", 404);
+    } catch (e) {
+      console.log("ERR", e && e.stack || e);
+      return json({ error: String(e && e.message || e) }, 500, cors);
+    }
+  },
+};
+
+// ============================================================
+//  تيليجرام
+// ============================================================
+// ===== الترجمة الآلية (Cloudflare AI) مع تخزين مؤقت =====
+async function translateOne(env, ctx, text, to) {
+  text = text.trim();
+  if (!text || !/[\u0600-\u06FF]/.test(text)) return text;
+  const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(to + "|" + text));
+  const key = new Request("https://cache.local/tr/" + [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""));
+  const cache = caches.default;
+  const hit = await cache.match(key);
+  if (hit) return await hit.text();
+  try {
+    const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text, source_lang: "ar", target_lang: to });
+    const out = (r && r.translated_text || "").trim();
+    if (!out) return "";
+    ctx.waitUntil(cache.put(key, new Response(out, { headers: { "Cache-Control": "public, max-age=2592000", "Content-Type": "text/plain; charset=utf-8" } })));
+    return out;
+  } catch (e) { return ""; }
 }
-</script>
-</body>
-</html>
+
+async function handleUpdate(update, env) {
+  const cq = update.callback_query;
+  if (cq) {
+    if (cq.data === "rep" && cq.message) {
+      const qs = [...String(cq.message.text || "").matchAll(/📌 «([^»]+)»/g)].map(x => x[1]);
+      const heard = (String(cq.message.text || "").match(/سمعتُ في المقطع:\n«([^»]+)»/) || [])[1] || "";
+      const r = await submitReport(env, heard || qs.join(" | "), qs.join(" | "), "البوت" + (cq.from && cq.from.username ? " (@" + cq.from.username + ")" : ""));
+      await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: r.ok ? "✅ أُرسل للمراجعة، جزاك الله خيراً" : r.msg, show_alert: !r.ok });
+      if (r.ok) await tg(env, "editMessageReplyMarkup", { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: "✅ أُرسل للمراجعة", callback_data: "done" }]] } });
+    } else await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
+    return;
+  }
+  const m = update.message;
+  if (!m || !m.chat) return;
+  const chat = m.chat.id;
+  const site = env.SITE_URL || "https://mmwtashihelhadith.github.io/hadith/MMWTashihelhadith.html";
+  const t = (m.text || m.caption || "").trim();
+
+  if (t === "/start" || t.startsWith("/start ")) {
+    return send(env, chat,
+      "السلام عليكم ورحمة الله 🌿\n\n" +
+      "أرسل لي أي حديث وصلك، بأي طريقة:\n" +
+      "• ✍️ نصاً مكتوباً\n" +
+      "• 🎤 رسالة صوتية (اقرأ الحديث بصوتك)\n" +
+      "• 🎬 فيديو أو مقطعاً صوتياً\n" +
+      "• ↪️ أو أعد توجيه المنشور من واتساب أو أي مجموعة كما هو\n\n" +
+      "وسأرد عليك بحكم العلماء من الموسوعة الحديثية للدرر السنية بإذن الله.\n\n" +
+      "«كفى بالمرء كذباً أن يحدّث بكل ما سمع» — رواه مسلم\n\n" +
+      "إعداد: محمد الأمين المرتجي الوافي — ادعوا له 🤍\n" + site);
+  }
+  if (t === "/site") return send(env, chat, "🔍 موقع التحقق من الحديث:\n" + site);
+  if (t.startsWith("/owner")) {
+    if (!env.DB) return send(env, chat, "⚠️ قاعدة البيانات غير مربوطة.");
+    if (t.split(/\s+/)[1] !== env.WEBHOOK_SECRET) return send(env, chat, "❌ اكتب: /owner ثم مسافة ثم كلمة السر WEBHOOK_SECRET");
+    await ensureSchema(env);
+    await env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('owner', ?)").bind(String(chat)).run();
+    return send(env, chat, "✅ تم. ستصلك هنا الأحاديث التي لم يجدها الموقع أو البوت ويرسلها الناس للمراجعة.");
+  }
+  if (t === "/status") {
+    const st = await libStatus(env);
+    return send(env, chat, st.ready ? "📚 مكتبة كتب السنة التسعة جاهزة ✅ (" + st.done + " باباً)" :
+      st.db ? "📚 تجهيز مكتبة كتب السنة التسعة: " + st.done + " من " + st.total + " باباً (" + Math.round(st.done * 100 / st.total) + "%)" :
+      "⚠️ قاعدة البيانات غير مربوطة بعد.");
+  }
+  if (t === "/diag") {
+    const diag = []; let n = -1, err = "";
+    try { n = parseDorar((await dorarRaw("انما الاعمال بالنيات", diag)).ahadith.result || "").length; } catch (e) { err = String(e.message || e); }
+    return send(env, chat, "diag\nresults: " + n + "\nerror: " + err + "\n" + JSON.stringify(diag).slice(0, 600));
+  }
+
+  const media = m.voice || m.audio || m.video || m.video_note ||
+    (m.document && /^(audio|video)\//.test(m.document.mime_type || "") ? m.document : null);
+
+  let transcript = "";
+  if (media) {
+    if (media.file_size && media.file_size > MAX_BYTES) {
+      return send(env, chat, "⚠️ المقطع أكبر من 20 ميغابايت. أرسل جزءاً أقصر منه فيه الحديث، أو سجّل الحديث بصوتك 🎤.");
+    }
+    await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
+    const wait = await send(env, chat, "⏳ أستمع إلى المقطع وأبحث عن الحديث…");
+    try {
+      const f = await tg(env, "getFile", { file_id: media.file_id });
+      if (!f.ok) throw new Error("getFile");
+      const r = await fetch(`https://api.telegram.org/file/bot${env.BOT_TOKEN}/${f.result.file_path}`);
+      const buf = await r.arrayBuffer();
+      transcript = await transcribe(buf, f.result.file_path.split("/").pop() || "clip.ogg", media.mime_type || "", env);
+    } catch (e) {
+      console.log("transcribe error", e && e.stack || e);
+      return edit(env, chat, wait, "⚠️ تعذّر سماع المقطع. جرّب مرة أخرى، أو اكتب نص الحديث، أو سجّله بصوتك 🎤.");
+    }
+    if (!transcript.trim()) return edit(env, chat, wait, "⚠️ لم أسمع كلاماً واضحاً في المقطع. اكتب نص الحديث أو سجّله بصوتك 🎤.");
+    const out = await checkText((t ? t + "\n" : "") + transcript, env);
+    return edit(env, chat, wait, formatReply(out, site, transcript), reportMarkup(out));
+  }
+
+  if (!t) return send(env, chat, "أرسل نص الحديث، أو رسالة صوتية، أو فيديو 🌿");
+
+  const onlyLink = /^\s*\S*(https?:|www\.)\S*\s*$/i.test(t);
+  if (onlyLink) {
+    return send(env, chat,
+      "🔗 وصلني رابط فقط، ولا تسمح المنصات بسماع المقطع من رابطه.\n\n" +
+      "الأسرع:\n" +
+      "• احفظ الفيديو ثم أرسله لي هنا كما هو 🎬\n" +
+      "• أو أعد توجيهه من واتساب مباشرة ↪️\n" +
+      "• أو سجّل الحديث بصوتك 🎤\n\n" +
+      "وسأرد عليك بالحكم خلال ثوانٍ.");
+  }
+
+  await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
+  const out = await checkText(t, env);
+  return send(env, chat, formatReply(out, site, ""), reportMarkup(out));
+}
+function reportMarkup(out) {
+  const miss = out.items.some(it => it.notInBooks || (!it.error && !it.results.length) || (it.source === "books" && it.results.length && !it.results[0].exact));
+  return miss ? { inline_keyboard: [[{ text: "📩 لم أجد الحديث؟ أرسله للمراجعة", callback_data: "rep" }]] } : undefined;
+}
+
+function formatReply(out, site, transcript) {
+  const lines = [];
+  if (transcript) lines.push("🎧 سمعتُ في المقطع:\n«" + clip(transcript, 300) + "»\n");
+  if (out.flags && out.flags.length) lines.push("🚩 في الرسالة علامات تحذير من الأحاديث المكذوبة: " + out.flags.join("، ") + ".\n");
+  if (!out.items.length) {
+    lines.push("❌ لم أجد في النص كلاماً منسوباً إلى النبي ﷺ يمكن البحث عنه.\nأرسل نص الحديث نفسه، أو سجّله بصوتك 🎤.");
+  }
+  for (const it of out.items) {
+    lines.push("━━━━━━━━━━━━");
+    lines.push("📌 «" + clip(it.query, 120) + "»");
+    const dorarLink = "https://dorar.net/hadith/search?q=" + encodeURIComponent(it.query);
+    if (it.error) {
+      lines.push("⚠️ تعذّر الاتصال بالموسوعة الحديثية الآن، فلم أستطع التحقق." +
+        (it.preparing ? "\n📚 مكتبة البوت من كتب السنة ما زالت قيد التجهيز." : "") +
+        "\nأعد الإرسال بعد قليل، أو ابحث مباشرة:\n" + dorarLink);
+      continue;
+    }
+    if (it.source === "books") {
+      if (it.notInBooks) {
+        lines.push("🟠 لم أجده في كتب السنة التسعة.\nهذا وحده لا يكفي للحكم عليه، فبعض الأحاديث في كتب أخرى.\nلا تنشره حتى تتحقق من الموسوعة الحديثية:\n" + dorarLink);
+        continue;
+      }
+      const exact = it.results[0].exact;
+      if (exact) lines.push("📚 من كتب السنة التسعة:");
+      else lines.push("🟠 لم أجد هذا النص بلفظه في كتب السنة التسعة.\nأقرب حديث وجدته (ليس هو نفس النص):\n⚠️ أي زيادة في رسالتك غير موجودة في الحديث أدناه لا تثبت به، فلا تنشرها.");
+      it.results.slice(0, exact ? 2 : 1).forEach((r, i) => {
+        lines.push((i ? "\n" : "") + BADGE[r.grade] + " «" + r.text.replace(/\s+/g, " ").trim().slice(0, 350) + "»");
+        lines.push("المصدر: " + BOOKS_AR[r.book] + " — رقم " + r.num);
+        if (r.gradeText) lines.push("الحكم: " + r.gradeText);
+      });
+      lines.push("للتوسع: " + dorarLink);
+      continue;
+    }
+    if (!it.results.length) {
+      lines.push("🔴 لم يُعثر عليه في الموسوعة الحديثية للدرر السنية.\nما لا يوجد في كتب الحديث لا يجوز نسبته إلى النبي ﷺ حتى يثبت.");
+      continue;
+    }
+    it.results.slice(0, 2).forEach((r, i) => {
+      lines.push((i ? "\n" : "") + BADGE[r.grade] + " " + r.text.replace(/\s+/g, " ").trim().slice(0, 350));
+      const info = [];
+      if (r.muhaddith) info.push("المحدث: " + r.muhaddith);
+      if (r.source) info.push("المصدر: " + r.source + (r.page ? " (" + r.page + ")" : ""));
+      if (r.verdict) info.push("الحكم: " + r.verdict);
+      if (info.length) lines.push(info.join("\n"));
+    });
+  }
+  lines.push("━━━━━━━━━━━━");
+  const usedBooks = out.items.some(it => it.source === "books");
+  const usedDorar = out.items.some(it => it.source === "dorar");
+  lines.push(usedBooks && !usedDorar ? "المصدر: كتب السنة التسعة، مع أحكام الألباني وغيره" : "المصدر: الموسوعة الحديثية — الدرر السنية");
+  lines.push("ℹ️ هذه أداة تحذير وإرشاد، وليست فتوى: ما ثبت فانشره، وما لم تجده فتوقف عنه، وما اشتبه عليك فاسأل أهل العلم:\nhttps://www.islamweb.net/ar/fatwa/");
+  lines.push("🔍 " + site);
+  lines.push("إعداد: محمد الأمين المرتجي الوافي — ادعوا له 🤍");
+  return lines.join("\n").slice(0, 4000);
+}
+const BADGE = { s: "🟢 صحيح:", h: "🔵 حسن:", d: "🟠 ضعيف:", m: "🔴 موضوع / لا أصل له:", u: "⚪️ انظر الحكم:" };
+
+// ============================================================
+//  التحقق: استخراج الأحاديث ثم البحث في الدرر
+// ============================================================
+async function checkText(textIn, env) {
+  const queries = await extractHadiths(textIn, env);
+  const items = [];
+  let blocked = false;
+  const st = env.DB ? await libStatus(env).catch(() => ({ ready: false })) : { ready: false };
+  for (const q of queries.slice(0, 3)) {
+    let results = [], failed = 0, tries = 0;
+    if (!blocked) for (const sq of shorten(q)) {
+      tries++;
+      try { results = parseDorar((await dorarRaw(sq))?.ahadith?.result || ""); }
+      catch (e) { failed++; results = []; console.log("dorar", e && e.message); if (/40[0-9]|429/.test(String(e && e.message))) { blocked = true; break; } }
+      if (results.length) break;
+    }
+    const dorarFailed = blocked || (tries > 0 && failed === tries);
+    if (results.length) { items.push({ query: q, source: "dorar", results }); continue; }
+    if (!dorarFailed) { items.push({ query: q, source: "dorar", results: [] }); continue; }
+    if (st.ready) {
+      let books = [];
+      try { books = await searchBooks(env, q); } catch (e) { console.log("books", e && e.message); }
+      items.push({ query: q, source: "books", results: books, notInBooks: !books.length });
+      continue;
+    }
+    items.push({ query: q, results: [], error: true, preparing: !!env.DB });
+  }
+  const flags = [];
+  const tn = nk(textIn);
+  if (/انشر|شارك|ارسلها|ارسل ه|لا تجعلها تقف/.test(tn)) flags.push("طلب «انشرها» أو «أرسلها»");
+  if (/(من )?لم ي(نشر|رسل)|اثم|عليه ذنب/.test(tn)) flags.push("تهديد من لا ينشر");
+  if (/الف (قصر|حسنه|شهيد|حجه|عمره)|سبعين الف/.test(tn)) flags.push("أجر مبالغ فيه");
+  if (/ستسمع خبر|خلال \S+ (ايام|ساعات)/.test(tn)) flags.push("وعد بنتيجة سريعة");
+  return { items, flags };
+}
+
+async function dorarRaw(q, diag) {
+  const r = await fetch(DORAR + encodeURIComponent(q), {
+    headers: { "User-Agent": "Mozilla/5.0 (hadith-check)", "Accept": "application/json,text/plain,*/*" },
+  });
+  const raw = await r.text();
+  if (diag) diag.push({ status: r.status, type: r.headers.get("content-type"), len: raw.length, head: raw.slice(0, 120) });
+  const a = raw.indexOf("{"), b = raw.lastIndexOf("}");
+  if (!r.ok || a < 0) throw new Error("dorar status " + r.status);
+  return JSON.parse(raw.slice(a, b + 1));
+}
+
+function parseDorar(html) {
+  const out = [];
+  const blocks = html.split(/<div class=["']hadith["'][^>]*>/).slice(1);
+  for (const blk of blocks) {
+    const [hPart, rest = ""] = blk.split(/<div class=["']hadith-info["'][^>]*>/);
+    const text = strip(hPart).replace(/^\s*\d+\s*-\s*/, "").trim();
+    const info = rest.split(/<\/div>/)[0];
+    const field = name => {
+      const re = new RegExp(name + "\\s*:?\\s*<\\/span>([\\s\\S]*?)(?=<span class=[\"']?info-subtitle|$)");
+      const m = info.match(re); return m ? strip(m[1]).trim() : "";
+    };
+    const verdict = field("خلاصة حكم المحدث");
+    out.push({ text, muhaddith: field("المحدث"), source: field("المصدر"), page: field("الصفحة أو الرقم"), verdict, grade: gradeOf(verdict) });
+    if (out.length >= 5) break;
+  }
+  return out.filter(x => x.text);
+}
+
+function gradeOf(g) {
+  if (/موضوع|باطل|لا أصل|كذب|مكذوب/.test(g)) return "m";
+  if (/صحيح لغيره/.test(g)) return "s";
+  if (/حسن لغيره|يتقوى|فيتقوى|يرتقي|بشواهده|بمجموع طرقه/.test(g)) return "h";
+  if (/رجاله ثقات|رجاله رجال الصحيح|رجاله موثقون/.test(g) && !/ضعيف جدا|منكر/.test(g)) return "u";
+  if (/ضعيف|منكر|شاذ|لا يصح|لم يثبت|مرسل|منقطع/.test(g)) return "d";
+  if (/حسن/.test(g)) return "h";
+  if (/صحيح|ثابت|متفق|أخرجه البخاري|أخرجه مسلم/.test(g)) return "s";
+  return "u";
+}
+
+// ---- استخراج نص الحديث ----
+async function extractHadiths(t, env) {
+  t = (t || "").replace(/\S*(https?:|www\.)\S*/gi, " ").trim();
+  if (!t) return [];
+  if (env.OPENAI_API_KEY) {
+    try {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "gpt-4o-mini", temperature: 0, response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content:
+              "أنت تستخرج الأحاديث المنسوبة إلى النبي ﷺ من نص (قد يكون تفريغاً صوتياً فيه أخطاء). " +
+              "أعد JSON بالشكل {\"hadiths\":[\"...\"]}. كل عنصر: من 5 إلى 10 كلمات متتالية مميزة من متن الحديث نفسه كما قيلت (بدون الإسناد وبدون «قال رسول الله» وبدون الصلاة على النبي)، مع تصحيح أخطاء التفريغ الواضحة فقط. " +
+              "أقصى عدد 3. إذا لم يوجد كلام منسوب إلى النبي ﷺ لكن النص يشبه حديثاً متداولاً أو موعظة تُنسب للنبي، فاستخرج أبرز جملة منه. إذا لم يوجد شيء أعد {\"hadiths\":[]}." },
+            { role: "user", content: t.slice(0, 6000) },
+          ],
+        }),
+      });
+      const d = await r.json();
+      const arr = JSON.parse(d.choices[0].message.content).hadiths;
+      if (Array.isArray(arr) && arr.length) return arr.map(x => String(x).trim()).filter(Boolean).slice(0, 3);
+    } catch (e) { console.log("extract fallback", e && e.message); }
+  }
+  return heuristic(t);
+}
+
+function heuristic(t) {
+  const clean = normAr(t);
+  const out = [];
+  const marker = /(قال رسول الله|قال النبي|يقول رسول الله|سمعت رسول الله|ان رسول الله|ان النبي|عن النبي|عن رسول الله|قال الرسول)/g;
+  let m;
+  while ((m = marker.exec(clean)) && out.length < 3) {
+    const after = clean.slice(m.index + m[0].length)
+      .replace(/^\s*(صلي الله عليه وسلم|عليه الصلاه والسلام|انه قال|قال|يقول)\s*/g, " ")
+      .replace(/^\s*(صلي الله عليه وسلم|قال)\s*/g, " ");
+    const w = after.split(" ").filter(x => x.length > 1).slice(0, 9);
+    if (w.length >= 3) out.push(w.join(" "));
+  }
+  if (!out.length) {
+    const w = clean.replace(/(بسم الله الرحمن الرحيم|السلام عليكم ورحمه الله وبركاته|السلام عليكم)/g, " ")
+      .split(" ").filter(x => x.length > 1);
+    const cut = w.findIndex(x => /^(انشر|انشرها|شارك|ارسل|ارسلها)$/.test(x));
+    const body = cut > 2 ? w.slice(0, cut) : w;
+    if (body.length >= 3) out.push(body.slice(0, 9).join(" "));
+  }
+  return out;
+}
+
+function shorten(q) {
+  const w = normAr(q).split(" ").filter(Boolean);
+  const a = [w.slice(0, 8).join(" ")];
+  if (w.length > 5) a.push(w.slice(0, 5).join(" "));
+  if (w.length > 6) a.push(w.slice(2, 6).join(" "));
+  return [...new Set(a)].filter(x => x.split(" ").length >= 2);
+}
+
+// ============================================================
+//  مكتبة كتب السنة التسعة (قاعدة D1 مع بحث نصي FTS5)
+//  المصدر: مشروع hadith-api المفتوح (fawazahmed0) — نصوص بلا تشكيل
+// ============================================================
+const PLAN = { bukhari: 98, muslim: 57, abudawud: 44, tirmidhi: 50, nasai: 52, ibnmajah: 38, malik: 62, nawawi: 2, qudsi: 2 };
+const PLAN_TOTAL = Object.values(PLAN).reduce((a, b) => a + b, 0);
+const BOOKS_AR = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "جامع الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "موطأ مالك", nawawi: "الأربعون النووية", qudsi: "الأحاديث القدسية" };
+const GRADER_AR = { "Al-Albani": "الألباني", "Zubair Ali Zai": "زبير علي زئي", "Shuaib Al Arnaut": "شعيب الأرناؤوط", "Muhammad Muhyi Al-Din Abdul Hamid": "محيي الدين عبد الحميد", "Ahmad Muhammad Shakir": "أحمد شاكر", "Bashar Awad Maarouf": "بشار عواد معروف", "Abu Ghuddah": "أبو غدة", "Muhammad Fouad Abd al-Baqi": "محمد فؤاد عبد الباقي", "Salim al-Hilali": "سليم الهلالي" };
+const GRADE_PHRASES = [
+  [/Sahih\s*-\s*Agreed Upon|Isnaad Sahih Agreed Upon/i, "صحيح، متفق عليه"], [/Sahih\s*-\s*Bukhari And Muslim/i, "صحيح، رواه الشيخان"],
+  [/^Sahih Muslim$/i, "صحيح، رواه مسلم"], [/^Sahih Bukhari$/i, "صحيح، رواه البخاري"],
+  [/Very Daif Isnaad/i, "إسناده ضعيف جداً"], [/Very Daif/i, "ضعيف جداً"], [/Daif Isnaad|Isnaad Daif|Sanad Daif/i, "إسناده ضعيف"],
+  [/Isnaad Sahih|Sahih Isnaad/i, "إسناده صحيح"], [/Isnaad Hasan|Hasan Isnaad/i, "إسناده حسن"], [/Hasan Sahih/i, "حسن صحيح"],
+  [/Sahih Lighairihi/i, "صحيح لغيره"], [/Hasan Lighairihi/i, "حسن لغيره"], [/Sahih Mutawatir/i, "صحيح متواتر"],
+];
+const GRADE_WORDS = { Sahih: "صحيح", Hasan: "حسن", Daif: "ضعيف", Mawdu: "موضوع", Batil: "باطل", Munkar: "منكر", Shadh: "شاذ", Mauquf: "موقوف", Muquf: "موقوف", Maqtu: "مقطوع", Mursal: "مرسل", Isnaad: "إسناده", Matn: "متنه", Hadith: "", Malool: "معلول" };
+function gradeAr(g) {
+  for (const [re, ar] of GRADE_PHRASES) if (re.test(g)) {
+    const rest = g.replace(re, "").replace(/[^A-Za-z]+/g, " ").trim();
+    return (ar + " " + rest.split(" ").map(w => GRADE_WORDS[w] ?? "").join(" ")).trim();
+  }
+  if (/\(\d/.test(g)) return /Muslim|Bukhari/.test(g) ? "صحيح، أصله في الصحيحين" : g;
+  const t = g.replace(/[^A-Za-z]+/g, " ").trim().split(" ").map(w => GRADE_WORDS[w] ?? w).join(" ").trim();
+  return t || g;
+}
+function gradeKeyEn(g) {
+  if (/Mawdu|Maudu|Batil|fabricat/i.test(g)) return "m";
+  if (/Daif|Munkar|Shadh|Malool/i.test(g)) return "d";
+  if (/Hasan/i.test(g)) return "h";
+  if (/Sahih/i.test(g)) return "s";
+  return "u";
+}
+function nk(x) { // تطبيع موحّد للنص المخزَّن ولنص البحث
+  return String(x).replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^\u0621-\u064A\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function rowOf(b, h) {
+  let key = "u", gt = "";
+  if (b === "bukhari" || b === "muslim") key = "s";
+  else if (h.grades && h.grades.length) {
+    const gs = h.grades.filter(x => x && x.grade && x.grade.trim() !== "-");
+    const alb = gs.find(x => /albani/i.test(x.name)) || gs[0];
+    if (alb) key = gradeKeyEn(alb.grade);
+    const pick = [alb, ...gs.filter(x => x !== alb)].filter(Boolean).slice(0, 2);
+    gt = pick.map(x => (GRADER_AR[x.name] || x.name) + ": " + gradeAr(x.grade)).join(" — ");
+  }
+  const full = String(h.text || "");
+  const q = full.indexOf('"');
+  let matn = q >= 0 && q < full.length - 30 ? full.slice(q + 1) : full;
+  matn = matn.replace(/["\s]+$/, "").slice(0, 600);
+  return { k: nk(full), t: matn, b, n: h.hadithnumber, g: key + "|" + gt };
+}
+const lit = v => typeof v === "number" ? String(v | 0) : "'" + String(v).replace(/'/g, "''") + "'";
+
+async function ensureSchema(env) {
+  await env.DB.batch([
+    env.DB.prepare("CREATE VIRTUAL TABLE IF NOT EXISTS h USING fts5(k, t UNINDEXED, b UNINDEXED, n UNINDEXED, g UNINDEXED, tokenize='unicode61', columnsize=0)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS prog (b TEXT, s INTEGER, PRIMARY KEY (b, s))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)"),
+  ]);
+}
+async function libStatus(env) {
+  if (!env.DB) return { db: false, ready: false, done: 0, total: PLAN_TOTAL };
+  try {
+    const f = await env.DB.prepare("SELECT v FROM meta WHERE k = 'ready'").first();
+    if (f && f.v === "1") return { db: true, ready: true, done: PLAN_TOTAL, total: PLAN_TOTAL };
+    const c = await env.DB.prepare("SELECT count(*) AS c FROM prog").first();
+    return { db: true, ready: false, done: c ? c.c : 0, total: PLAN_TOTAL };
+  } catch (e) { return { db: true, ready: false, done: 0, total: PLAN_TOTAL }; }
+}
+async function fetchSection(b, s) {
+  const f = "editions/ara-" + b + "1/sections/" + s + ".min.json";
+  const urls = ["https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/" + f, "https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/" + f, "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/" + f];
+  let last = "";
+  for (const u of urls) {
+    try { const r = await fetch(u); if (r.ok) return await r.json(); last = "status " + r.status; } catch (e) { last = String(e.message || e); }
+  }
+  throw new Error("section " + b + "/" + s + ": " + last);
+}
+async function importBatch(env, maxSections = 6, maxChars = 700000) {
+  await ensureSchema(env);
+  const ready = await env.DB.prepare("SELECT v FROM meta WHERE k = 'ready'").first();
+  if (ready && ready.v === "1") return { ready: true, done: PLAN_TOTAL, total: PLAN_TOTAL };
+  const doneRows = (await env.DB.prepare("SELECT b || ':' || s AS x FROM prog").all()).results || [];
+  const done = new Set(doneRows.map(r => r.x));
+  let sections = 0, chars = 0, added = 0;
+  const errors = [];
+  outer: for (const b of Object.keys(PLAN)) for (let s = 0; s < PLAN[b]; s++) {
+    if (done.has(b + ":" + s)) continue;
+    if (sections >= maxSections || chars >= maxChars) break outer;
+    let data;
+    try { data = await fetchSection(b, s); } catch (e) { errors.push(String(e.message || e)); sections++; continue; }
+    const rows = (data.hadiths || []).filter(h => h && h.text).map(h => rowOf(b, h));
+    const stmts = [];
+    let buf = [], size = 0;
+    const flush = () => { if (buf.length) stmts.push(env.DB.prepare("INSERT INTO h (k, t, b, n, g) VALUES " + buf.join(","))); buf = []; size = 0; };
+    for (const r of rows) {
+      const v = "(" + [lit(r.k), lit(r.t), lit(r.b), lit(r.n), lit(r.g)].join(",") + ")";
+      if (size + v.length > 38000) flush();
+      buf.push(v); size += v.length; chars += v.length;
+    }
+    flush();
+    stmts.push(env.DB.prepare("INSERT OR IGNORE INTO prog (b, s) VALUES (?, ?)").bind(b, s));
+    await env.DB.batch(stmts);
+    done.add(b + ":" + s); sections++; added += rows.length;
+  }
+  if (done.size >= PLAN_TOTAL) await env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('ready', '1')").run();
+  return { ready: done.size >= PLAN_TOTAL, done: done.size, total: PLAN_TOTAL, added, errors };
+}
+const STOP = new Set("ما من في علي الي عن ان انه الا كل يوم الله قال يقول هو هي له لها لهم لا او ثم قد كان فيه فيها عليه عليها به بها ذلك هذا هذه التي الذي اذا اذ لم لن مع حتي بين وما ومن وفي ولا فان وان صلي وسلم رسول النبي".split(" "));
+async function searchBooks(env, q) {
+  const w = nk(q).split(" ").filter(x => x.length > 1).slice(0, 12);
+  const distinct = [...new Set(w.filter(x => !STOP.has(x)))];
+  if (w.length < 2) return [];
+  const tries = [w.slice(0, 8), w.slice(0, 5), w.slice(1, 5), w.slice(2, 6), w.slice(0, 3)].filter(a => a.length >= 2);
+  const seen = new Set();
+  for (const ws of tries) {
+    const key = ws.join(" "); if (seen.has(key)) continue; seen.add(key);
+    for (const m of ['"' + key + '"', ws.map(x => '"' + x + '"').join(" ")]) {
+      const r = await env.DB.prepare("SELECT k, t, b, n, g FROM h WHERE h MATCH ? ORDER BY (b = 'bukhari' OR b = 'muslim') DESC, rank LIMIT 5").bind(m).all();
+      const res = (r.results || []).map(x => {
+        const [gk, gt] = String(x.g).split("|");
+        const kw = new Set(String(x.k).split(" "));
+        const base = distinct.length ? distinct : w;
+        const cov = base.filter(y => kw.has(y)).length / base.length;
+        return { text: x.t, book: x.b, num: x.n, grade: gk || "u", gradeText: gt || "", exact: cov >= 0.85, cov };
+      }).filter(x => x.cov >= 0.75).sort((a, c) => c.cov - a.cov).filter((x, i, arr) => arr.findIndex(y => y.book === x.book && y.num === x.num) === i);
+      if (res.length) return res;
+    }
+  }
+  return [];
+}
+
+// ============================================================
+//  تحويل الصوت إلى نص
+// ============================================================
+async function transcribe(buf, name, type, env) {
+  if (env.OPENAI_API_KEY) {
+    const fd = new FormData();
+    const ext = /\.(\w+)$/.test(name) ? name : name + (/video/.test(type) ? ".mp4" : ".ogg");
+    fd.append("file", new Blob([buf], { type: type || "application/octet-stream" }), fix(ext));
+    fd.append("model", "whisper-1");
+    fd.append("language", "ar");
+    fd.append("prompt", "قال رسول الله صلى الله عليه وسلم، حديث، رواه البخاري ومسلم");
+    const r = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+      method: "POST", headers: { "Authorization": "Bearer " + env.OPENAI_API_KEY }, body: fd,
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error("openai " + JSON.stringify(d).slice(0, 200));
+    return d.text || "";
+  }
+  if (env.AI) {
+    const d = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: b64(buf), language: "ar" });
+    return d.text || "";
+  }
+  throw new Error("no transcription engine");
+}
+function fix(n) { // OpenAI يقبل امتدادات محددة
+  return n.replace(/\.oga$/i, ".ogg").replace(/\.(mov|qt)$/i, ".mp4");
+}
+function b64(buf) {
+  const bytes = new Uint8Array(buf); let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ============================================================
+//  أدوات
+// ============================================================
+function normAr(x) {
+  return String(x).replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/ﷺ/g, " صلي الله عليه وسلم ").replace(/[^ء-ي\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function strip(h) {
+  return String(h).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
+}
+function clip(s, n) { s = String(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) + "…" : s; }
+async function tg(env, method, body) {
+  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  return r.json();
+}
+async function send(env, chat, msg, markup) {
+  const body = { chat_id: chat, text: msg, disable_web_page_preview: true };
+  if (markup) body.reply_markup = markup;
+  const r = await tg(env, "sendMessage", body);
+  return r.result && r.result.message_id;
+}
+async function edit(env, chat, id, msg, markup) {
+  if (!id) return send(env, chat, msg, markup);
+  const body = { chat_id: chat, message_id: id, text: msg, disable_web_page_preview: true };
+  if (markup) body.reply_markup = markup;
+  const r = await tg(env, "editMessageText", body);
+  if (!r.ok) return send(env, chat, msg, markup);
+}
+// ---- بلاغات «لم أجد الحديث» تصل إلى صاحب البوت ----
+async function submitReport(env, text, query, from) {
+  text = String(text).replace(/\s+/g, " ").trim().slice(0, 1500);
+  query = String(query).replace(/\s+/g, " ").trim().slice(0, 300);
+  if (!text && !query) return { ok: false, msg: "لا يوجد نص" };
+  if (!env.DB || !env.BOT_TOKEN) return { ok: false, msg: "الخدمة غير مهيأة" };
+  await ensureSchema(env);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS reports (k TEXT PRIMARY KEY, t TEXT, q TEXT, src TEXT, n INTEGER, ts INTEGER)").run();
+  const owner = await env.DB.prepare("SELECT v FROM meta WHERE k = 'owner'").first();
+  if (!owner) return { ok: false, msg: "لم يُفعَّل استقبال البلاغات بعد" };
+  const day = Math.floor(Date.now() / 86400000) * 86400000;
+  const c = await env.DB.prepare("SELECT count(*) AS c FROM reports WHERE ts >= ?").bind(day).first();
+  if (c && c.c >= 60) return { ok: false, msg: "وصلنا الحد اليومي للبلاغات، حاول غداً" };
+  const key = nk(query || text).slice(0, 120);
+  const old = await env.DB.prepare("SELECT n FROM reports WHERE k = ?").bind(key).first();
+  if (old) {
+    await env.DB.prepare("UPDATE reports SET n = n + 1 WHERE k = ?").bind(key).run();
+    return { ok: true, dup: true };
+  }
+  await env.DB.prepare("INSERT INTO reports (k, t, q, src, n, ts) VALUES (?, ?, ?, ?, 1, ?)").bind(key, text, query, from, Date.now()).run();
+  await tg(env, "sendMessage", { chat_id: owner.v, disable_web_page_preview: true, text:
+    "📩 بلاغ جديد: حديث لم يُعثر عليه\nالمصدر: " + from +
+    (query ? "\n\n🔎 كلمات البحث:\n«" + query + "»" : "") +
+    (text && text !== query ? "\n\n📝 النص كاملاً:\n«" + text + "»" : "") +
+    "\n\nللمراجعة:\nhttps://dorar.net/hadith/search?q=" + encodeURIComponent(query || text.slice(0, 80)) });
+  return { ok: true };
+}
+function allowed(origin, env) {
+  if (env.SITE_URL && new URL(env.SITE_URL).origin === origin) return true;
+  const site = env.SITE_URL ? new URL(env.SITE_URL).origin : "https://mmwtashihelhadith.github.io";
+  return origin === site || origin === "https://mmwtashihelhadith.github.io";
+}
+function corsHeaders(origin, env) {
+  return {
+    "Access-Control-Allow-Origin": allowed(origin, env) ? origin : "*",
+    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
+function json(o, status = 200, h = {}) {
+  return new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...h } });
+}
+function text(s, status = 200) {
+  return new Response(s, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
+

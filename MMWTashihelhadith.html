@@ -306,7 +306,7 @@ const clean=html=>{const d=new DOMParser().parseFromString('<div>'+html+'</div>'
  const walk=(src,dst)=>{for(const n of src.childNodes){if(n.nodeType===3){dst.appendChild(document.createTextNode(n.textContent))}else if(n.nodeType===1){if(ALLOW[n.tagName]){const e=document.createElement(n.tagName);const c=(n.getAttribute('class')||'').split(/\s+/).filter(x=>/^(hadith|hadith-info|info-subtitle|search-keys)$/.test(x));if(c.length)e.className=c.join(' ');walk(n,e);dst.appendChild(e)}else if(!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|IMG|SVG)$/.test(n.tagName)){walk(n,dst)}}}};
  walk(d.body.firstChild,out);return out};
 const gradeOf=txt=>{const m=txt.match(/خلاصة حكم المحدث\s*:?\s*([^\n]{0,80})/);const g=(m?m[1]:'').trim();
- if(/موضوع|باطل|لا أصل|كذب|مكذوب|منكر جدا/.test(g))return['m',g];if(/ضعيف|منكر|شاذ|لا يصح|لم يثبت|مرسل|منقطع/.test(g))return['d',g];if(/حسن/.test(g))return['h',g];if(/صحيح|إسناده صحيح|متفق|ثابت|أخرجه البخاري|أخرجه مسلم/.test(g))return['s',g];return['u',g]};
+ if(/موضوع|باطل|لا أصل|كذب|مكذوب|منكر جدا/.test(g))return['m',g];if(/صحيح لغيره/.test(g))return['s',g];if(/حسن لغيره|يتقوى|فيتقوى|يرتقي|بشواهده|بمجموع طرقه/.test(g))return['h',g];if(/رجاله ثقات|رجاله رجال الصحيح|رجاله موثقون/.test(g)&&!/ضعيف جدا|منكر/.test(g))return['u',g];if(/ضعيف|منكر|شاذ|لا يصح|لم يثبت|مرسل|منقطع/.test(g))return['d',g];if(/حسن/.test(g))return['h',g];if(/صحيح|إسناده صحيح|متفق|ثابت|أخرجه البخاري|أخرجه مسلم/.test(g))return['s',g];return['u',g]};
 let reqId=0,lastQ='',qTimer;
 const parts=q=>{const w=q.split(' ').filter(Boolean);const a=[w.slice(0,8).join(' ')];if(w.length>5)a.push(w.slice(0,5).join(' '));if(w.length>6)a.push(w.slice(2,6).join(' '));return [...new Set(a)].filter(x=>x.split(' ').length>=2)};
 const jsonp=q=>new Promise((ok,ko)=>{const cb='__dr'+Date.now()+Math.floor(Math.random()*1e6);const sc=document.createElement('script');let done=false;
@@ -364,8 +364,10 @@ const showRes=(state,data)=>{const r=$('res');
  const B={s:t('bS'),h:t('bH'),d:t('bD'),m:t('bM'),u:t('bU')};
  const STOP=new Set('ما من في على الي عن ان انه الا كل يوم الله قال يقول هو هي له لها لهم لا او ثم قد كان فيه فيها عليه عليها به بها ذلك هذا هذه التي الذي اذا اذ لم لن مع حتي بين وما ومن وفي ولا فان وان صلي وسلم رسول النبي'.split(' '));
  const qw=[...new Set(nkS($('q').value).split(' ').filter(x=>x.length>1&&!STOP.has(x)))];
- const scored=items.map(([h,inf],i)=>{const kw=new Set(nkS(h.textContent).split(' '));const sc=qw.length?qw.filter(x=>kw.has(x)).length/qw.length:0;return{h,inf,sc,i}})
-  .sort((a,b)=>(b.sc-a.sc)||(a.i-b.i));
+ const fw=new Set(nkS($('txt').value+' '+$('q').value).split(' '));
+ const scored=items.map(([h,inf],i)=>{const hw=nkS(h.textContent).split(' ');const kw=new Set(hw);const sc=qw.length?qw.filter(x=>kw.has(x)).length/qw.length:0;
+   const hd=[...new Set(hw.filter(x=>x.length>1&&!STOP.has(x)))];const pr=hd.length?hd.filter(x=>fw.has(x)).length/hd.length:0;return{h,inf,sc,pr,i}})
+  .sort((a,b)=>(b.sc-a.sc)||(b.pr-a.pr)||(a.i-b.i));
  const best=scored[0].sc,miss=best<.75,top=miss?[]:scored.filter((x,i)=>i<2&&x.sc>=Math.max(.75,best-.15)),rest=scored.filter(x=>!top.includes(x)).slice(0,miss?8:6);
  gc(miss?'result-miss':'result-match',miss?'لم يُعثر':'وُجد');
  r.innerHTML=(miss?`<div class="meter bad"><h2>${esc(t('missH'))}</h2><div>${esc(t('missD'))}</div><div class="row"><button type="button" class="btn" id="repBtn">${esc(t('repBtn'))}</button></div><div class="note" id="repMsg" aria-live="polite"></div></div>`:`<div class="rh"><h2>${esc(best>=.8?t('bestH'):t('nearH'))}</h2></div>${best>=.8?'':`<div class="note" style="color:var(--warn)">${esc(t('nearD'))}</div>`}`)+`<div id="items"></div>${rest.length?`<details class="more"><summary>${esc(miss?t('unrelRes')(rest.length):t('otherRes')(rest.length))}</summary><div id="items2"></div></details>`:''}<div class="note">${esc(t('src0'))}</div><div class="row"><button type="button" class="btn" id="extGo">${esc(t('extBtn'))}</button></div>`;$('extGo').onclick=()=>{extQ='';runExt(false)};

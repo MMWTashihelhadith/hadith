@@ -18,9 +18,23 @@
 const DORAR = "https://dorar.net/dorar_api.json?skey=";
 const MAX_BYTES = 20 * 1024 * 1024;
 
+// ===== حدّ الطلبات: يحمي رصيد OpenAI من الاستهلاك =====
+//  perIp : أقصى عدد طلبات للشخص الواحد كل 10 دقائق
+//  total : أقصى عدد طلبات لكل الناس مجتمعين في اليوم (0 = بلا حدّ)
+//  يمكنك تعديل الأرقام هنا متى شئت.
+const LIMITS = {
+  transcribe: { perIp: 40,  total: 1500 }, // المقطع يُرسَل أجزاءً، كل جزء 30 ثانية
+  check:      { perIp: 20,  total: 3000 },
+  translate:  { perIp: 60,  total: 5000 },
+  dorar:      { perIp: 150, total: 0 },
+  bot:        { perIp: 15,  total: 1500 }, // رسائل البوت لكل محادثة
+};
+const WIN = 10 * 60 * 1000;
+
 export default {
   async scheduled(event, env, ctx) {
     if (env.DB) ctx.waitUntil(importBatch(env).catch(e => console.log("import", e && e.stack || e)));
+    if (env.DB) ctx.waitUntil(env.DB.prepare("DELETE FROM rl WHERE ts < ?").bind(Date.now()).run().catch(() => {}));
   },
 
   async fetch(request, env, ctx) {
@@ -29,6 +43,12 @@ export default {
     const cors = corsHeaders(origin, env);
 
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    const ip = request.headers.get("CF-Connecting-IP") || "x";
+    const KIND = { "/transcribe": "transcribe", "/check": "check", "/translate": "translate", "/dorar": "dorar" }[url.pathname];
+    if (KIND && (KIND === "dorar" || request.method === "POST") && await overLimit(env, KIND, ip)) {
+      return json({ error: "busy" }, 429, { ...cors, "Retry-After": "600" });
+    }
 
     try {
       if (url.pathname === "/" || url.pathname === "") {
@@ -83,6 +103,7 @@ export default {
 
       // ---- فحص الاتصال بالدرر (للتشخيص) ----
       if (url.pathname === "/test") {
+        if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) return text("❌ key", 403);
         const q = (url.searchParams.get("q") || "انما الاعمال بالنيات").trim().slice(0, 200);
         const diag = [];
         let n = -1, err = "";
@@ -93,7 +114,8 @@ export default {
       // ---- بحث كامل (نص → أحاديث مستخرجة → نتائج) ----
       if (url.pathname === "/check" && request.method === "POST") {
         if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
-        const body = await request.json();
+        const body = await request.json().catch(() => ({}));
+        if (!body.text) return json({ error: "text" }, 400, cors);
         const out = await checkText(String(body.text || "").slice(0, 6000), env);
         return json(out, 200, cors);
       }
@@ -101,6 +123,7 @@ export default {
       // ---- تحويل مقطع مرفوع إلى نص ----
       if (url.pathname === "/transcribe" && request.method === "POST") {
         if (!allowed(origin, env)) return json({ error: "origin" }, 403, cors);
+        if (Number(request.headers.get("Content-Length") || 0) > MAX_BYTES + 1024 * 1024) return json({ error: "size" }, 413, cors);
         const form = await request.formData();
         const file = form.get("file");
         if (!file || typeof file === "string") return json({ error: "file" }, 400, cors);
@@ -214,6 +237,10 @@ async function handleUpdate(update, env) {
     const diag = []; let n = -1, err = "";
     try { n = parseDorar((await dorarRaw("انما الاعمال بالنيات", diag)).ahadith.result || "").length; } catch (e) { err = String(e.message || e); }
     return send(env, chat, "diag\nresults: " + n + "\nerror: " + err + "\n" + JSON.stringify(diag).slice(0, 600));
+  }
+
+  if (await overLimit(env, "bot", "tg" + chat)) {
+    return send(env, chat, "⏳ وصلتني رسائل كثيرة منك في وقت قصير. انتظر بضع دقائق ثم أعد الإرسال، جزاك الله خيراً.");
   }
 
   const media = m.voice || m.audio || m.video || m.video_note ||
@@ -677,6 +704,34 @@ async function submitReport(env, text, query, from) {
     "\n\nللمراجعة:\nhttps://dorar.net/hadith/search?q=" + encodeURIComponent(query || text.slice(0, 80)) });
   return { ok: true };
 }
+// ---- عدّاد حدّ الطلبات (في قاعدة D1، أو في الذاكرة إن لم تُربط) ----
+const MEM = new Map();
+let rlReady = false;
+async function hit(env, key, ttlMs) {
+  const now = Date.now();
+  if (env.DB) {
+    try {
+      if (!rlReady) { await env.DB.prepare("CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER, ts INTEGER)").run(); rlReady = true; }
+      const r = await env.DB.prepare("INSERT INTO rl (k, n, ts) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n")
+        .bind(key, now + ttlMs).first();
+      return r ? r.n : 1;
+    } catch (e) { console.log("rl", e && e.message); }
+  }
+  const m = MEM.get(key);
+  const n = (m && m.exp > now ? m.n : 0) + 1;
+  if (MEM.size > 5000) MEM.clear();
+  MEM.set(key, { n, exp: m && m.exp > now ? m.exp : now + ttlMs });
+  return n;
+}
+async function overLimit(env, kind, who) {
+  const L = LIMITS[kind];
+  if (!L) return false;
+  const now = Date.now();
+  if (L.perIp && await hit(env, kind + ":" + who + ":" + Math.floor(now / WIN), WIN * 2) > L.perIp) return true;
+  if (L.total && await hit(env, kind + ":all:" + Math.floor(now / 86400000), 2 * 86400000) > L.total) return true;
+  return false;
+}
+
 function allowed(origin, env) {
   if (env.SITE_URL && new URL(env.SITE_URL).origin === origin) return true;
   const site = env.SITE_URL ? new URL(env.SITE_URL).origin : "https://mmwtashihelhadith.github.io";

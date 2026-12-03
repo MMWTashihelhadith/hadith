@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع أيقونة التطبيق</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/700.css">
+<style>
+body{margin:0;background:#f4f1e8;font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#1b2526;text-align:center;padding:24px}
+h1{font:700 26px "Amiri",serif;margin:0 0 6px}
+canvas{max-width:100%;border-radius:22%;box-shadow:0 10px 30px #0003}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+button{font:700 16px "IBM Plex Sans Arabic",sans-serif;padding:12px 18px;border-radius:12px;border:0;background:#0f3a3b;color:#fff;cursor:pointer}
+.small{display:flex;gap:22px;justify-content:center;align-items:end;margin-top:8px}
+.small img{border-radius:22%}
+.note{color:#5b6a6b;font-size:14px}
+</style>
+</head>
+<body>
+<h1>أيقونة التطبيق</h1>
+<div class="note" id="st">جارٍ تحميل الخطوط…</div>
+<canvas id="c" width="512" height="512"></canvas>
+<div class="row">
+<button data-s="512">⬇️ icon-512.png</button>
+<button data-s="192">⬇️ icon-192.png</button>
+<button data-s="180">⬇️ icon-180.png</button>
+</div>
+<div class="note">الحجم الحقيقي على الجوال تقريباً:</div>
+<div class="small"><img id="s1" width="60" height="60"><img id="s2" width="90" height="90"></div>
+<script>
+const AR='"Amiri", serif', UI='"IBM Plex Sans Arabic", sans-serif';
+const GOLD='#e0b84a', TEAL='#0f3a3b', INK='#0b2b2c', GREEN='#0a5c3c', PAPER='#fffaf0';
+const c=document.getElementById('c'), x=c.getContext('2d');
+
+// يكتب سطراً في الوسط ويصغّر الخط تلقائياً إن كان أعرض من المساحة
+function line(t,cx,y,size,weight,fam,color,maxW,dir){
+  let s=size; x.direction=dir||'rtl'; x.textAlign='center'; x.textBaseline='alphabetic'; x.fillStyle=color;
+  do{ x.font=`${weight} ${s}px ${fam}`; if(x.measureText(t).width<=maxW) break; s-=0.5; }while(s>8);
+  x.fillText(t,cx,y);
+}
+function flag(X,Y,W,H){
+  x.fillStyle='#00A95C'; x.fillRect(X,Y,W,H);
+  x.fillStyle='#D01C1F'; x.fillRect(X,Y,W,H*0.15); x.fillRect(X,Y+H*0.85,W,H*0.15);
+  const k=W/300, cx=X+150*k;
+  // الهلال
+  x.save(); x.beginPath(); x.arc(cx,Y+96*k,56*k,0,Math.PI*2); x.fillStyle='#FFD700'; x.fill();
+  x.globalCompositeOperation='source-atop'; x.beginPath(); x.arc(cx,Y+78*k,50*k,0,Math.PI*2); x.fillStyle='#00A95C'; x.fill(); x.restore();
+  // النجمة
+  x.beginPath(); for(let i=0;i<10;i++){const r=(i%2?7.6:19)*k, a=-Math.PI/2+i*Math.PI/5; x.lineTo(cx+r*Math.cos(a), Y+74*k+r*Math.sin(a));}
+  x.closePath(); x.fillStyle='#FFD700'; x.fill();
+  x.lineWidth=2; x.strokeStyle=GOLD; x.strokeRect(X-1,Y-1,W+2,H+2);
+}
+function page(side){ // side: 1 يمين، -1 يسار
+  x.beginPath(); const s=side, sp=256+4*s;
+  x.moveTo(sp,160); x.lineTo(sp,356); x.quadraticCurveTo(sp+60*s,340, sp+146*s,346); x.lineTo(sp+146*s,162); x.quadraticCurveTo(sp+90*s,150, sp,160); x.closePath();
+  x.fillStyle=PAPER; x.fill(); x.lineJoin='round'; x.lineWidth=6; x.strokeStyle=GOLD; x.stroke();
+}
+function draw(){
+  x.setTransform(1,0,0,1,0,0);
+  x.fillStyle=TEAL; x.fillRect(0,0,512,512);
+  // العلم و MMW
+  flag(150,14,78,52);
+  x.direction='ltr'; x.textAlign='left'; x.fillStyle=GOLD; x.font=`700 44px ${UI}`; x.fillText('MMW',242,58);
+  // الدائرة والكتاب
+  x.save(); x.translate(256,244); x.scale(0.9,0.9); x.translate(-256,-258);
+  x.beginPath(); x.arc(256,258,182,0,Math.PI*2); x.lineWidth=9; x.strokeStyle=GOLD; x.stroke();
+  page(1); page(-1);
+  // الصفحة اليمنى
+  line('محمد',333,218,40,700,AR,GREEN,128);
+  line('رسول الله',333,262,40,700,AR,GREEN,132);
+  line('صلى الله',333,298,24,700,AR,INK,128);
+  line('عليه وسلم',333,326,24,700,AR,INK,128);
+  // الصفحة اليسرى
+  const L=['بلّغ الرسالة','وأدّى الأمانة','وجاهد في الله','حقّ جهاده','حتى أتاه اليقين'];
+  L.forEach((t,i)=>line(t,179,206+i*32,25,700,AR,INK,132));
+  x.restore();
+  // اسم التطبيق
+  line('تحقّق من الحديث قبل نشره',256,452,40,700,AR,GOLD,430);
+  line('Vérifiez le hadith avant de le partager',256,487,21,700,UI,'#ffffff',400,'ltr');
+  // معاينة بالحجم الحقيقي
+  const u=c.toDataURL('image/png'); document.getElementById('s1').src=u; document.getElementById('s2').src=u;
+}
+function save(sz){
+  const o=document.createElement('canvas'); o.width=o.height=sz; const g=o.getContext('2d');
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(c,0,0,sz,sz);
+  o.toBlob(b=>{const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='icon-'+sz+'.png'; document.body.appendChild(a); a.click(); a.remove();},'image/png');
+}
+document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>save(+b.dataset.s));
+Promise.all([document.fonts.load(`700 40px ${AR}`,'محمد'),document.fonts.load(`400 40px ${AR}`,'محمد'),document.fonts.load(`700 20px ${UI}`,'MMW Vérifiez')])
+  .then(()=>{document.getElementById('st').textContent='✅ جاهزة. نزّل الأحجام الثلاثة بالأزرار.';draw()})
+  .catch(()=>{document.getElementById('st').textContent='تعذّر تحميل الخطوط، تحقّق من الإنترنت ثم أعد فتح الصفحة.';draw()});
+draw();
+</script>
+</body>
+</html>

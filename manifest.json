@@ -1,6 +1,6 @@
 {
   "id": "./MMWTashihelhadith.html",
-  "name": "تحقّق من الحديث",
+  "name": "MMW تحقّق من الحديث قبل نشره",
   "short_name": "تحقّق من الحديث",
   "description": "الصق نص الحديث أو رابط المقطع أو تكلّم بصوتك، واعرف حكم العلماء عليه قبل أن تنشره.",
   "lang": "ar",
@@ -11,10 +11,29 @@
   "orientation": "portrait",
   "background_color": "#0f3a3b",
   "theme_color": "#0f3a3b",
-  "categories": ["education", "books", "reference"],
+  "categories": [
+    "education",
+    "books",
+    "reference"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

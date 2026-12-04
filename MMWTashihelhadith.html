@@ -1,4 +1,29 @@
 <!DOCTYPE html>
+<script>/* إصلاح الميكروفون 2 — © محمد الأمين المرتجي الوافي */
+window.addEventListener('load',()=>{if(window.__micFix2)return;window.__micFix2=1;window.__micFix=1;
+const $=i=>document.getElementById(i),old=$('mic');if(!old)return;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const S={ar:['🎤 أدخل الحديث بصوتك','⏹ إيقاف الاستماع','🎙️ أستمع… تكلّم الآن','متصفحك لا يدعم الإدخال الصوتي هنا. افتح الموقع في Safari، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.','اسمح للموقع باستخدام الميكروفون: الإعدادات ← Safari ← الميكروفون ← سماح، ثم أعد تحميل الصفحة.','على الآيفون فعّل «الإملاء»: الإعدادات ← عام ← لوحة المفاتيح ← تفعيل الإملاء، ثم أعد المحاولة.','لم أسمع شيئاً. اقترب من الميكروفون وأعد المحاولة، أو استخدم ميكروفون لوحة المفاتيح 🎤.','تعذّر تشغيل الميكروفون'],
+fr:['🎤 Dicter le hadith','⏹ Arrêter','🎙️ J’écoute… parlez maintenant','Votre navigateur ne gère pas la dictée ici. Ouvrez le site dans Safari, ou utilisez le micro 🎤 du clavier.','Autorisez le micro : Réglages ← Safari ← Microphone ← Autoriser, puis rechargez la page.','Sur iPhone, activez la dictée : Réglages ← Général ← Clavier ← Activer la dictée.','Je n’ai rien entendu. Rapprochez-vous du micro et réessayez, ou utilisez le micro 🎤 du clavier.','Impossible de lancer le micro'],
+en:['🎤 Dictate the hadith','⏹ Stop','🎙️ Listening… speak now','Your browser does not support dictation here. Open the site in Safari, or use the keyboard mic 🎤.','Allow the microphone: Settings ← Safari ← Microphone ← Allow, then reload the page.','On iPhone, enable Dictation: Settings ← General ← Keyboard ← Enable Dictation.','I heard nothing. Move closer to the mic and try again, or use the keyboard mic 🎤.','Could not start the microphone']};
+const t=k=>(S[document.documentElement.lang]||S.ar)[k];
+const b=old.cloneNode(true);old.replaceWith(b);
+const msg=x=>{$('micmsg').textContent=x};let rec=null,on=false,got=false,wd;
+new MutationObserver(()=>{b.textContent=on?t(1):t(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+b.addEventListener('click',()=>{
+ if(!SR){msg(t(3));$('txt').focus();return}
+ if(on&&rec){try{rec.stop()}catch(_){}return}
+ rec=new SR();rec.lang='ar-SA';rec.continuous=!iOS;rec.interimResults=true;rec.maxAlternatives=1;got=false;
+ const box=$('txt'),base=box.value.replace(/https?:\/\/\S+/g,'').trim();
+ rec.onstart=()=>{on=true;clearTimeout(wd);b.textContent=t(1);msg(t(2))};
+ rec.onresult=e=>{got=true;let f='';for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+' ';box.value=(base?base+' ':'')+f.trim();box.dispatchEvent(new Event('input'))};
+ rec.onerror=e=>{clearTimeout(wd);const c=e.error;msg((c==='not-allowed'?t(4):c==='service-not-allowed'?t(5):c==='no-speech'?t(6):t(7))+' ['+c+']');};
+ rec.onend=()=>{on=false;clearTimeout(wd);b.textContent=t(0);if($('micmsg').textContent===t(2))msg(got?'':t(6))};
+ try{rec.start()}catch(err){msg(t(7)+' ('+(err&&err.name||'start')+')');return}
+ wd=setTimeout(()=>{if(!on)msg(t(7)+' [no-start]')},12000);
+});});
+</script>
 <script>/* إصلاح الميكروفون على الآيفون — © محمد الأمين المرتجي الوافي */
 document.addEventListener('DOMContentLoaded',()=>{if(window.__micFix)return;window.__micFix=1;
 const $=i=>document.getElementById(i),old=$('mic');if(!old)return;

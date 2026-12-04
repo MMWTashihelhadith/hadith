@@ -1,4 +1,51 @@
 <!DOCTYPE html>
+<script>/* الميكروفون 4: تسجيل مباشر WAV — © محمد الأمين المرتجي الوافي */
+window.addEventListener('load',()=>{if(window.__micFix4)return;window.__micFix4=window.__micFix3=window.__micFix2=window.__micFix=1;
+const W='https://hadith.mortejiwafi.workers.dev',$=i=>document.getElementById(i),old=$('mic');if(!old)return;
+const S={ar:['🎤 أدخل الحديث بصوتك','⏹ إيقاف وإرسال','🔴 أسجّل الآن… قل الحديث ثم اضغط «⏹ إيقاف وإرسال» (حتى 40 ثانية)','⏳ أحوّل صوتك إلى نص وأبحث عن الحكم…','🎧 هذا ما سمعته، وهذه النتيجة. صحّح كلمات البحث إن لزم:','اسمح للموقع باستخدام الميكروفون: الإعدادات ← Safari ← الميكروفون ← سماح، ثم أعد تحميل الصفحة.','لم أسمع كلاماً واضحاً. اقترب من الميكروفون وأعد المحاولة.','تعذّر تحويل الصوت. أعد المحاولة أو اكتب الحديث.'],
+fr:['🎤 Dicter le hadith','⏹ Arrêter et envoyer','🔴 J’enregistre… dites le hadith puis appuyez sur « ⏹ Arrêter et envoyer » (40 s max)','⏳ Conversion de votre voix en texte et recherche…','🎧 Voici ce que j’ai entendu, et le résultat. Corrigez les mots de recherche si besoin :','Autorisez le micro : Réglages ← Safari ← Microphone ← Autoriser, puis rechargez la page.','Je n’ai rien entendu de clair. Rapprochez-vous du micro et réessayez.','Impossible de convertir la voix. Réessayez ou écrivez le hadith.'],
+en:['🎤 Dictate the hadith','⏹ Stop and send','🔴 Recording… say the hadith then tap “⏹ Stop and send” (40 s max)','⏳ Converting your voice to text and searching…','🎧 Here is what I heard, and the result. Fix the search words if needed:','Allow the microphone: Settings ← Safari ← Microphone ← Allow, then reload the page.','I heard nothing clear. Move closer to the mic and try again.','Could not convert the voice. Try again or type the hadith.']};
+const t=k=>(S[document.documentElement.lang]||S.ar)[k];
+const b=old.cloneNode(true);old.replaceWith(b);b.textContent=t(0);
+const msg=(x,spin)=>{const m=$('micmsg');if(m)m.textContent=x};
+let rec=null,tm=null,busy=false;
+new MutationObserver(()=>{b.textContent=rec?t(1):t(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const wav=(pcm,rate)=>{const buf=new ArrayBuffer(44+pcm.length*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+ for(let i=0;i<pcm.length;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+ return new Blob([buf],{type:'audio/wav'})};
+const down=(bufs,from)=>{let n=0;bufs.forEach(x=>n+=x.length);const all=new Float32Array(n);let o=0;bufs.forEach(x=>{all.set(x,o);o+=x.length});
+ const to=16000,r=from/to,len=Math.floor(n/r),out=new Float32Array(len);
+ for(let i=0;i<len;i++){const p=i*r,j=Math.floor(p),f=p-j;out[i]=(all[j]||0)*(1-f)+(all[j+1]||0)*f}
+ let pk=0;for(let i=0;i<len;i++)pk=Math.max(pk,Math.abs(out[i]));if(pk>0&&pk<0.5){const g=0.9/pk;for(let i=0;i<len;i++)out[i]*=g}
+ return out};
+const finish=async(pcm)=>{busy=true;b.disabled=true;msg(t(3));
+ try{if(pcm.length<16000*0.6)throw 'short';
+  const fd=new FormData();fd.append('file',wav(pcm,16000),'voice.wav');
+  const r=await fetch(W+'/transcribe',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw d.error||'http';
+  const text=(d.text||'').trim();if(!text)throw 'empty';
+  let q=(d.hadiths&&d.hadiths[0])||'';
+  try{const c=await (await fetch(W+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})).json();q=(c&&c.items&&c.items[0]&&c.items[0].query)||q}catch(_){}
+  const box=$('txt'),base=box.value.replace(/https?:\/\/\S+/g,'').trim();box.value=(base?base+' ':'')+text;box.dispatchEvent(new Event('input'));
+  if(q){$('q').value=q;$('q').dispatchEvent(new Event('input'))}
+  $('go').click();msg(t(4));const rs=$('res');if(rs)rs.scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){msg(e==='short'||e==='empty'?t(6):t(7)+' ['+e+']')}
+ finally{busy=false;b.disabled=false;b.textContent=t(0)}};
+const stop=()=>{clearTimeout(tm);if(!rec)return;const r=rec;rec=null;b.textContent=t(0);
+ try{r.proc.disconnect();r.src.disconnect()}catch(_){}r.stream.getTracks().forEach(x=>x.stop());
+ const pcm=down(r.bufs,r.ac.sampleRate);try{r.ac.close()}catch(_){}finish(pcm)};
+b.addEventListener('click',async()=>{if(busy)return;if(rec){stop();return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!navigator.mediaDevices){msg(t(7)+' [no-audio]');return}
+ const ac=new AC();try{ac.resume()}catch(_){}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){try{ac.close()}catch(_){}msg(t(5)+' ['+(e&&e.name||'denied')+']');return}
+ try{await ac.resume()}catch(_){}
+ const src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),bufs=[];
+ proc.onaudioprocess=e=>{if(rec)bufs.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+ src.connect(proc);proc.connect(ac.destination);
+ rec={ac,stream,src,proc,bufs};b.textContent=t(1);msg(t(2));tm=setTimeout(stop,40000)});
+});
+</script>
 <script>/* الميكروفون 3: تسجيل الصوت وتحويله على الخادم — © محمد الأمين المرتجي الوافي */
 window.addEventListener('load',()=>{if(window.__micFix3)return;window.__micFix3=window.__micFix2=window.__micFix=1;
 const W='https://hadith.mortejiwafi.workers.dev',$=i=>document.getElementById(i),old=$('mic');if(!old)return;

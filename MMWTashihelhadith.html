@@ -1,5 +1,68 @@
 <!DOCTYPE html>
-https://github.com/MMWTashihelhadith/hadith/edit/main/MMWTashihelhadith.html<html lang="ar" dir="rtl">
+<script>/* إصلاح الميكروفون على الآيفون — © محمد الأمين المرتجي الوافي */
+document.addEventListener('DOMContentLoaded',()=>{if(window.__micFix)return;window.__micFix=1;
+const $=i=>document.getElementById(i),old=$('mic');if(!old)return;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const S={ar:['🎤 أدخل الحديث بصوتك','⏹ إيقاف الاستماع','🎙️ أستمع… تكلّم الآن','متصفحك لا يدعم الإدخال الصوتي هنا. افتح الموقع في Safari، أو اضغط ميكروفون لوحة المفاتيح 🎤 داخل المربع.','اسمح للموقع باستخدام الميكروفون: الإعدادات ← Safari ← الميكروفون ← سماح، ثم أعد تحميل الصفحة.','على الآيفون فعّل «الإملاء»: الإعدادات ← عام ← لوحة المفاتيح ← تفعيل الإملاء، ثم أعد المحاولة.','لم أسمع شيئاً. اقترب من الميكروفون وأعد المحاولة، أو استخدم ميكروفون لوحة المفاتيح 🎤.','تعذّر تشغيل الميكروفون'],
+fr:['🎤 Dicter le hadith','⏹ Arrêter','🎙️ J’écoute… parlez maintenant','Votre navigateur ne gère pas la dictée ici. Ouvrez le site dans Safari, ou utilisez le micro 🎤 du clavier.','Autorisez le micro : Réglages ← Safari ← Microphone ← Autoriser, puis rechargez la page.','Sur iPhone, activez la dictée : Réglages ← Général ← Clavier ← Activer la dictée.','Je n’ai rien entendu. Rapprochez-vous du micro et réessayez, ou utilisez le micro 🎤 du clavier.','Impossible de lancer le micro'],
+en:['🎤 Dictate the hadith','⏹ Stop','🎙️ Listening… speak now','Your browser does not support dictation here. Open the site in Safari, or use the keyboard mic 🎤.','Allow the microphone: Settings ← Safari ← Microphone ← Allow, then reload the page.','On iPhone, enable Dictation: Settings ← General ← Keyboard ← Enable Dictation.','I heard nothing. Move closer to the mic and try again, or use the keyboard mic 🎤.','Could not start the microphone']};
+const t=k=>(S[document.documentElement.lang]||S.ar)[k];
+const b=old.cloneNode(true);old.replaceWith(b);
+const msg=x=>{$('micmsg').textContent=x};let rec=null,on=false,got=false,wd;
+new MutationObserver(()=>{b.textContent=on?t(1):t(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+b.addEventListener('click',()=>{
+ if(!SR){msg(t(3));$('txt').focus();return}
+ if(on&&rec){try{rec.stop()}catch(_){}return}
+ rec=new SR();rec.lang='ar-SA';rec.continuous=!iOS;rec.interimResults=true;rec.maxAlternatives=1;got=false;
+ const box=$('txt'),base=box.value.replace(/https?:\/\/\S+/g,'').trim();
+ rec.onstart=()=>{on=true;clearTimeout(wd);b.textContent=t(1);msg(t(2))};
+ rec.onresult=e=>{got=true;let f='';for(let i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+' ';box.value=(base?base+' ':'')+f.trim();box.dispatchEvent(new Event('input'))};
+ rec.onerror=e=>{clearTimeout(wd);const c=e.error;msg(c==='not-allowed'?t(4):c==='service-not-allowed'?t(5):c==='no-speech'?t(6):t(7)+' ('+c+')');};
+ rec.onend=()=>{on=false;clearTimeout(wd);b.textContent=t(0);if($('micmsg').textContent===t(2))msg(got?'':t(6))};
+ try{rec.start()}catch(err){msg(t(7)+' ('+(err&&err.name||'start')+')');return}
+ wd=setTimeout(()=>{if(!on){msg(t(5));try{rec.abort()}catch(_){}}},4000);
+});});
+</script>
+<script>/* إرفاق صورة أو وثيقة — © محمد الأمين المرتجي الوافي */
+document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('docRow'))return;
+const W='https://hadith.mortejiwafi.workers.dev',$=i=>document.getElementById(i);
+const S={ar:['📷 أرفق صورة أو وثيقة فيها الحديث (لقطة شاشة، PDF، Word)','⏳ أقرأ النص من الملف…','⏳ أحمّل أداة القراءة (أول مرة فقط)…','📄 هذا ما قرأته من الملف، وهذه النتيجة. صحّح كلمات البحث إن لزم:','تعذّرت قراءة نص عربي من هذا الملف. جرّب صورة أوضح أو انسخ النص والصقه.'],
+fr:['📷 Joindre une image ou un document (capture, PDF, Word)','⏳ Lecture du texte du fichier…','⏳ Chargement de l’outil de lecture (première fois seulement)…','📄 Voici le texte lu dans le fichier, et le résultat. Corrigez les mots de recherche si besoin :','Impossible de lire un texte arabe dans ce fichier. Essayez une image plus nette ou copiez le texte.'],
+en:['📷 Attach an image or document (screenshot, PDF, Word)','⏳ Reading the text from the file…','⏳ Loading the reading tool (first time only)…','📄 Here is the text read from the file, and the result. Fix the search words if needed:','Could not read Arabic text from this file. Try a clearer image or copy the text.']};
+const t=k=>(S[document.documentElement.lang]||S.ar)[k];
+const row=document.createElement('div');row.className='row';row.id='docRow';
+row.innerHTML='<label class="btn" for="doc" style="flex:1 1 100%;background:var(--field)"><span id="docLbl"></span></label><input id="doc" type="file" accept="image/*,application/pdf,.pdf,.docx,.txt,text/plain" hidden>';
+const ref=$('botRow')||$('upRow');if(ref)ref.parentNode.insertBefore(row,ref);else return;
+const lbl=()=>{$('docLbl').textContent=t(0)};lbl();new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const msg=x=>{const m=$('micmsg');if(m)m.textContent=x};
+const L={};const js=u=>L[u]||(L[u]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete L[u];ko(0)};document.head.appendChild(s)}));
+const ar=x=>(x.match(/[ء-ي]/g)||[]).length;
+const shrink=f=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,2200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);ok(c)};i.onerror=ko;i.src=URL.createObjectURL(f)});
+const ocr=async cs=>{if(!window.Tesseract){msg(t(2));await js('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}
+ const w=await Tesseract.createWorker('ara',1,{logger:m=>{if(m.status==='recognizing text')msg(t(1)+' '+Math.round(m.progress*100)+'%')}});
+ let o='';try{for(const c of cs){const r=await w.recognize(c);o+=(o?'\n':'')+(r.data.text||'')}}finally{await w.terminate()}return o};
+const pdf=async f=>{if(!window.pdfjsLib){msg(t(2));await js('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}
+ const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(d.numPages,5);let x='';
+ for(let i=1;i<=n;i++){const p=await d.getPage(i);x+=(await p.getTextContent()).items.map(y=>y.str).join(' ')+'\n'}
+ if(ar(x)>=20)return x;const cs=[];
+ for(let i=1;i<=Math.min(n,2);i++){const p=await d.getPage(i),v=p.getViewport({scale:2}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;cs.push(c)}
+ return ocr(cs)};
+const docx=async f=>{if(!window.mammoth){msg(t(2));await js('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js')}return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value};
+$('doc').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg(t(1));
+ try{const nm=(f.name||'').toLowerCase();let x;
+  if(/^image\//.test(f.type)||/\.(png|jpe?g|webp|heic|gif|bmp)$/.test(nm))x=await ocr([await shrink(f)]);
+  else if(f.type==='application/pdf'||/\.pdf$/.test(nm))x=await pdf(f);
+  else if(/\.docx$/.test(nm)||/wordprocessingml/.test(f.type))x=await docx(f);
+  else x=await f.text();
+  x=x.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,3000);if(ar(x)<8)throw 0;
+  let q='';try{const r=await fetch(W+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:x})});const c=await r.json();q=c&&c.items&&c.items[0]&&c.items[0].query||''}catch(_){}
+  $('txt').value=x;$('txt').dispatchEvent(new Event('input'));
+  if(q){$('q').value=q;$('q').dispatchEvent(new Event('input'))}
+  $('go').click();msg(t(3));const r=$('res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(_){msg(t(4))}})});
+</script>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
